@@ -567,8 +567,8 @@ document.getElementById('netJoinBtn').addEventListener('click', async () => {
   btn.disabled = true;
 
   try {
-    // 动态加载 Trystero 库，不影响单机模式运行
-    const module = await import('https://esm.run/trystero');
+    // 【已修改】：换用国内淘宝镜像源，彻底解决加载失败问题
+    const module = await import('https://registry.npmmirror.com/trystero/+esm');
     const joinRoom = module.joinRoom;
 
     document.getElementById('netInputState').style.display='none';
@@ -619,7 +619,7 @@ document.getElementById('netJoinBtn').addEventListener('click', async () => {
       location.reload();
     });
   } catch (err) {
-    alert('联机组件加载失败，请检查网络或使用系统自带浏览器（不要用微信）打开。\n错误信息：' + err.message);
+    alert('联机组件加载失败，请检查网络。\n错误信息：' + err.message);
     btn.textContent = oldText;
     btn.disabled = false;
   }
