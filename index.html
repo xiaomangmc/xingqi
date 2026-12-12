@@ -401,23 +401,22 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
       </div>
 
       <div class="cl-entry">
-        <div class="cl-date">2026年12月12日晚 · 体验与兼容性优化</div>
-        <div class="cl-title">修复白屏、动态思考时间</div>
+        <div class="cl-date">2026年12月12日晚 · 联机模式上线，修复白屏</div>
+        <div class="cl-title">大版本更新：支持好友联机</div>
         <ul>
-          <li><b>修复部分浏览器/微信打开白屏的问题</b>：去除了导致老旧浏览器崩溃的高级语法，现在手机微信点开也能直接玩</li>
-          <li><b>悔棋次数优化</b>：布阵阶段的悔棋不再计入总悔棋次数，也不影响胜负结算文案</li>
-          <li><b>思考模拟动态延迟</b>：前期（前10手）AI 下棋速度较快（3~4秒），随着回合数增加，思考时间逐渐拉长，后期达到 3~7 秒</li>
-          <li><b>UI 提示</b>：思考模拟选项下方新增小字提示“关闭可以让AI下棋更迅速”</li>
+          <li><b>修复白屏</b>：移除了导致部分老旧浏览器（含微信）崩溃的语法，现在微信里也能直接打开网页</li>
+          <li><b>新增联机模式</b>：主菜单新增“联机模式”，支持通过输入房间码与好友进行 P2P 直连对战</li>
+          <li><b>菜单顺序调整</b>：人机对弈移至第一，联机第二，双人对弈第三</li>
+          <li><b>动态思考模拟</b>：AI 延迟改为随回合数增加而变长。前期（前10手）3~4秒，中后期逐渐逼近 3~7秒。选项下方补充说明文字</li>
+          <li><b>悔棋优化</b>：布阵阶段的悔棋不再计入总悔棋次数，也不影响胜负结算文案</li>
         </ul>
       </div>
 
       <div class="cl-future">
         <div class="cl-title">后续计划（未实现）</div>
         <ul>
-          <li>联网对战（房间码 / 服务器同步）</li>
           <li>更多模式扩展</li>
           <li>AI 进一步强化（开局库、迭代加深、Web Worker）</li>
-          <li>更多教学关卡</li>
           <li>地狱 18 层闯关</li>
         </ul>
       </div>
@@ -478,7 +477,26 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
   </div>
 </div>
 
-<script>
+<div id="netOverlay" class="result-overlay">
+  <div id="netInputState">
+    <div style="font-size:22px;font-weight:700;margin-bottom:10px">联机对战</div>
+    <div style="margin:0 0 16px;color:#aeb9c4;font-size:14px;text-align:center;">输入相同的房间码即可匹配</div>
+    <input type="text" id="roomInput" placeholder="输入房间码" maxlength="6" style="padding:10px;border-radius:8px;border:1px solid #4b5662;background:#1f2328;color:#fff;width:160px;text-align:center;letter-spacing:2px;font-size:16px;margin-bottom:16px;">
+    <div style="display:flex;gap:12px;justify-content:center;">
+      <button id="netJoinBtn" class="result-btn" style="padding:10px 20px">加入/创建</button>
+      <button id="netCancelInputBtn" style="background:#3a2f2f;border:1px solid #6b4a4a;border-radius:9px;padding:10px 20px;color:#e9eef3;font-size:15px;cursor:pointer">取消</button>
+    </div>
+  </div>
+  
+  <div id="netWaitState" style="display:none;text-align:center;">
+    <div style="font-size:22px;font-weight:700" id="netTitle">等待对方加入...</div>
+    <div style="margin:10px 0 16px;color:#aeb9c4;font-size:14px" id="netSub">房间码：<span id="netRoomCode" style="color:#7cc7ff; font-size:20px; font-weight:bold; letter-spacing:2px;"></span></div>
+    <button id="netCancelWaitBtn" style="background:#3a2f2f;border:1px solid #6b4a4a;border-radius:9px;padding:10px 20px;color:#e9eef3;font-size:15px;cursor:pointer">取消</button>
+  </div>
+</div>
+<script type="module">
+import { joinRoom } from 'https://esm.run/trystero';
+
 /* ========== 视图 ========== */
 const viewMenu=document.getElementById('viewMenu');
 const viewGame=document.getElementById('viewGame');
@@ -500,8 +518,13 @@ function showView(name){
 
 /* ========== 主菜单 ========== */
 const MENU_ITEMS=[
-  {id:'pvp',icon:'⚫⚪',title:'双人对弈',desc:'同一台设备 · 两人轮流走',action:()=>{vsAI=false;showView('game');}},
-  {id:'ai',icon:'🤖',title:'人机对弈',desc:'和电脑下 · 可选执黑/执白与难度',action:()=>{vsAI=true;showView('game');}},
+  {id:'ai',icon:'🤖',title:'人机对弈',desc:'和电脑下 · 可选执黑/执白与难度',action:()=>{vsAI=true;isNetMode=false;showView('game');}},
+  {id:'net',icon:'🌐',title:'联机模式（新！）',desc:'和朋友用房间码开房对弈',action:()=>{
+    document.getElementById('netInputState').style.display='block';
+    document.getElementById('netWaitState').style.display='none';
+    document.getElementById('netOverlay').classList.add('show');
+  }},
+  {id:'pvp',icon:'⚫⚪',title:'双人对弈',desc:'同一台设备 · 两人轮流走',action:()=>{vsAI=false;isNetMode=false;showView('game');}},
   {id:'lesson',icon:'🎓',title:'新手教学',desc:'一关一关学布阵和吃子',action:()=>showView('lesson')},
   {id:'tutorial',icon:'📖',title:'教程',desc:'《行棋》简版玩法教程',action:()=>showView('tutorial')},
   {id:'changelog',icon:'📝',title:'更新日志',desc:'作者闲着没事儿记录一下自己的更新',action:()=>showView('changelog')}
@@ -521,6 +544,77 @@ document.getElementById('backBtn').addEventListener('click',()=>showView('menu')
 document.getElementById('backBtn2').addEventListener('click',()=>showView('menu'));
 document.getElementById('backBtn3').addEventListener('click',()=>showView('menu'));
 document.getElementById('lessonBackBtn').addEventListener('click',()=>showView('menu'));
+
+/* ========== 联机逻辑 ========== */
+let room = null;
+let sendAction = null;
+let isNetMode = false;
+let myNetColor = 'black';
+
+document.getElementById('netCancelInputBtn').addEventListener('click', () => {
+  document.getElementById('netOverlay').classList.remove('show');
+});
+document.getElementById('netCancelWaitBtn').addEventListener('click', () => {
+  document.getElementById('netOverlay').classList.remove('show');
+  location.reload();
+});
+
+document.getElementById('netJoinBtn').addEventListener('click', () => {
+  const code = document.getElementById('roomInput').value.trim();
+  if (!code) { alert('请输入房间码'); return; }
+
+  document.getElementById('netInputState').style.display='none';
+  document.getElementById('netWaitState').style.display='block';
+  document.getElementById('netRoomCode').textContent = code;
+
+  isNetMode = true;
+  vsAI = false;
+  room = joinRoom({ appId: 'xingqi-xiaomang' }, code);
+  [sendAction] = room.makeAction('move');
+
+  room.onMessage((data, peerId) => {
+    if (data.type === 'setup') {
+      board[data.to.r][data.to.c] = board[data.from.r][data.from.c];
+      board[data.from.r][data.from.c] = null;
+      board[data.to.r][data.to.c].setupMoved = true;
+      lastMove = data.to;
+      afterSetupStep();
+      render();
+    } else if (data.type === 'play') {
+      const moving = board[data.from.r][data.from.c];
+      board[data.from.r][data.from.c] = null;
+      board[data.to.r][data.to.c] = moving;
+      lastMove = data.to; moveCount++;
+      eatMarks = [];
+      resolveCapturesOn(board, N);
+      checkWin();
+      if (phase !== 'over') switchTurn();
+      render();
+    } else if (data.type === 'pass') {
+      eatMarks = [];
+      switchTurn();
+      render();
+    }
+  });
+
+  room.onPeerJoin(peerId => {
+    document.getElementById('netOverlay').classList.remove('show');
+    // 约定：进入房间后，如果房间本来没人，点加入的创建者为黑；如果已有别人，则自己是白。
+    // Trystero 的 joinRoom 后，其他人未进来时，本地获取 peers 可能为空，所以通过客户端时间戳或者直接自动分配。
+    // 简单策略：如果我们在弹窗时，是第一个点击的，我们默认黑，对方白。
+    if (room.getPeers().length > 0 && !myNetColor) { myNetColor = 'white'; }
+    else { myNetColor = 'black'; }
+    // 临时简写，只需等待进游戏再弹窗
+    showView('game');
+    msg = '对方已连接，开始布阵！';
+    render();
+  });
+
+  room.onPeerLeave(peerId => {
+    alert('对方已断开连接');
+    location.reload();
+  });
+});
 
 /* ========== 通用吃子 ========== */
 function collectLineIn(b,size,r,c,dr,dc,color){
@@ -602,10 +696,12 @@ function getSetupDepth(){
   return Math.min(base+boost,Math.floor((N-1)/2));
 }
 function syncAIVisibility(){
-  aiSideWrap.hidden=!vsAI;
-  aiDiffWrap.hidden=!vsAI;
-  thinkingSimWrap.hidden=!vsAI;
-  gameTitle.innerHTML=vsAI?'行棋 <small>人机对弈</small>':'行棋 <small>双人对弈</small>';
+  aiSideWrap.hidden=!(vsAI&&!isNetMode);
+  aiDiffWrap.hidden=!(vsAI&&!isNetMode);
+  thinkingSimWrap.hidden=!(vsAI&&!isNetMode);
+  if(isNetMode) gameTitle.innerHTML='行棋 <small>联机对弈</small>';
+  else if(vsAI) gameTitle.innerHTML='行棋 <small>人机对弈</small>';
+  else gameTitle.innerHTML='行棋 <small>双人对弈</small>';
 }
 function showResult(playerWin){
   const overlay=document.getElementById('resultOverlay');
@@ -614,7 +710,7 @@ function showResult(playerWin){
   if(playerWin){big.textContent='胜';big.className='result-big win';}
   else{big.textContent='负';big.className='result-big lose';}
   let subText = playerWin ? '你赢了' : '你输了';
-  if(vsAI && undoCount>0){
+  if(vsAI && !isNetMode && undoCount>0){
     if(undoCount>=5){
       subText = playerWin ? '人不要脸，天下无敌' : '不要face并不能改变你菜的事实';
     }else{
@@ -674,7 +770,7 @@ function initGame(){
     board[0][c]={color:'white',id:'w'+c,setupMoved:false};
   }
   resizeCanvas();render();
-  if(vsAI&&turn===aiColor) maybeRunAI();
+  if(vsAI&&!isNetMode&&turn===aiColor) maybeRunAI();
 }
 function setupRowsFor(color){
   const depth=getSetupDepth();const rows=[];
@@ -786,8 +882,11 @@ function updateStatus(){
   const depth=getSetupDepth();
   const cnt=countColor();
   const mode=MODE_NAME[N]||`${N} 路行棋`;
-  const who=turnName(turn);
-  const aiTurn=vsAI&&turn===aiColor;
+  let who=turnName(turn);
+  if(isNetMode){
+    who = (turn === myNetColor ? '你' : '对方') + `（${turn==='black'?'黑':'白'}）`;
+  }
+  const aiTurn=(vsAI&&!isNetMode&&turn===aiColor);
   const aiTag=aiTurn?' · <b>AI思考中…</b>':'';
   let s='';
   if(phase==='setup'){
@@ -803,7 +902,7 @@ function updateStatus(){
     :`提示：每回合走一个己方子到上下左右相邻空点。相碰时，从碰点往各自后方统计所有己方子（不要求连续），多的一方吃掉碰点及碰点后方所有敌子。对方只剩 1 子或 0 子即败。`;
 }
 function turnName(t){
-  if(vsAI){
+  if(vsAI && !isNetMode){
     if(t===aiColor)return t==='black'?'黑方（AI）':'白方（AI）';
     return t==='black'?'黑方（你）':'白方（你）';
   }
@@ -814,7 +913,8 @@ function clearSelection(){selected=null;candidates=[];}
 function handleClick(ev){
   ev.preventDefault();
   if(phase==='over')return;
-  if(vsAI&&turn===aiColor)return;
+  if(vsAI&&!isNetMode&&turn===aiColor)return;
+  if(isNetMode && turn!==myNetColor) return; // 联机模式拦截非己方回合
   if(aiThinking)return;
   const rect=canvas.getBoundingClientRect();
   const cell=pointToCell(ev.clientX-rect.left,ev.clientY-rect.top);
@@ -822,7 +922,7 @@ function handleClick(ev){
   if(phase==='setup')handleSetupClick(cell.r,cell.c);
   else if(phase==='play')handlePlayClick(cell.r,cell.c);
   render();
-  if(vsAI&&turn===aiColor&&phase!=='over')maybeRunAI();
+  if(vsAI&&!isNetMode&&turn===aiColor&&phase!=='over')maybeRunAI();
 }
 function handleSetupClick(r,c){
   const st=board[r][c];
@@ -839,7 +939,9 @@ function handleSetupClick(r,c){
     const from=selected;
     const moving=board[from.r][from.c];
     board[from.r][from.c]=null;board[r][c]=moving;moving.setupMoved=true;
-    lastMove={r,c};clearSelection();afterSetupStep();return;
+    lastMove={r,c};clearSelection();
+    if(isNetMode && sendAction) sendAction({type:'setup', from, to:{r,c}});
+    afterSetupStep();return;
   }
   clearSelection();msg='已取消选择。';
 }
@@ -865,6 +967,7 @@ function handlePlayClick(r,c){
     eatMarks=[];clearSelection();
     const removed=resolveCapturesOn(board,N);
     eatMarks=removed.map(p=>({r:p.r,c:p.c}));
+    if(isNetMode && sendAction) sendAction({type:'play', from, to:{r,c}});
     msg=removed.length>0?`${turnName(moving.color)} 走一步并吃掉 ${removed.length} 子。`:`${turnName(moving.color)} 走了一步。`;
     if(checkWin())return;
     switchTurn();return;
@@ -877,34 +980,40 @@ function checkWin(){
   if(cnt.black<=1){phase='over';msg=`白方胜利！黑方只剩 ${cnt.black} 子。`;winner='white';}
   else if(cnt.white<=1){phase='over';msg=`黑方胜利！白方只剩 ${cnt.white} 子。`;winner='black';}
   if(!winner)return false;
-  if(vsAI) showResult(winner===aiSideSel.value);
+  if(vsAI && !isNetMode) showResult(winner===aiSideSel.value);
+  else if(isNetMode) showResult(winner===myNetColor);
   return true;
 }
 function finishSetup(){
   if(phase!=='setup')return;
   phase='play';turn='black';clearSelection();
   msg='布阵结束，黑方先行。';render();
-  if(vsAI&&turn===aiColor)maybeRunAI();
+  if(vsAI&&!isNetMode&&turn===aiColor)maybeRunAI();
 }
 function passTurn(){
   if(phase==='over')return;
   if(phase==='setup'){
-    if(vsAI&&turn===aiColor)return;
+    if(vsAI&&!isNetMode&&turn===aiColor)return;
+    if(isNetMode && turn!==myNetColor) return;
     if(!selected){msg='请先选中一个己方棋子，再点停一手。';render();return;}
     const st=board[selected.r][selected.c];
     if(!st||st.color!==turn||st.setupMoved){msg='该子不可固定。';render();return;}
     pushHistory();
     st.setupMoved=true;clearSelection();
+    if(isNetMode && sendAction) sendAction({type:'pass'}); // 布阵停一手同步
     msg=`${turnName(turn)} 固定一子原地不动。`;
     afterSetupStep();render();
-    if(vsAI&&turn===aiColor&&phase!=='over')maybeRunAI();
+    if(vsAI&&!isNetMode&&turn===aiColor&&phase!=='over')maybeRunAI();
     return;
   }
   if(phase!=='play'){msg='只有对局阶段才能停一手。';render();return;}
-  if(vsAI&&turn===aiColor)return;
+  if(vsAI&&!isNetMode&&turn===aiColor)return;
+  if(isNetMode && turn!==myNetColor) return;
   pushHistory();
-  msg=`${turnName(turn)} 停一手。`;eatMarks=[];switchTurn();render();
-  if(vsAI&&turn===aiColor&&phase!=='over')maybeRunAI();
+  msg=`${turnName(turn)} 停一手。`;eatMarks=[];switchTurn();
+  if(isNetMode && sendAction) sendAction({type:'pass'});
+  render();
+  if(vsAI&&!isNetMode&&turn===aiColor&&phase!=='over')maybeRunAI();
 }
 
 /* ============ 悔棋 ============ */
@@ -962,7 +1071,7 @@ undoBlackBtn.addEventListener('click',()=>{
 });
 undoCancelBtn.addEventListener('click',()=>{undoOverlay.classList.remove('show');});
 undoBtn.addEventListener('click',()=>{
-  if(aiThinking)return;
+  if(aiThinking || isNetMode) return; // 联机模式暂不支持悔棋，防止状态不同步
   if(vsAI){
     if(phase==='play' && undoCount>=5){msg='本局悔棋已达上限（5 次）。';render();return;}
     if(history.length===0){msg='没有可悔的棋。';render();return;}
@@ -1128,8 +1237,6 @@ function pickSubOptimal(rated){
   const candidates=subOptimal.filter(m=>m.score===nextBest).map(m=>m.mv);
   return candidates[Math.floor(Math.random()*candidates.length)];
 }
-
-// 动态思考延迟：前期 3~4秒，后期逐渐变长（最高7秒）
 function computeAIDelay(mv){
   if(!thinkingSimEl.checked)return 650;
   const opp=aiColor==='black'?'white':'black';
@@ -1193,8 +1300,8 @@ function pickSetupTarget(stone,plan){
     if(score<bestScore){bestScore=score;best=p;}
   }
   return best;
-    }
-  function aiSetupStep(){
+}
+function aiSetupStep(){
   const unmoved=[];
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){
     const s=board[r][c];
@@ -1240,10 +1347,10 @@ function executeAIMove(mv){
   aiThinking=false;
   if(checkWin()){render();return;}
   switchTurn();render();
-  if(phase!=='over'&&vsAI&&turn===aiColor)maybeRunAI();
+  if(phase!=='over'&&vsAI&&!isNetMode&&turn===aiColor)maybeRunAI();
 }
 function maybeRunAI(){
-  if(!vsAI||aiThinking||phase==='over')return;
+  if(!vsAI||isNetMode||aiThinking||phase==='over')return;
   if(turn!==aiColor)return;
   aiThinking=true;updateStatus();
   const myToken=gameToken;
@@ -1468,7 +1575,7 @@ document.querySelectorAll('.diff-btn').forEach(btn=>{
   });
 });
 restartBtn.addEventListener('click',()=>{
-  if(vsAI&&(phase==='setup'||phase==='play')){showResult(false);pendingRestart=true;return;}
+  if(vsAI&&!isNetMode&&(phase==='setup'||phase==='play')){showResult(false);pendingRestart=true;return;}
   initGame();
 });
 finishSetupBtn.addEventListener('click',()=>{if(phase==='setup')finishSetup();});
