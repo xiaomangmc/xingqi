@@ -494,9 +494,7 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
     <button id="netCancelWaitBtn" style="background:#3a2f2f;border:1px solid #6b4a4a;border-radius:9px;padding:10px 20px;color:#e9eef3;font-size:15px;cursor:pointer">取消</button>
   </div>
 </div>
-<script type="module">
-import { joinRoom } from 'https://esm.run/trystero';
-
+<script>
 /* ========== 视图 ========== */
 const viewMenu=document.getElementById('viewMenu');
 const viewGame=document.getElementById('viewGame');
@@ -559,61 +557,72 @@ document.getElementById('netCancelWaitBtn').addEventListener('click', () => {
   location.reload();
 });
 
-document.getElementById('netJoinBtn').addEventListener('click', () => {
+document.getElementById('netJoinBtn').addEventListener('click', async () => {
   const code = document.getElementById('roomInput').value.trim();
   if (!code) { alert('请输入房间码'); return; }
 
-  document.getElementById('netInputState').style.display='none';
-  document.getElementById('netWaitState').style.display='block';
-  document.getElementById('netRoomCode').textContent = code;
+  const btn = document.getElementById('netJoinBtn');
+  const oldText = btn.textContent;
+  btn.textContent = '连接中...';
+  btn.disabled = true;
 
-  isNetMode = true;
-  vsAI = false;
-  room = joinRoom({ appId: 'xingqi-xiaomang' }, code);
-  [sendAction] = room.makeAction('move');
+  try {
+    // 动态加载 Trystero 库，不影响单机模式运行
+    const module = await import('https://esm.run/trystero');
+    const joinRoom = module.joinRoom;
 
-  room.onMessage((data, peerId) => {
-    if (data.type === 'setup') {
-      board[data.to.r][data.to.c] = board[data.from.r][data.from.c];
-      board[data.from.r][data.from.c] = null;
-      board[data.to.r][data.to.c].setupMoved = true;
-      lastMove = data.to;
-      afterSetupStep();
+    document.getElementById('netInputState').style.display='none';
+    document.getElementById('netWaitState').style.display='block';
+    document.getElementById('netRoomCode').textContent = code;
+
+    isNetMode = true;
+    vsAI = false;
+    room = joinRoom({ appId: 'xingqi-xiaomang' }, code);
+    [sendAction] = room.makeAction('move');
+
+    room.onMessage((data, peerId) => {
+      if (data.type === 'setup') {
+        board[data.to.r][data.to.c] = board[data.from.r][data.from.c];
+        board[data.from.r][data.from.c] = null;
+        board[data.to.r][data.to.c].setupMoved = true;
+        lastMove = data.to;
+        afterSetupStep();
+        render();
+      } else if (data.type === 'play') {
+        const moving = board[data.from.r][data.from.c];
+        board[data.from.r][data.from.c] = null;
+        board[data.to.r][data.to.c] = moving;
+        lastMove = data.to; moveCount++;
+        eatMarks = [];
+        resolveCapturesOn(board, N);
+        checkWin();
+        if (phase !== 'over') switchTurn();
+        render();
+      } else if (data.type === 'pass') {
+        eatMarks = [];
+        switchTurn();
+        render();
+      }
+    });
+
+    room.onPeerJoin(peerId => {
+      document.getElementById('netOverlay').classList.remove('show');
+      if (room.getPeers().length > 0 && !myNetColor) { myNetColor = 'white'; }
+      else { myNetColor = 'black'; }
+      showView('game');
+      msg = '对方已连接，开始布阵！';
       render();
-    } else if (data.type === 'play') {
-      const moving = board[data.from.r][data.from.c];
-      board[data.from.r][data.from.c] = null;
-      board[data.to.r][data.to.c] = moving;
-      lastMove = data.to; moveCount++;
-      eatMarks = [];
-      resolveCapturesOn(board, N);
-      checkWin();
-      if (phase !== 'over') switchTurn();
-      render();
-    } else if (data.type === 'pass') {
-      eatMarks = [];
-      switchTurn();
-      render();
-    }
-  });
+    });
 
-  room.onPeerJoin(peerId => {
-    document.getElementById('netOverlay').classList.remove('show');
-    // 约定：进入房间后，如果房间本来没人，点加入的创建者为黑；如果已有别人，则自己是白。
-    // Trystero 的 joinRoom 后，其他人未进来时，本地获取 peers 可能为空，所以通过客户端时间戳或者直接自动分配。
-    // 简单策略：如果我们在弹窗时，是第一个点击的，我们默认黑，对方白。
-    if (room.getPeers().length > 0 && !myNetColor) { myNetColor = 'white'; }
-    else { myNetColor = 'black'; }
-    // 临时简写，只需等待进游戏再弹窗
-    showView('game');
-    msg = '对方已连接，开始布阵！';
-    render();
-  });
-
-  room.onPeerLeave(peerId => {
-    alert('对方已断开连接');
-    location.reload();
-  });
+    room.onPeerLeave(peerId => {
+      alert('对方已断开连接');
+      location.reload();
+    });
+  } catch (err) {
+    alert('联机组件加载失败，请检查网络或使用系统自带浏览器（不要用微信）打开。\n错误信息：' + err.message);
+    btn.textContent = oldText;
+    btn.disabled = false;
+  }
 });
 
 /* ========== 通用吃子 ========== */
