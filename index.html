@@ -133,7 +133,13 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
           <button type="button" class="diff-btn" data-diff="hard"><span class="diff-name">困难</span><span class="diff-note">歌颂你的勇气，但不要哭鼻子</span></button>
         </div>
       </div>
-      <label class="check ai-only" id="thinkingSimWrap" hidden><input type="checkbox" id="thinkingSim" checked> 思考模拟</label>
+      <label class="check ai-only" id="thinkingSimWrap" hidden style="flex-direction:column;align-items:flex-start;gap:2px;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <input type="checkbox" id="thinkingSim" checked> 
+          <span>思考模拟</span>
+        </div>
+        <span style="font-size:10px;color:#8d99a6;margin-left:22px;line-height:1;">关闭可以让AI下棋更迅速</span>
+      </label>
       <label class="check" title="勾选后所有模式的布阵行数都 +1"><input type="checkbox" id="depthBoost" checked> 布阵行数 +1</label>
       <button id="restartBtn" class="primary">重新开始</button>
       <button id="finishSetupBtn">结束布阵</button>
@@ -148,7 +154,8 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
       <span><i class="dot eat"></i>被吃子（保留一回合）</span>
     </div>
     <div class="hint" id="hint"></div>
-  </div><div id="viewTutorial" class="view" hidden>
+  </div>
+  <div id="viewTutorial" class="view" hidden>
     <h1>教程 <small>《行棋》简版玩法</small></h1>
     <div class="author">作者：失踪的小芒</div>
     <div class="tutorial">
@@ -393,6 +400,17 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
         </ul>
       </div>
 
+      <div class="cl-entry">
+        <div class="cl-date">2026年12月12日晚 · 体验与兼容性优化</div>
+        <div class="cl-title">修复白屏、动态思考时间</div>
+        <ul>
+          <li><b>修复部分浏览器/微信打开白屏的问题</b>：去除了导致老旧浏览器崩溃的高级语法，现在手机微信点开也能直接玩</li>
+          <li><b>悔棋次数优化</b>：布阵阶段的悔棋不再计入总悔棋次数，也不影响胜负结算文案</li>
+          <li><b>思考模拟动态延迟</b>：前期（前10手）AI 下棋速度较快（3~4秒），随着回合数增加，思考时间逐渐拉长，后期达到 3~7 秒</li>
+          <li><b>UI 提示</b>：思考模拟选项下方新增小字提示“关闭可以让AI下棋更迅速”</li>
+        </ul>
+      </div>
+
       <div class="cl-future">
         <div class="cl-title">后续计划（未实现）</div>
         <ul>
@@ -458,7 +476,9 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
     <button id="undoAIConfirmYes" class="result-btn" style="padding:10px 20px">确认悔棋</button>
     <button id="undoAIConfirmNo" style="background:#3a2f2f;border:1px solid #6b4a4a;border-radius:9px;padding:10px 20px;color:#e9eef3;font-size:15px;cursor:pointer">取消</button>
   </div>
-</div><script>
+</div>
+
+<script>
 /* ========== 视图 ========== */
 const viewMenu=document.getElementById('viewMenu');
 const viewGame=document.getElementById('viewGame');
@@ -761,7 +781,8 @@ function drawStone(x,y,step,color){
   ctx.strokeStyle=color==='black'?'rgba(255,255,255,.12)':'rgba(0,0,0,.25)';
   ctx.lineWidth=Math.max(1,step*0.012);ctx.stroke();
 }
-function render(){drawBoard();updateStatus();}https://github.com/xiaomangmc/xingqi.gitfunction updateStatus(){
+  function render(){drawBoard();updateStatus();}
+function updateStatus(){
   const depth=getSetupDepth();
   const cnt=countColor();
   const mode=MODE_NAME[N]||`${N} 路行棋`;
@@ -1107,6 +1128,8 @@ function pickSubOptimal(rated){
   const candidates=subOptimal.filter(m=>m.score===nextBest).map(m=>m.mv);
   return candidates[Math.floor(Math.random()*candidates.length)];
 }
+
+// 动态思考延迟：前期 3~4秒，后期逐渐变长（最高7秒）
 function computeAIDelay(mv){
   if(!thinkingSimEl.checked)return 650;
   const opp=aiColor==='black'?'white':'black';
@@ -1114,7 +1137,14 @@ function computeAIDelay(mv){
   const before=countColorOn(board)[opp];
   const after=countColorOn(nb)[opp];
   if(after<before)return 1000;
-  return 3000+4000*Math.random()*Math.random();
+  
+  if (moveCount < 10) {
+    return 3000 + 1000 * Math.random(); 
+  } else {
+    const progress = Math.min((moveCount - 10) / 30, 1); 
+    const maxDelay = 4000 + 3000 * progress; 
+    return 3000 + (maxDelay - 3000) * Math.random() * Math.random();
+  }
 }
 
 /* ============ 布阵算法 ============ */
@@ -1156,15 +1186,15 @@ function pickSetupTarget(stone,plan){
     const dist=Math.abs(p.r-idealRow);
     const neighbors=[col-1,col+1].filter(c=>c>=0&&c<N);
     const conflict=neighbors.some(nc=>{
-      const s=board[p.r]?.[nc];
+      const s=board[p.r] && board[p.r][nc];
       return s&&s.color===aiColor&&s.setupMoved;
     });
     const score=dist+(conflict?100:0);
     if(score<bestScore){bestScore=score;best=p;}
   }
   return best;
-}
-function aiSetupStep(){
+    }
+  function aiSetupStep(){
   const unmoved=[];
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){
     const s=board[r][c];
