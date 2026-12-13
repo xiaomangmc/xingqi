@@ -567,7 +567,7 @@ document.getElementById('netJoinBtn').addEventListener('click', async () => {
   btn.disabled = true;
 
   try {
-    // 使用国内极速稳定的 esm.sh 节点，自动打包所有依赖
+    // 使用国内极速稳定的 esm.sh 节点
     const module = await import('https://esm.sh/trystero@0.21.2');
     const joinRoom = module.joinRoom;
 
@@ -578,9 +578,13 @@ document.getElementById('netJoinBtn').addEventListener('click', async () => {
     isNetMode = true;
     vsAI = false;
     room = joinRoom({ appId: 'xingqi-xiaomang' }, code);
-    [sendAction] = room.makeAction('move');
+    
+    // 修复：Trystero 的正确接收方式是解构出 send 和 receive 两个函数
+    const [send, receive] = room.makeAction('move');
+    sendAction = send;
 
-    room.onMessage((data, peerId) => {
+    // 监听对方发来的动作
+    receive((data, peerId) => {
       if (data.type === 'setup') {
         board[data.to.r][data.to.c] = board[data.from.r][data.from.c];
         board[data.from.r][data.from.c] = null;
