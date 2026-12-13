@@ -543,7 +543,7 @@ document.getElementById('backBtn2').addEventListener('click',()=>showView('menu'
 document.getElementById('backBtn3').addEventListener('click',()=>showView('menu'));
 document.getElementById('lessonBackBtn').addEventListener('click',()=>showView('menu'));
 
-/* ========== 联机逻辑（纯网络极速加载版） ========== */
+/* ========== 联机逻辑（加入国内网络优化） ========== */
 let room = null;
 let sendAction = null;
 let isNetMode = false;
@@ -577,13 +577,22 @@ document.getElementById('netJoinBtn').addEventListener('click', async () => {
 
     isNetMode = true;
     vsAI = false;
-    room = joinRoom({ appId: 'xingqi-xiaomang' }, code);
     
-    // 修复：Trystero 的正确接收方式是解构出 send 和 receive 两个函数
+    // 【关键优化】：指定 MQTT 策略（国内相对容易连通），并加入腾讯的 STUN 服务器
+    room = joinRoom({ 
+      appId: 'xingqi-xiaomang',
+      strategy: 'mqtt',
+      rtcConfig: {
+        iceServers: [
+          { urls: 'stun:stun.qq.com' },
+          { urls: 'stun:stun.l.google.com:19302' }
+        ]
+      }
+    }, code);
+    
     const [send, receive] = room.makeAction('move');
     sendAction = send;
 
-    // 监听对方发来的动作
     receive((data, peerId) => {
       if (data.type === 'setup') {
         board[data.to.r][data.to.c] = board[data.from.r][data.from.c];
