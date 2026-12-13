@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>行棋 · 作者：失踪的小芒</title>
-<!-- 引入字节跳动极速 CDN 防止被拦截 -->
-<script src="https://lf6-cdn-tos.bytecdntp.com/cdn/expire-1-M/mqtt/4.3.7/mqtt.min.js"></script>
+<!-- 引入 360 极速节点，防止部分手机拦截 -->
+<script src="https://lib.baomitu.com/mqtt/4.3.7/mqtt.min.js"></script>
 <style>
 :root{--board:#d9a55f;--panel:#2b3138;--text:#e9eef3;--accent:#7cc7ff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -221,8 +221,9 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
         横竖同时相碰，两个方向分别判定，都可吃。<br>
         吃子方原地不动，被吃子移走。
       </div>
-      <h3>六、胜负</h3>
+      <h3>六、胜负与防僵持</h3>
       <p>一方只剩 1 子或 0 子，该方失败，另一方获胜。</p>
+      <p><b>防僵持规则：</b>当有一方棋子数量 ≤ 3 子时，接下来的 20 手内如果没有任何吃子发生，则直接判棋子少的一方输。</p>
       <h3>一句话总结</h3>
       <p>先布阵，再轮流走子；相碰时以碰点为界各数各这一侧的己方子，谁多谁吃掉对方碰点及后方的所有子；把对方吃到只剩 1 子或 0 子即胜。</p>
     </div>
@@ -407,7 +408,7 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
       <div class="cl-entry">
         <div class="cl-date">2026年12月13日晚</div>
         <ul>
-          <li>MQTT 库加载地址全面替换为字节跳动极速节点（<code>lf6-cdn-tos.bytecdntp.com</code>），解决部分手机白屏报错问题。</li>
+          <li>MQTT 库加载地址全面替换为 360 极速节点（<code>lib.baomitu.com</code>），解决部分手机白屏报错问题。</li>
           <li>更新日志页重组，将联机开发的迭代过程作为独立版块记录在案。</li>
         </ul>
       </div>
@@ -1025,7 +1026,6 @@ function handlePlayClick(r,c){
     if(isNetMode) sendNetAction({type:'play', from, to:{r,c}});
     msg=removed.length>0?`${turnName(moving.color)} 走一步并吃掉 ${removed.length} 子。`:`${turnName(moving.color)} 走了一步。`;
     
-    // 防僵持逻辑
     if (removed.length > 0) noCaptureMoves = 0; else noCaptureMoves++;
     const cntAfter = countColor();
     
@@ -1321,9 +1321,8 @@ function pickSubOptimal(rated){
   const nextBest=subOptimal[0].score;
   const candidates=subOptimal.filter(m=>m.score===nextBest).map(m=>m.mv);
   return candidates[Math.floor(Math.random()*candidates.length)];
-}
-
-// 全新动态思考逻辑：距离判定
+                                }
+  // 全新动态思考逻辑：距离判定
 function computeAIDelay(mv){
   if(!thinkingSimEl.checked)return 650;
   
@@ -1360,8 +1359,9 @@ function computeAIDelay(mv){
     const maxDelay = 5000;
     return 1000 + (maxDelay - 1000) * Math.pow(Math.random(), 2);
   }
-      }
-  /* ============ 布阵算法 ============ */
+}
+
+/* ============ 布阵算法 ============ */
 function computeSetupPlan(){
   const cols=N;
   const center=(cols-1)/2;
@@ -1509,8 +1509,9 @@ const LESSONS=[
   {title:'第四关 · 数量相同不吃，添子后吃',hint:'现在黑1白1，数量相同，双方都不动。但如果你在相碰点后方添一子，数量就变了。找到能走到后方的那一步。',size:5,phase:'play',maxMoves:1,stones:[{r:3,c:0,color:'black'},{r:4,c:1,color:'black'},{r:2,c:0,color:'white'}],goal:(b,s)=>countOnBoard(b,s,'white')===0,doneText:'后方添子后，黑2对白1，白子被吃掉了。'},
   {title:'第五关 · 布阵基础',hint:'布阵时每个子只能在自己竖列里上下移动一次。把任意一个黑子往上提一格试试。',size:7,phase:'setup',setupDepth:2,maxMoves:1,stones:[{r:6,c:0,color:'black'},{r:6,c:1,color:'black'},{r:6,c:2,color:'black'},{r:6,c:3,color:'black'},{r:6,c:4,color:'black'},{r:6,c:5,color:'black'},{r:6,c:6,color:'black'}],goal:(b,s)=>{for(let c=0;c<s;c++){if(b[5][c])return true;}return false;},doneText:'布阵成功，棋子离开了初始行。'},
   {title:'第六关 · 横竖同时相碰',hint:'一步棋同时形成横向和竖向相碰，两个方向分别判定，都可以吃。找到关键落子点，一步吃掉两个。',size:5,phase:'play',maxMoves:1,stones:[{r:2,c:1,color:'black'},{r:3,c:2,color:'black'},{r:4,c:2,color:'black'},{r:2,c:3,color:'white'},{r:1,c:2,color:'white'}],goal:(b,s)=>countOnBoard(b,s,'white')===0,doneText:'一步吃两个，横竖同时相碰。'},
-  {title:'第七关 · 换子',hint:'此时横向黑方多，竖向白方多。走一步试试，虽然自己前面的子会被吃，但能吃掉对方更多子。',size:5,phase:'play',maxMoves:1,stones:[{r:3,c:0,color:'black'},{r:3,c:1,color:'black'},{r:2,c:1,color:'black'},{r:3,c:3,color:'white'},{r:3,c:4,color:'white'},{r:2,c:2,color:'white'},{r:1,c:2,color:'white'}],goal:(b,s)=>countOnBoard(b,s,'white')<=2,doneText:'成功用1个黑子换掉了对面2个白子！'}
+  {title:'第七关 · 换子',hint:'此时横向黑方多，竖向白方多。走一步试试，虽然自己前面的子会被吃，但能吃掉对方更多子。',size:7,phase:'play',maxMoves:1,stones:[{r:4,c:1,color:'black'},{r:4,c:2,color:'black'},{r:4,c:3,color:'black'},{r:3,c:4,color:'white'},{r:2,c:4,color:'white'},{r:4,c:5,color:'white'},{r:4,c:6,color:'white'}],goal:(b,s)=>countOnBoard(b,s,'white')<=2,doneText:'成功用1个黑子换掉了对面2个白子！'}
 ];
+
 const lessonCanvas=document.getElementById('lessonCanvas');
 const lessonCtx=lessonCanvas.getContext('2d');
 const lessonProgressEl=document.getElementById('lessonProgress');
