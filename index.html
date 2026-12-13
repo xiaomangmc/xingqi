@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>行棋 · 作者：失踪的小芒</title>
-<!-- 引入国内极速的 MQTT 库 -->
-<script src="https://cdn.staticfile.net/mqtt/4.3.7/mqtt.min.js"></script>
+<!-- 引入字节跳动极速 CDN 防止被拦截 -->
+<script src="https://lf6-cdn-tos.bytecdntp.com/cdn/expire-1-M/mqtt/4.3.7/mqtt.min.js"></script>
 <style>
 :root{--board:#d9a55f;--panel:#2b3138;--text:#e9eef3;--accent:#7cc7ff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -16,15 +16,30 @@ body{margin:0;background:radial-gradient(circle at top,#333b44,#171a1e 70%);colo
 h1{font-size:17px;margin:0 0 2px;font-weight:700;letter-spacing:.5px}
 h1 small{font-weight:400;color:#9aa6b2;font-size:12px;margin-left:6px}
 .author{font-size:12px;color:#9aa6b2;margin:0 0 12px}
+
+/* 主菜单与梯形拼接 */
 .menu-hero{text-align:center;padding:18px 0 10px}
 .menu-hero h1{font-size:26px;margin:0 0 6px;letter-spacing:4px}
 .menu-hero .author{margin:0}
-.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
-.menu-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:linear-gradient(160deg,#333c46,#272d34);border:1px solid #46525f;border-radius:16px;padding:18px;color:var(--text);cursor:pointer;text-align:left;box-shadow:0 10px 26px #0005;transition:transform .15s,border-color .15s,background .15s;touch-action:manipulation}
-.menu-card:hover{transform:translateY(-2px);border-color:#5b8bb5;background:linear-gradient(160deg,#3a4551,#2b323a)}
-.menu-icon{font-size:26px;line-height:1}
-.menu-title{font-size:18px;font-weight:700}
-.menu-desc{font-size:13px;color:#aeb9c4;line-height:1.45}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:14px}
+.menu-card{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#333c46,#272d34);border:none;padding:16px 10px;color:var(--text);cursor:pointer;text-align:center;transition:transform .15s,filter .15s;touch-action:manipulation;position:relative;height:110px;}
+.menu-card:hover{transform:scale(1.02);filter:brightness(1.1);z-index:2}
+.menu-card:active{transform:scale(0.98)}
+.menu-card.left-trapezoid{clip-path:polygon(0 0, 100% 20%, 100% 80%, 0 100%);margin-right:2px;}
+.menu-card.right-trapezoid{clip-path:polygon(0 20%, 100% 0, 100% 100%, 0 80%);margin-left:2px;}
+.card-desc{font-size:11px;color:#8d99a6;margin-bottom:4px;line-height:1.2}
+.card-title{font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px;}
+.badge-new{font-size:9px;background:#e74c3c;color:#fff;padding:1px 4px;border-radius:4px;font-weight:normal}
+.card-icon{font-size:26px;line-height:1;margin-top:4px}
+
+/* 打赏模块 */
+.donation-card{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:12px;background:linear-gradient(160deg,#3a2f2f,#2a1f1f);border:1px solid #6b4a4a;border-radius:16px;padding:16px;margin-top:8px;cursor:pointer;width:100%;color:var(--text);touch-action:manipulation}
+.donation-card:hover{filter:brightness(1.1)}
+.donation-icon{font-size:24px}
+.donation-text{text-align:left}
+.donation-title{font-size:16px;font-weight:700}
+.donation-desc{font-size:11px;color:#b99a9a;margin-top:2px}
+
 .tutorial{background:linear-gradient(160deg,#2f363f,#262b31);border:1px solid #3d4650;border-radius:16px;padding:18px 18px 22px;box-shadow:0 10px 26px #0005;line-height:1.65;font-size:14px}
 .tutorial h2{font-size:19px;margin:0 0 4px}
 .tutorial .tut-author{font-size:12px;color:#9aa6b2;margin:0 0 14px}
@@ -44,6 +59,8 @@ h1 small{font-weight:400;color:#9aa6b2;font-size:12px;margin-left:6px}
 .cl-entry ul ul{margin:2px 0;padding-left:16px}
 .cl-future{border-left:3px solid #6b4a4a;padding:2px 0 2px 10px;margin:16px 0 6px}
 .cl-future .cl-title{color:#e0a9a9}
+.cl-section-title{font-size:16px;font-weight:700;color:#ffd166;margin:24px 0 10px;padding-bottom:6px;border-bottom:1px dashed #46525f;}
+
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid #3d4650;border-radius:12px;padding:10px;margin-bottom:10px;box-shadow:0 8px 24px #0005}
 .toolbar button,.toolbar select{background:#343c45;color:var(--text);border:1px solid #4b5662;border-radius:9px;padding:8px 10px;font-size:14px;cursor:pointer;touch-action:manipulation}
 .toolbar button.primary{background:#245b82;border-color:#3a82b8}
@@ -105,6 +122,13 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
       <div class="author">作者：失踪的小芒</div>
     </div>
     <div class="menu-grid" id="menuGrid"></div>
+    <button class="donation-card" id="donationBtn">
+      <div class="donation-icon">🧋</div>
+      <div class="donation-text">
+        <div class="donation-title">支持作者</div>
+        <div class="donation-desc">如果觉得好玩，可以请作者喝杯奶茶</div>
+      </div>
+    </button>
   </div>
 
   <div id="viewGame" class="view" hidden>
@@ -341,13 +365,50 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
       </div>
 
       <div class="cl-entry">
-        <div class="cl-date">2026年12月12日晚 · 联机模式上线，修复白屏</div>
-        <div class="cl-title">大版本更新：支持好友联机</div>
+        <div class="cl-date">2026年12月13日晚 · 规则与体验优化</div>
+        <div class="cl-title">AI思考重构、防僵持规则与UI升级</div>
         <ul>
-          <li>修复白屏：移除了导致部分老旧浏览器崩溃的语法</li>
-          <li>新增联机模式：通过 MQTT 公共服务器中转，完美绕过国内网络封锁</li>
-          <li>菜单顺序调整：人机第一，联机第二，双人第三</li>
-          <li>动态思考模拟：AI 延迟随回合数增加而变长</li>
+          <li><b>重构 AI 思考逻辑</b>：新增落子点与最近敌方棋子的距离判定。落子点远离战区或能直接吃子时直接秒下；中距离稍作思考；近距离进入长考。</li>
+          <li><b>长考时间微调</b>：后期长考时间改为 1~5 秒随机，且随机算法极度偏向 1~3 秒区间，偶尔才出现长考。</li>
+          <li><b>新增防僵持规则</b>：当任一方棋子 ≤3 子时，若 20 手内未发生吃子，则直接判棋子少的一方输。</li>
+          <li><b>UI 主菜单重构</b>：采用正反直角梯形无缝拼接设计，充分利用屏幕空间。卡片排版改为简介在上、标题在中、图标在下。</li>
+          <li><b>功能精简</b>：为降低代码复杂度与加载负担，暂时移除观战功能；新增底部打赏占位模块。</li>
+        </ul>
+      </div>
+
+      <div class="cl-section-title">📡 联机模式开发记录</div>
+
+      <div class="cl-entry">
+        <div class="cl-date">2026年12月12日午</div>
+        <ul>
+          <li>引入 Trystero 库进行 P2P 联机初测，因默认海外节点被网络屏蔽，出现 <code>Failed to fetch</code> 报错。</li>
+          <li>尝试替换为淘宝 NPM 镜像站（<code>registry.npmmirror.com</code>）获取代码，由于抓取到了 JSON 格式的包信息说明而非源码，导致浏览器解析报错 <code>Unexpected token ':'</code>（冒号错误）。</li>
+          <li>尝试利用 MT 管理器进行本地文件部署，因在手机浏览器复制网页代码时混入了非法符号，导致本地文件加载失败。</li>
+          <li>更换 <code>esm.sh</code> 网络节点，并查阅文档修复了联机库新版 API 引起的 <code>room.onMessage</code> 失效问题，成功弹出联机等待界面。</li>
+        </ul>
+      </div>
+
+      <div class="cl-entry">
+        <div class="cl-date">2026年12月12日晚</div>
+        <ul>
+          <li>使用两台真实设备及热点局域网进行联机测试，发现均卡在“等待对方加入”，确认国内网络环境与运营商已阻断 WebRTC 的 P2P 穿透信令。</li>
+          <li>放弃 P2P 直连方案，接入国内 MQTT 公共服务器（<code>broker.emqx.io</code>），转为 WebSocket 消息中转方案，成功实现数据同步。</li>
+          <li>尝试开发第三人观战逻辑，经测试发现由于多端状态同步存在冲突，极易导致游戏卡死，暂缓该功能的开发。</li>
+        </ul>
+      </div>
+
+      <div class="cl-entry">
+        <div class="cl-date">2026年12月13日午</div>
+        <ul>
+          <li>部分手机出现 <code>mqtt is not defined</code> 报错，排查发现是原 MQTT 库的 CDN 节点被部分网络运营商拦截。</li>
+        </ul>
+      </div>
+
+      <div class="cl-entry">
+        <div class="cl-date">2026年12月13日晚</div>
+        <ul>
+          <li>MQTT 库加载地址全面替换为字节跳动极速节点（<code>lf6-cdn-tos.bytecdntp.com</code>），解决部分手机白屏报错问题。</li>
+          <li>更新日志页重组，将联机开发的迭代过程作为独立版块记录在案。</li>
         </ul>
       </div>
 
@@ -357,6 +418,7 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
           <li>更多模式扩展</li>
           <li>AI 进一步强化（开局库、迭代加深、Web Worker）</li>
           <li>地狱 18 层闯关</li>
+          <li>观战功能、打赏图片替换</li>
         </ul>
       </div>
     </div>
@@ -370,7 +432,7 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
     <div class="author">作者：失踪的小芒</div>
     <div class="lesson-toolbar">
       <button id="lessonBackBtn" class="back">← 主菜单</button>
-      <span id="lessonProgress" class="lesson-progress">第 1 / 6 关</span>
+      <span id="lessonProgress" class="lesson-progress">第 1 / 7 关</span>
       <button id="lessonPrevBtn">← 上一关</button>
       <button id="lessonNextBtn">下一关 →</button>
       <button id="lessonResetBtn">重试本关</button>
@@ -385,6 +447,7 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
 
 </div>
 
+<!-- 各种覆盖层 -->
 <div id="resultOverlay" class="result-overlay">
   <div id="resultBig" class="result-big">胜</div>
   <div id="resultSub" class="result-sub">你赢了</div>
@@ -433,6 +496,12 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
     <button id="netCancelWaitBtn" style="background:#3a2f2f;border:1px solid #6b4a4a;border-radius:9px;padding:10px 20px;color:#e9eef3;font-size:15px;cursor:pointer">取消</button>
   </div>
 </div>
+
+<div id="donationOverlay" class="result-overlay" style="cursor:pointer;">
+  <div style="font-size:20px;font-weight:700;margin-bottom:10px;">支持作者</div>
+  <div style="color:#aeb9c4;font-size:14px;margin-bottom:20px;">赞赏码图片暂时未上传，后续更新补上</div>
+  <div style="font-size:40px;">🧋</div>
+</div>
 <script>
 /* ========== 视图 ========== */
 const viewMenu=document.getElementById('viewMenu');
@@ -453,25 +522,29 @@ function showView(name){
   if(name==='lesson') requestAnimationFrame(()=>startLesson(0));
 }
 
-/* ========== 主菜单 ========== */
+/* ========== 主菜单渲染（梯形布局） ========== */
 const MENU_ITEMS=[
-  {id:'ai',icon:'🤖',title:'人机对弈',desc:'和电脑下 · 可选执黑/执白与难度',action:()=>{vsAI=true;isNetMode=false;showView('game');}},
-  {id:'net',icon:'🌐',title:'联机模式（新！）',desc:'和朋友用房间码开房对弈',action:()=>{
+  {id:'ai',icon:'🤖',title:'人机对弈',desc:'和电脑下，可选难度',isLeft:true,action:()=>{vsAI=true;isNetMode=false;showView('game');}},
+  {id:'pvp',icon:'⚫⚪',title:'双人对弈',desc:'两人同屏轮流走',isLeft:false,action:()=>{vsAI=false;isNetMode=false;showView('game');}},
+  {id:'net',icon:'🌐',title:'联机模式',isNew:true,desc:'房间码开房对弈',isLeft:true,action:()=>{
     document.getElementById('netInputState').style.display='block';
     document.getElementById('netWaitState').style.display='none';
     document.getElementById('netOverlay').classList.add('show');
   }},
-  {id:'pvp',icon:'⚫⚪',title:'双人对弈',desc:'同一台设备 · 两人轮流走',action:()=>{vsAI=false;isNetMode=false;showView('game');}},
-  {id:'lesson',icon:'🎓',title:'新手教学',desc:'一关一关学布阵和吃子',action:()=>showView('lesson')},
-  {id:'tutorial',icon:'📖',title:'教程',desc:'《行棋》简版玩法教程',action:()=>showView('tutorial')},
-  {id:'changelog',icon:'📝',title:'更新日志',desc:'作者闲着没事儿记录一下自己的更新',action:()=>showView('changelog')}
+  {id:'lesson',icon:'🎓',title:'新手教学',desc:'一关一关学规则',isLeft:false,action:()=>showView('lesson')},
+  {id:'tutorial',icon:'📖',title:'教程',desc:'《行棋》玩法说明',isLeft:true,action:()=>showView('tutorial')},
+  {id:'changelog',icon:'📝',title:'更新日志',desc:'作者闲着没事记录',isLeft:false,action:()=>showView('changelog')}
 ];
 function renderMenu(){
   menuGrid.innerHTML='';
   for(const item of MENU_ITEMS){
     const btn=document.createElement('button');
-    btn.className='menu-card';
-    btn.innerHTML=`<div class="menu-icon">${item.icon}</div><div class="menu-title">${item.title}</div><div class="menu-desc">${item.desc}</div>`;
+    btn.className = 'menu-card ' + (item.isLeft ? 'left-trapezoid' : 'right-trapezoid');
+    btn.innerHTML = `
+      <div class="card-desc">${item.desc}</div>
+      <div class="card-title">${item.title}${item.isNew ? '<span class="badge-new">新</span>' : ''}</div>
+      <div class="card-icon">${item.icon}</div>
+    `;
     btn.addEventListener('click',item.action);
     menuGrid.appendChild(btn);
   }
@@ -481,6 +554,15 @@ document.getElementById('backBtn').addEventListener('click',()=>showView('menu')
 document.getElementById('backBtn2').addEventListener('click',()=>showView('menu'));
 document.getElementById('backBtn3').addEventListener('click',()=>showView('menu'));
 document.getElementById('lessonBackBtn').addEventListener('click',()=>showView('menu'));
+
+// 打赏弹窗
+const donationOverlay = document.getElementById('donationOverlay');
+document.getElementById('donationBtn').addEventListener('click', () => {
+  donationOverlay.classList.add('show');
+});
+donationOverlay.addEventListener('click', () => {
+  donationOverlay.classList.remove('show');
+});
 
 /* ========== 联机逻辑（MQTT 公共中转） ========== */
 let mqttClient = null;
@@ -502,7 +584,6 @@ document.getElementById('netJoinBtn').addEventListener('click', () => {
   if (!code) { alert('请输入房间码'); return; }
 
   const btn = document.getElementById('netJoinBtn');
-  const oldText = btn.textContent;
   btn.textContent = '连接中...';
   btn.disabled = true;
 
@@ -516,9 +597,8 @@ document.getElementById('netJoinBtn').addEventListener('click', () => {
   const clientId = 'client_' + Math.random().toString(16).substr(2, 8);
 
   try {
-    // 连接国内的公共 MQTT 服务器
-    mqttClient = mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
-      clientId: clientId, clean: true, connectTimeout: 4000, reconnectPeriod: 1000
+    mqttClient = mqtt.connect('wss://broker-cn.emqx.io:8084/mqtt', {
+      clientId: clientId, clean: true, connectTimeout: 5000, reconnectPeriod: 2000
     });
 
     mqttClient.on('connect', () => {
@@ -533,9 +613,8 @@ document.getElementById('netJoinBtn').addEventListener('click', () => {
       if (topic !== netTopic) return;
       try {
         const data = JSON.parse(message.toString());
-        if (data.sender === clientId) return; // 过滤自己发的
+        if (data.sender === clientId) return;
         
-        // 握手处理
         if (data.type === 'hello') {
           mqttClient.publish(netTopic, JSON.stringify({ type: 'hello-reply', sender: clientId }));
           return;
@@ -551,7 +630,6 @@ document.getElementById('netJoinBtn').addEventListener('click', () => {
           return;
         }
 
-        // 如果还在等待界面，说明对方先手动作，直接触发进入
         if(document.getElementById('netOverlay').classList.contains('show')){
           document.getElementById('netOverlay').classList.remove('show');
           showView('game');
@@ -559,7 +637,6 @@ document.getElementById('netJoinBtn').addEventListener('click', () => {
           msg = `对方已连接，你执${myNetColor==='black'?'黑':'白'}！`;
         }
 
-        // 处理动作
         if (data.type === 'setup') {
           board[data.to.r][data.to.c] = board[data.from.r][data.from.c];
           board[data.from.r][data.from.c] = null;
@@ -569,7 +646,7 @@ document.getElementById('netJoinBtn').addEventListener('click', () => {
           const moving = board[data.from.r][data.from.c];
           board[data.from.r][data.from.c] = null; board[data.to.r][data.to.c] = moving;
           lastMove = data.to; moveCount++; eatMarks = [];
-          resolveCapturesOn(board, N); checkWin();
+          const removed = resolveCapturesOn(board, N); checkWin();
           if (phase !== 'over') switchTurn();
           render();
         } else if (data.type === 'pass') {
@@ -579,7 +656,7 @@ document.getElementById('netJoinBtn').addEventListener('click', () => {
     });
   } catch (err) {
     alert('联机组件加载失败，请检查网络。\n错误信息：' + err.message);
-    btn.textContent = oldText; btn.disabled = false;
+    btn.textContent = '加入/创建'; btn.disabled = false;
   }
 });
 
@@ -654,7 +731,7 @@ const MODE_NAME={7:'七路行棋',9:'九路行棋',13:'十三路行棋',17:'十�
 
 let N=9,board=[],phase='setup',turn='black',selected=null,candidates=[],lastMove=null,moveCount=0,msg='',eatMarks=[];
 let vsAI=false,aiColor='white',aiDifficulty='casual',aiThinking=false,gameToken=0,pendingRestart=false;
-let history=[],undoCount=0;
+let history=[],undoCount=0,noCaptureMoves=0;
 
 const STAR_POINTS={
   7:[[3,3]],
@@ -731,6 +808,7 @@ function initGame(){
   hideResult();
   history=[];
   undoCount=0;
+  noCaptureMoves=0;
   syncAIVisibility();
   N=parseInt(sizeSel.value,10);
   board=Array.from({length:N},()=>Array(N).fill(null));
@@ -856,9 +934,11 @@ function updateStatus(){
   const cnt=countColor();
   const mode=MODE_NAME[N]||`${N} 路行棋`;
   let who=turnName(turn);
+  
   if(isNetMode){
     who = (turn === myNetColor ? '你' : '对方') + `（${turn==='black'?'黑':'白'}）`;
   }
+  
   const aiTurn=(vsAI&&!isNetMode&&turn===aiColor);
   const aiTag=aiTurn?' · <b>AI思考中…</b>':'';
   let s='';
@@ -887,7 +967,7 @@ function handleClick(ev){
   ev.preventDefault();
   if(phase==='over')return;
   if(vsAI&&!isNetMode&&turn===aiColor)return;
-  if(isNetMode && turn!==myNetColor) return; // 联机模式拦截非己方回合
+  if(isNetMode && turn!==myNetColor) return; 
   if(aiThinking)return;
   const rect=canvas.getBoundingClientRect();
   const cell=pointToCell(ev.clientX-rect.left,ev.clientY-rect.top);
@@ -938,11 +1018,29 @@ function handlePlayClick(r,c){
     const moving=board[from.r][from.c];
     board[from.r][from.c]=null;board[r][c]=moving;lastMove={r,c};moveCount++;
     eatMarks=[];clearSelection();
+    
     const removed=resolveCapturesOn(board,N);
     eatMarks=removed.map(p=>({r:p.r,c:p.c}));
+    
     if(isNetMode) sendNetAction({type:'play', from, to:{r,c}});
     msg=removed.length>0?`${turnName(moving.color)} 走一步并吃掉 ${removed.length} 子。`:`${turnName(moving.color)} 走了一步。`;
-    if(checkWin())return;
+    
+    // 防僵持逻辑
+    if (removed.length > 0) noCaptureMoves = 0; else noCaptureMoves++;
+    const cntAfter = countColor();
+    
+    if(checkWin()) return;
+    
+    if ((cntAfter.black <= 3 || cntAfter.white <= 3) && noCaptureMoves >= 20) {
+      phase = 'over';
+      let loser = cntAfter.black <= cntAfter.white ? 'black' : 'white';
+      msg = `连续20手未吃子，子少的一方（${loser==='black'?'黑方':'白方'}）判负。`;
+      if(vsAI && !isNetMode) showResult(loser !== aiSideSel.value);
+      else if(isNetMode) showResult(loser !== myNetColor);
+      render();
+      return;
+    }
+    
     switchTurn();return;
   }
   clearSelection();msg='已取消选择。';
@@ -959,7 +1057,7 @@ function checkWin(){
 }
 function finishSetup(){
   if(phase!=='setup')return;
-  phase='play';turn='black';clearSelection();
+  phase='play';turn='black';clearSelection();noCaptureMoves=0;
   msg='布阵结束，黑方先行。';render();
   if(vsAI&&!isNetMode&&turn===aiColor)maybeRunAI();
 }
@@ -973,7 +1071,7 @@ function passTurn(){
     if(!st||st.color!==turn||st.setupMoved){msg='该子不可固定。';render();return;}
     pushHistory();
     st.setupMoved=true;clearSelection();
-    if(isNetMode) sendNetAction({type:'pass'}); // 布阵停一手同步
+    if(isNetMode) sendNetAction({type:'pass'}); 
     msg=`${turnName(turn)} 固定一子原地不动。`;
     afterSetupStep();render();
     if(vsAI&&!isNetMode&&turn===aiColor&&phase!=='over')maybeRunAI();
@@ -984,8 +1082,20 @@ function passTurn(){
   if(isNetMode && turn!==myNetColor) return;
   pushHistory();
   msg=`${turnName(turn)} 停一手。`;eatMarks=[];switchTurn();
+  
+  noCaptureMoves++;
   if(isNetMode) sendNetAction({type:'pass'});
   render();
+  
+  if ((countColor().black <= 3 || countColor().white <= 3) && noCaptureMoves >= 20) {
+      phase = 'over';
+      let loser = countColor().black <= countColor().white ? 'black' : 'white';
+      msg = `连续20手未吃子，子少的一方（${loser==='black'?'黑方':'白方'}）判负。`;
+      if(vsAI && !isNetMode) showResult(loser !== aiSideSel.value);
+      else if(isNetMode) showResult(loser !== myNetColor);
+      render(); return;
+  }
+  
   if(vsAI&&!isNetMode&&turn===aiColor&&phase!=='over')maybeRunAI();
 }
 
@@ -1004,6 +1114,7 @@ function doUndoAI(){
     if(history[i].turn===aiSideSel.value){
       restoreSnapshot(history[i]);
       history=history.slice(0,i);
+      noCaptureMoves = 0; // 悔棋重置僵持计数
       return true;
     }
   }
@@ -1013,6 +1124,7 @@ function doUndoPvp(){
   if(history.length===0)return false;
   const snap=history.pop();
   restoreSnapshot(snap);
+  noCaptureMoves = 0;
   return true;
 }
 function showPvpConfirm(){
@@ -1044,7 +1156,7 @@ undoBlackBtn.addEventListener('click',()=>{
 });
 undoCancelBtn.addEventListener('click',()=>{undoOverlay.classList.remove('show');});
 undoBtn.addEventListener('click',()=>{
-  if(aiThinking || isNetMode) return; // 联机模式暂不支持悔棋，防止状态不同步
+  if(aiThinking || isNetMode) return; // 联机模式暂不支持悔棋
   if(vsAI){
     if(phase==='play' && undoCount>=5){msg='本局悔棋已达上限（5 次）。';render();return;}
     if(history.length===0){msg='没有可悔的棋。';render();return;}
@@ -1210,24 +1322,46 @@ function pickSubOptimal(rated){
   const candidates=subOptimal.filter(m=>m.score===nextBest).map(m=>m.mv);
   return candidates[Math.floor(Math.random()*candidates.length)];
 }
+
+// 全新动态思考逻辑：距离判定
 function computeAIDelay(mv){
   if(!thinkingSimEl.checked)return 650;
+  
   const opp=aiColor==='black'?'white':'black';
   const nb=simulateMove(board,mv.from,mv.to);
   const before=countColorOn(board)[opp];
   const after=countColorOn(nb)[opp];
+  
+  // 1. 如果能直接吃子，秒下
   if(after<before)return 1000;
   
-  if (moveCount < 10) {
-    return 3000 + 1000 * Math.random(); 
-  } else {
-    const progress = Math.min((moveCount - 10) / 30, 1); 
-    const maxDelay = 4000 + 3000 * progress; 
-    return 3000 + (maxDelay - 3000) * Math.random() * Math.random();
+  // 2. 计算落子点与最近敌方棋子的曼哈顿距离
+  let minDist = Infinity;
+  for(let r=0;r<N;r++){
+    for(let c=0;c<N;c++){
+      if(nb[r][c] && nb[r][c].color === opp){
+        const d = Math.abs(r - mv.to.r) + Math.abs(c - mv.to.c);
+        if(d < minDist) minDist = d;
+      }
+    }
   }
-}
-
-/* ============ 布阵算法 ============ */
+  
+  // 3. 距离远（>=3），直接秒下
+  if(minDist >= 3) return 1000;
+  // 4. 中距离（==2），短考
+  if(minDist === 2) return 2000;
+  
+  // 5. 近距离（贴身肉搏）
+  if (moveCount < 10) {
+    // 前期 1~2 秒
+    return 1000 + 1000 * Math.pow(Math.random(), 2);
+  } else {
+    // 后期 1~5 秒，偏向 1~3 秒
+    const maxDelay = 5000;
+    return 1000 + (maxDelay - 1000) * Math.pow(Math.random(), 2);
+  }
+      }
+  /* ============ 布阵算法 ============ */
 function computeSetupPlan(){
   const cols=N;
   const center=(cols-1)/2;
@@ -1314,11 +1448,24 @@ function executeAIMove(mv){
   if(!moving){aiThinking=false;render();return;}
   board[mv.from.r][mv.from.c]=null;board[mv.to.r][mv.to.c]=moving;
   lastMove=mv.to;moveCount++;eatMarks=[];
+  
   const removed=resolveCapturesOn(board,N);
   eatMarks=removed.map(p=>({r:p.r,c:p.c}));
   msg=removed.length>0?`AI 走一步并吃掉 ${removed.length} 子。`:`AI 走了一步。`;
+  
+  if (removed.length > 0) noCaptureMoves = 0; else noCaptureMoves++;
   aiThinking=false;
+  
   if(checkWin()){render();return;}
+  
+  if ((countColor().black <= 3 || countColor().white <= 3) && noCaptureMoves >= 20) {
+      phase = 'over';
+      let loser = countColor().black <= countColor().white ? 'black' : 'white';
+      msg = `连续20手未吃子，子少的一方（${loser==='black'?'黑方':'白方'}）判负。`;
+      showResult(loser !== aiSideSel.value);
+      render(); return;
+  }
+  
   switchTurn();render();
   if(phase!=='over'&&vsAI&&!isNetMode&&turn===aiColor)maybeRunAI();
 }
@@ -1354,14 +1501,15 @@ function maybeRunAI(){
   },50);
 }
 
-/* ============ 教学模式 ============ */
+/* ============ 教学模式（7关） ============ */
 const LESSONS=[
   {title:'第一关 · 二吃一',hint:'黑方有两子，白方一子。选中上面的黑子，往上走一步，和白方相碰。碰点下方黑子比上方白子多，就能吃掉白子。',size:5,phase:'play',maxMoves:1,stones:[{r:4,c:2,color:'black'},{r:3,c:2,color:'black'},{r:1,c:2,color:'white'}],goal:(b,s)=>countOnBoard(b,s,'white')===0,doneText:'白子被吃掉了。'},
   {title:'第二关 · 三吃二',hint:'黑方三子，白方两子。把左边那个黑子走到中间列，和上方白子相碰。3 对 2，多的一方吃掉少的一方。',size:5,phase:'play',maxMoves:1,stones:[{r:4,c:2,color:'black'},{r:3,c:2,color:'black'},{r:2,c:3,color:'black'},{r:0,c:2,color:'white'},{r:1,c:2,color:'white'}],goal:(b,s)=>countOnBoard(b,s,'white')===0,doneText:'3 对 2，白方两子都被吃掉了。'},
   {title:'第三关 · 横向吃子',hint:'相碰不只在上下，左右相邻也算。把左边的黑子往右走一格，和白子横向相碰。以碰点为界，各数各这一侧的己方子。',size:5,phase:'play',maxMoves:1,stones:[{r:2,c:0,color:'black'},{r:2,c:1,color:'black'},{r:2,c:3,color:'white'}],goal:(b,s)=>countOnBoard(b,s,'white')===0,doneText:'横向相碰，白子被吃掉了。'},
   {title:'第四关 · 数量相同不吃，添子后吃',hint:'现在黑1白1，数量相同，双方都不动。但如果你在相碰点后方添一子，数量就变了。找到能走到后方的那一步。',size:5,phase:'play',maxMoves:1,stones:[{r:3,c:0,color:'black'},{r:4,c:1,color:'black'},{r:2,c:0,color:'white'}],goal:(b,s)=>countOnBoard(b,s,'white')===0,doneText:'后方添子后，黑2对白1，白子被吃掉了。'},
   {title:'第五关 · 布阵基础',hint:'布阵时每个子只能在自己竖列里上下移动一次。把任意一个黑子往上提一格试试。',size:7,phase:'setup',setupDepth:2,maxMoves:1,stones:[{r:6,c:0,color:'black'},{r:6,c:1,color:'black'},{r:6,c:2,color:'black'},{r:6,c:3,color:'black'},{r:6,c:4,color:'black'},{r:6,c:5,color:'black'},{r:6,c:6,color:'black'}],goal:(b,s)=>{for(let c=0;c<s;c++){if(b[5][c])return true;}return false;},doneText:'布阵成功，棋子离开了初始行。'},
-  {title:'第六关 · 横竖同时相碰（一步内完成）',hint:'一步棋同时形成横向和竖向相碰，两个方向分别判定，都可以吃。你只有一次机会，走错即失败。',size:5,phase:'play',maxMoves:1,stones:[{r:2,c:0,color:'black'},{r:2,c:1,color:'black'},{r:3,c:2,color:'black'},{r:4,c:2,color:'black'},{r:1,c:2,color:'white'},{r:2,c:3,color:'white'}],goal:(b,s)=>countOnBoard(b,s,'white')===0,doneText:'一步吃两个，横竖同时相碰。'}
+  {title:'第六关 · 横竖同时相碰',hint:'一步棋同时形成横向和竖向相碰，两个方向分别判定，都可以吃。找到关键落子点，一步吃掉两个。',size:5,phase:'play',maxMoves:1,stones:[{r:2,c:1,color:'black'},{r:3,c:2,color:'black'},{r:4,c:2,color:'black'},{r:2,c:3,color:'white'},{r:1,c:2,color:'white'}],goal:(b,s)=>countOnBoard(b,s,'white')===0,doneText:'一步吃两个，横竖同时相碰。'},
+  {title:'第七关 · 换子',hint:'此时横向黑方多，竖向白方多。走一步试试，虽然自己前面的子会被吃，但能吃掉对方更多子。',size:5,phase:'play',maxMoves:1,stones:[{r:3,c:0,color:'black'},{r:3,c:1,color:'black'},{r:2,c:1,color:'black'},{r:3,c:3,color:'white'},{r:3,c:4,color:'white'},{r:2,c:2,color:'white'},{r:1,c:2,color:'white'}],goal:(b,s)=>countOnBoard(b,s,'white')<=2,doneText:'成功用1个黑子换掉了对面2个白子！'}
 ];
 const lessonCanvas=document.getElementById('lessonCanvas');
 const lessonCtx=lessonCanvas.getContext('2d');
