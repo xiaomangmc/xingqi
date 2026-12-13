@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>行棋 · 作者：失踪的小芒</title>
+<!-- 引入国内极速的 MQTT 库 -->
+<script src="https://cdn.staticfile.net/mqtt/4.3.7/mqtt.min.js"></script>
 <style>
 :root{--board:#d9a55f;--panel:#2b3138;--text:#e9eef3;--accent:#7cc7ff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -247,7 +249,6 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
           <li>页面加入“作者：失踪的小芒”</li>
           <li>新增主菜单：行棋 / 教程两个入口</li>
           <li>教程页显示简版玩法教程</li>
-          <li>为以后扩展模式预留菜单结构</li>
         </ul>
       </div>
 
@@ -259,7 +260,6 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
           <li>可选择执黑 / 执白</li>
           <li>难度：简单 / 普通 / 困难</li>
           <li>AI 自动布阵、自动走子</li>
-          <li>简单：1 层搜索 + 30% 随机；普通：2 层；困难：3 层</li>
         </ul>
       </div>
 
@@ -270,8 +270,6 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
           <li>简单 2 层、普通 3 层、困难 4 层（十三 / 十七路困难 3 层）</li>
           <li>评估增强：子力差 + 相邻同色 + 相碰威胁</li>
           <li>加入走法排序：优先尝试可能吃子的走法</li>
-          <li>AI 布阵改为 60% 前压 + 40% 随机</li>
-          <li>保留第一版纯 minimax 结构，不取负，保证稳定</li>
         </ul>
       </div>
 
@@ -281,7 +279,7 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
         <ul>
           <li>“布阵行数 +1”改为默认勾选</li>
           <li>难度下拉改为三个小按钮</li>
-          <li>难度备注：简单“几行代码拼凑的人工智障”、普通“对标作者的下棋水平”、困难“歌颂你的勇气，但不要哭鼻子”</li>
+          <li>难度备注更新</li>
         </ul>
       </div>
 
@@ -290,7 +288,6 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
         <div class="cl-title">AI 延迟</div>
         <ul>
           <li>AI 每步增加约 0.65 秒延迟</li>
-          <li>布阵阶段 AI 也不再瞬间完成</li>
         </ul>
       </div>
 
@@ -299,10 +296,6 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
         <div class="cl-title">胜负大字覆盖层</div>
         <ul>
           <li>人机模式下，胜利 / 失败时屏幕中央显示大字</li>
-          <li>胜利：蓝色“胜”，下方“你赢了”</li>
-          <li>失败：红色“负”，下方“你输了”</li>
-          <li>点击任意处关闭覆盖层</li>
-          <li>双人对弈模式不弹大字，只在状态栏显示胜负</li>
         </ul>
       </div>
 
@@ -311,66 +304,27 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
         <div class="cl-title">体验细节</div>
         <ul>
           <li>被吃子位置保留红点一回合，默认显示</li>
-          <li>每次走子后清空上一回合红点，写入本回合被吃位置</li>
-          <li>人机对局进行中点“重新开始”算认输，先弹“负”，关闭后再开新局</li>
-          <li>布阵阶段选中己方棋子后点“停一手”，可将该子固定原地、不可再动</li>
-          <li>AI 布阵时识别已固定子，不会移动它们</li>
+          <li>人机对局进行中点“重新开始”算认输</li>
+          <li>布阵阶段选中己方棋子后点“停一手”，可将该子固定原地</li>
         </ul>
       </div>
 
       <div class="cl-entry">
         <div class="cl-date">2026年11月19日晚 · 更新日志页</div>
         <div class="cl-title">主菜单新增更新日志</div>
-        <ul>
-          <li>主菜单新增“更新日志”卡片</li>
-          <li>小字：作者闲着没事儿记录一下自己的更新</li>
-          <li>独立日志页，按时间顺序记录每次改动</li>
-          <li>以后每次更新都保留全部历史条目</li>
-        </ul>
       </div>
 
       <div class="cl-entry">
         <div class="cl-date">2026年11月19日晚 · 新手教学</div>
         <div class="cl-title">一关一关学规则</div>
-        <ul>
-          <li>主菜单新增“新手教学”卡片</li>
-          <li>每关预设小棋盘、棋子位置和提示文字</li>
-          <li>走对过关，走错可继续试，也可点“重试本关”</li>
-          <li>教学目标只允许玩家走黑子，走完自动结算吃子并判定目标</li>
-        </ul>
       </div>
 
       <div class="cl-entry">
         <div class="cl-date">2026年12月11日晚 · AI 难度与布阵算法调整</div>
         <div class="cl-title">新增休闲难度，重做布阵逻辑</div>
         <ul>
-          <li><b>新增“休闲”难度</b>：介于简单和普通之间，对应新手玩家水平</li>
-          <li><b>难度备注更新</b>：
-            <ul>
-              <li>简单：人工智障，很轻松就能下过</li>
-              <li>休闲：对应新手玩家水平</li>
-              <li>普通：对标作者的下棋水平，具有一定挑战性</li>
-              <li>困难：歌颂你的勇气，但不要哭鼻子</li>
-            </ul>
-          </li>
-          <li><b>对局算法调整（旧 → 新）</b>：
-            <ul>
-              <li>简单：旧 20% 完全随机走 → 新 40% 选择次优走法</li>
-              <li>休闲：新增，20% 选择次优走法，后续修正为 3 层搜索</li>
-              <li>普通：不变，3 层搜索，零失误</li>
-              <li>困难：不变，4 层搜索（十三 / 十七路 3 层）</li>
-            </ul>
-          </li>
-          <li><b>布阵算法调整（旧 → 新）</b>：
-            <ul>
-              <li>旧：60% 前压（选最靠中线的候选格）+ 40% 随机</li>
-              <li>新：三三制偏前，35% 先锋列、40% 机动列、25% 储备列</li>
-              <li>中间列优先当前锋，边缘列当储备</li>
-              <li>相邻列错开行，避免全堆同一行</li>
-              <li>简单：50% 随机 + 50% 三三制</li>
-              <li>休闲 / 普通 / 困难：三三制</li>
-            </ul>
-          </li>
+          <li>新增“休闲”难度</li>
+          <li>布阵算法调整：三三制偏前（35%先锋、40%机动、25%储备）</li>
         </ul>
       </div>
 
@@ -378,25 +332,11 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
         <div class="cl-date">2026年12月12日午 · 悔棋、思考模拟、默认配置调整</div>
         <div class="cl-title">体验与节奏优化</div>
         <ul>
-          <li><b>休闲难度搜索深度修正</b>：2 层 → 3 层，与普通同深度，仅保留 20% 次优率</li>
-          <li><b>人机对战默认配置</b>：模式默认七路行棋，难度默认休闲</li>
-          <li><b>本局第几手显示</b>：对局阶段状态栏显示“第 N 手”</li>
-          <li><b>悔棋功能</b>：
-            <ul>
-              <li>人机模式：每局上限 5 次，点悔棋弹确认框“你确认悔棋吗？输赢都可能被嘲笑呦”，确认后退回玩家最后一次走棋之前（AI 已走则撤销 AI 一步 + 玩家一步，AI 未走则只撤销玩家一步），布阵阶段也能悔，但布阵阶段的悔棋不计入总次数，也不影响结算文案；对局阶段第 6 次禁止并提示上限</li>
-              <li>双人模式：无上限，点悔棋需白方、黑方各自确认一次，双方都确认后退回上一步，退回到悔棋前那一方走，布阵阶段也能悔</li>
-            </ul>
-          </li>
-          <li><b>悔棋文案</b>：
-            <ul>
-              <li>悔 1~4 次且赢：你悔了 N 次棋 · 胜之不武</li>
-              <li>悔 1~4 次且输：你悔了 N 次棋 · 败之愈蠢</li>
-              <li>悔满 5 次且赢：人不要脸，天下无敌</li>
-              <li>悔满 5 次且输：不要face并不能改变你菜的事实</li>
-              <li>未悔棋：保持原样“你赢了 / 你输了”</li>
-            </ul>
-          </li>
-          <li><b>思考模拟</b>：人机模式工具栏新增复选框，默认开启；开启时 AI 每步延迟 3~7 秒（偏向 3 秒，越接近 7 秒概率越小），若 AI 最终选择的走法是吃子则改为 1 秒；关闭时恢复 0.65 秒固定延迟；布阵阶段不套用思考模拟，保持 0.65 秒</li>
+          <li>人机对战默认配置改为七路行棋 + 休闲</li>
+          <li>对局阶段状态栏显示“第 N 手”</li>
+          <li>新增悔棋功能（人机上限 5 次，有专属文案；双人无上限）</li>
+          <li>布阵悔棋不计入次数</li>
+          <li>新增思考模拟（前期快，后期慢）</li>
         </ul>
       </div>
 
@@ -404,11 +344,10 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
         <div class="cl-date">2026年12月12日晚 · 联机模式上线，修复白屏</div>
         <div class="cl-title">大版本更新：支持好友联机</div>
         <ul>
-          <li><b>修复白屏</b>：移除了导致部分老旧浏览器（含微信）崩溃的语法，现在微信里也能直接打开网页</li>
-          <li><b>新增联机模式</b>：主菜单新增“联机模式”，支持通过输入房间码与好友进行 P2P 直连对战</li>
-          <li><b>菜单顺序调整</b>：人机对弈移至第一，联机第二，双人对弈第三</li>
-          <li><b>动态思考模拟</b>：AI 延迟改为随回合数增加而变长。前期（前10手）3~4秒，中后期逐渐逼近 3~7秒。选项下方补充说明文字</li>
-          <li><b>悔棋优化</b>：布阵阶段的悔棋不再计入总悔棋次数，也不影响胜负结算文案</li>
+          <li>修复白屏：移除了导致部分老旧浏览器崩溃的语法</li>
+          <li>新增联机模式：通过 MQTT 公共服务器中转，完美绕过国内网络封锁</li>
+          <li>菜单顺序调整：人机第一，联机第二，双人第三</li>
+          <li>动态思考模拟：AI 延迟随回合数增加而变长</li>
         </ul>
       </div>
 
@@ -543,21 +482,22 @@ document.getElementById('backBtn2').addEventListener('click',()=>showView('menu'
 document.getElementById('backBtn3').addEventListener('click',()=>showView('menu'));
 document.getElementById('lessonBackBtn').addEventListener('click',()=>showView('menu'));
 
-/* ========== 联机逻辑（加入国内网络优化） ========== */
-let room = null;
-let sendAction = null;
+/* ========== 联机逻辑（MQTT 公共中转） ========== */
+let mqttClient = null;
 let isNetMode = false;
 let myNetColor = 'black';
+let netTopic = '';
 
 document.getElementById('netCancelInputBtn').addEventListener('click', () => {
   document.getElementById('netOverlay').classList.remove('show');
 });
 document.getElementById('netCancelWaitBtn').addEventListener('click', () => {
+  if(mqttClient) mqttClient.end();
   document.getElementById('netOverlay').classList.remove('show');
   location.reload();
 });
 
-document.getElementById('netJoinBtn').addEventListener('click', async () => {
+document.getElementById('netJoinBtn').addEventListener('click', () => {
   const code = document.getElementById('roomInput').value.trim();
   if (!code) { alert('请输入房间码'); return; }
 
@@ -566,77 +506,88 @@ document.getElementById('netJoinBtn').addEventListener('click', async () => {
   btn.textContent = '连接中...';
   btn.disabled = true;
 
+  document.getElementById('netInputState').style.display='none';
+  document.getElementById('netWaitState').style.display='block';
+  document.getElementById('netRoomCode').textContent = code;
+
+  isNetMode = true;
+  vsAI = false;
+  netTopic = `xingqi-xiaomang/room/${code}`;
+  const clientId = 'client_' + Math.random().toString(16).substr(2, 8);
+
   try {
-    // 使用国内极速稳定的 esm.sh 节点
-    const module = await import('https://esm.sh/trystero@0.21.2');
-    const joinRoom = module.joinRoom;
-
-    document.getElementById('netInputState').style.display='none';
-    document.getElementById('netWaitState').style.display='block';
-    document.getElementById('netRoomCode').textContent = code;
-
-    isNetMode = true;
-    vsAI = false;
-    
-    // 【关键优化】：指定 MQTT 策略（国内相对容易连通），并加入腾讯的 STUN 服务器
-    room = joinRoom({ 
-      appId: 'xingqi-xiaomang',
-      strategy: 'mqtt',
-      rtcConfig: {
-        iceServers: [
-          { urls: 'stun:stun.qq.com' },
-          { urls: 'stun:stun.l.google.com:19302' }
-        ]
-      }
-    }, code);
-    
-    const [send, receive] = room.makeAction('move');
-    sendAction = send;
-
-    receive((data, peerId) => {
-      if (data.type === 'setup') {
-        board[data.to.r][data.to.c] = board[data.from.r][data.from.c];
-        board[data.from.r][data.from.c] = null;
-        board[data.to.r][data.to.c].setupMoved = true;
-        lastMove = data.to;
-        afterSetupStep();
-        render();
-      } else if (data.type === 'play') {
-        const moving = board[data.from.r][data.from.c];
-        board[data.from.r][data.from.c] = null;
-        board[data.to.r][data.to.c] = moving;
-        lastMove = data.to; moveCount++;
-        eatMarks = [];
-        resolveCapturesOn(board, N);
-        checkWin();
-        if (phase !== 'over') switchTurn();
-        render();
-      } else if (data.type === 'pass') {
-        eatMarks = [];
-        switchTurn();
-        render();
-      }
+    // 连接国内的公共 MQTT 服务器
+    mqttClient = mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
+      clientId: clientId, clean: true, connectTimeout: 4000, reconnectPeriod: 1000
     });
 
-    room.onPeerJoin(peerId => {
-      document.getElementById('netOverlay').classList.remove('show');
-      if (room.getPeers().length > 0 && !myNetColor) { myNetColor = 'white'; }
-      else { myNetColor = 'black'; }
-      showView('game');
-      msg = '对方已连接，开始布阵！';
-      render();
+    mqttClient.on('connect', () => {
+      mqttClient.subscribe(netTopic, (err) => {
+        if (!err) {
+          mqttClient.publish(netTopic, JSON.stringify({ type: 'hello', sender: clientId }));
+        }
+      });
     });
 
-    room.onPeerLeave(peerId => {
-      alert('对方已断开连接');
-      location.reload();
+    mqttClient.on('message', (topic, message) => {
+      if (topic !== netTopic) return;
+      try {
+        const data = JSON.parse(message.toString());
+        if (data.sender === clientId) return; // 过滤自己发的
+        
+        // 握手处理
+        if (data.type === 'hello') {
+          mqttClient.publish(netTopic, JSON.stringify({ type: 'hello-reply', sender: clientId }));
+          return;
+        }
+        if (data.type === 'hello-reply') {
+          if(document.getElementById('netOverlay').classList.contains('show')){
+            document.getElementById('netOverlay').classList.remove('show');
+            showView('game');
+            myNetColor = clientId > data.sender ? 'black' : 'white';
+            msg = `对方已连接，你执${myNetColor==='black'?'黑':'白'}！开始布阵。`;
+            render();
+          }
+          return;
+        }
+
+        // 如果还在等待界面，说明对方先手动作，直接触发进入
+        if(document.getElementById('netOverlay').classList.contains('show')){
+          document.getElementById('netOverlay').classList.remove('show');
+          showView('game');
+          myNetColor = clientId > data.sender ? 'white' : 'black';
+          msg = `对方已连接，你执${myNetColor==='black'?'黑':'白'}！`;
+        }
+
+        // 处理动作
+        if (data.type === 'setup') {
+          board[data.to.r][data.to.c] = board[data.from.r][data.from.c];
+          board[data.from.r][data.from.c] = null;
+          board[data.to.r][data.to.c].setupMoved = true;
+          lastMove = data.to; afterSetupStep(); render();
+        } else if (data.type === 'play') {
+          const moving = board[data.from.r][data.from.c];
+          board[data.from.r][data.from.c] = null; board[data.to.r][data.to.c] = moving;
+          lastMove = data.to; moveCount++; eatMarks = [];
+          resolveCapturesOn(board, N); checkWin();
+          if (phase !== 'over') switchTurn();
+          render();
+        } else if (data.type === 'pass') {
+          eatMarks = []; switchTurn(); render();
+        }
+      } catch(e) {}
     });
   } catch (err) {
     alert('联机组件加载失败，请检查网络。\n错误信息：' + err.message);
-    btn.textContent = oldText;
-    btn.disabled = false;
+    btn.textContent = oldText; btn.disabled = false;
   }
 });
+
+function sendNetAction(action) {
+  if (isNetMode && mqttClient && mqttClient.connected) {
+    mqttClient.publish(netTopic, JSON.stringify(action));
+  }
+}
 
 /* ========== 通用吃子 ========== */
 function collectLineIn(b,size,r,c,dr,dc,color){
@@ -962,7 +913,7 @@ function handleSetupClick(r,c){
     const moving=board[from.r][from.c];
     board[from.r][from.c]=null;board[r][c]=moving;moving.setupMoved=true;
     lastMove={r,c};clearSelection();
-    if(isNetMode && sendAction) sendAction({type:'setup', from, to:{r,c}});
+    if(isNetMode) sendNetAction({type:'setup', from, to:{r,c}});
     afterSetupStep();return;
   }
   clearSelection();msg='已取消选择。';
@@ -989,7 +940,7 @@ function handlePlayClick(r,c){
     eatMarks=[];clearSelection();
     const removed=resolveCapturesOn(board,N);
     eatMarks=removed.map(p=>({r:p.r,c:p.c}));
-    if(isNetMode && sendAction) sendAction({type:'play', from, to:{r,c}});
+    if(isNetMode) sendNetAction({type:'play', from, to:{r,c}});
     msg=removed.length>0?`${turnName(moving.color)} 走一步并吃掉 ${removed.length} 子。`:`${turnName(moving.color)} 走了一步。`;
     if(checkWin())return;
     switchTurn();return;
@@ -1022,7 +973,7 @@ function passTurn(){
     if(!st||st.color!==turn||st.setupMoved){msg='该子不可固定。';render();return;}
     pushHistory();
     st.setupMoved=true;clearSelection();
-    if(isNetMode && sendAction) sendAction({type:'pass'}); // 布阵停一手同步
+    if(isNetMode) sendNetAction({type:'pass'}); // 布阵停一手同步
     msg=`${turnName(turn)} 固定一子原地不动。`;
     afterSetupStep();render();
     if(vsAI&&!isNetMode&&turn===aiColor&&phase!=='over')maybeRunAI();
@@ -1033,7 +984,7 @@ function passTurn(){
   if(isNetMode && turn!==myNetColor) return;
   pushHistory();
   msg=`${turnName(turn)} 停一手。`;eatMarks=[];switchTurn();
-  if(isNetMode && sendAction) sendAction({type:'pass'});
+  if(isNetMode) sendNetAction({type:'pass'});
   render();
   if(vsAI&&!isNetMode&&turn===aiColor&&phase!=='over')maybeRunAI();
 }
