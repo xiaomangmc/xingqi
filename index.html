@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>行棋 · 作者：失踪的小芒</title>
-<!-- 引入 360 极速节点，防止部分手机拦截 -->
-<script src="https://lib.baomitu.com/mqtt/4.3.7/mqtt.min.js"></script>
+<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
 <style>
 :root{--board:#d9a55f;--panel:#2b3138;--text:#e9eef3;--accent:#7cc7ff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -17,18 +16,18 @@ h1{font-size:17px;margin:0 0 2px;font-weight:700;letter-spacing:.5px}
 h1 small{font-weight:400;color:#9aa6b2;font-size:12px;margin-left:6px}
 .author{font-size:12px;color:#9aa6b2;margin:0 0 12px}
 
-/* 主菜单与梯形拼接 */
+/* 主菜单与木质质感梯形 */
 .menu-hero{text-align:center;padding:18px 0 10px}
 .menu-hero h1{font-size:26px;margin:0 0 6px;letter-spacing:4px}
 .menu-hero .author{margin:0}
 .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:14px}
-.menu-card{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#333c46,#272d34);border:none;padding:16px 10px;color:var(--text);cursor:pointer;text-align:center;transition:transform .15s,filter .15s;touch-action:manipulation;position:relative;height:110px;}
-.menu-card:hover{transform:scale(1.02);filter:brightness(1.1);z-index:2}
+.menu-card{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#3b3127,#241b13);border:1px solid #523f2e;padding:16px 10px;color:var(--text);cursor:pointer;text-align:center;transition:transform .15s,filter .15s;touch-action:manipulation;position:relative;height:110px;box-shadow:inset 0 0 15px rgba(0,0,0,0.5);}
+.menu-card:hover{transform:scale(1.02);filter:brightness(1.2);z-index:2}
 .menu-card:active{transform:scale(0.98)}
 .menu-card.left-trapezoid{clip-path:polygon(0 0, 100% 20%, 100% 80%, 0 100%);margin-right:2px;}
 .menu-card.right-trapezoid{clip-path:polygon(0 20%, 100% 0, 100% 100%, 0 80%);margin-left:2px;}
-.card-desc{font-size:11px;color:#8d99a6;margin-bottom:4px;line-height:1.2}
-.card-title{font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px;}
+.card-desc{font-size:11px;color:#b8a999;margin-bottom:4px;line-height:1.2}
+.card-title{font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px;color:#f4e8d9}
 .badge-new{font-size:9px;background:#e74c3c;color:#fff;padding:1px 4px;border-radius:4px;font-weight:normal}
 .card-icon{font-size:26px;line-height:1;margin-top:4px}
 
@@ -48,6 +47,8 @@ h1 small{font-weight:400;color:#9aa6b2;font-size:12px;margin-left:6px}
 .tutorial ul{margin:6px 0;padding-left:20px}
 .tutorial li{margin:3px 0}
 .tutorial .note{background:#2a3138;border:1px solid #3d4650;border-radius:10px;padding:8px 10px;margin-top:8px;color:#cbd5df;font-size:13px}
+
+/* 日志 */
 .changelog{background:linear-gradient(160deg,#2f363f,#262b31);border:1px solid #3d4650;border-radius:16px;padding:18px 18px 22px;box-shadow:0 10px 26px #0005;line-height:1.65;font-size:14px}
 .changelog h2{font-size:19px;margin:0 0 4px}
 .changelog .cl-author{font-size:12px;color:#9aa6b2;margin:0 0 14px}
@@ -56,11 +57,11 @@ h1 small{font-weight:400;color:#9aa6b2;font-size:12px;margin-left:6px}
 .cl-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px}
 .cl-entry ul{margin:4px 0 0;padding-left:18px;color:#cbd5df;font-size:13px}
 .cl-entry li{margin:2px 0}
-.cl-entry ul ul{margin:2px 0;padding-left:16px}
 .cl-future{border-left:3px solid #6b4a4a;padding:2px 0 2px 10px;margin:16px 0 6px}
 .cl-future .cl-title{color:#e0a9a9}
 .cl-section-title{font-size:16px;font-weight:700;color:#ffd166;margin:24px 0 10px;padding-bottom:6px;border-bottom:1px dashed #46525f;}
 
+/* 工具栏 */
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid #3d4650;border-radius:12px;padding:10px;margin-bottom:10px;box-shadow:0 8px 24px #0005}
 .toolbar button,.toolbar select{background:#343c45;color:var(--text);border:1px solid #4b5662;border-radius:9px;padding:8px 10px;font-size:14px;cursor:pointer;touch-action:manipulation}
 .toolbar button.primary{background:#245b82;border-color:#3a82b8}
@@ -68,27 +69,34 @@ h1 small{font-weight:400;color:#9aa6b2;font-size:12px;margin-left:6px}
 .toolbar button.back:hover{background:#4a3a3a}
 .toolbar button.undo{background:#4a3a1f;border-color:#7a6a2f}
 .toolbar button.undo:hover{background:#5a4a2f}
-.check{display:inline-flex;align-items:center;gap:6px;background:#343c45;color:var(--text);border:1px solid #4b5662;border-radius:9px;padding:8px 10px;font-size:14px;cursor:pointer;user-select:none;touch-action:manipulation}
+.check{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;background:#343c45;color:var(--text);border:1px solid #4b5662;border-radius:9px;padding:8px 10px;font-size:14px;cursor:pointer;user-select:none;touch-action:manipulation}
+.check-row{display:flex;align-items:center;gap:6px;}
 .check input{width:16px;height:16px;accent-color:#3a82b8}
+.check-note{font-size:10px;color:#8d99a6;margin-left:22px;line-height:1;}
 .ai-only[hidden]{display:none}
-.diff-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.diff-group{display:flex;flex-direction:column;gap:6px;background:#343c45;border:1px solid #4b5662;border-radius:9px;padding:8px;}
 .diff-label{font-size:14px;color:var(--text)}
-.diff-btns{display:flex;gap:6px;flex-wrap:wrap}
-.diff-btn{display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:#343c45;color:var(--text);border:1px solid #4b5662;border-radius:9px;padding:5px 10px;cursor:pointer;text-align:left;touch-action:manipulation}
+.diff-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.diff-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#272d34;color:var(--text);border:1px solid #4b5662;border-radius:9px;padding:6px;cursor:pointer;text-align:center;touch-action:manipulation}
 .diff-btn.active{background:#245b82;border-color:#3a82b8}
-.diff-name{font-size:14px;line-height:1.2}
+.diff-name{font-size:14px;font-weight:700;line-height:1.2}
 .diff-note{font-size:10px;color:#8d99a6;line-height:1.2}
 .diff-btn.active .diff-note{color:#a9cdea}
-.status{flex:1;min-width:180px;font-size:13px;color:#cbd5df;line-height:1.4}
-.status b{color:var(--accent)}
-.board-wrap{position:relative;width:100%;aspect-ratio:1/1;max-height:82vh;background:var(--board);border-radius:14px;overflow:hidden;box-shadow:0 16px 40px #0008,inset 0 0 0 1px #0003;touch-action:manipulation}
+
+/* 状态栏移到棋盘下方 */
+.board-wrap{position:relative;width:100%;aspect-ratio:1/1;max-height:80vh;background:var(--board);border-radius:14px;overflow:hidden;box-shadow:0 16px 40px #0008,inset 0 0 0 1px #0003;touch-action:manipulation}
 canvas{width:100%;height:100%;display:block;touch-action:manipulation}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#aeb9c4;margin-top:8px}
+.status-board{font-size:13px;color:#cbd5df;line-height:1.4;margin-top:12px;text-align:center;background:var(--panel);padding:10px;border-radius:10px;border:1px solid #3d4650;}
+.status-board b{color:var(--accent)}
+.divider{height:1px;background:#3d4650;border:none;margin:12px 0;}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#aeb9c4;}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:4px}
 .dot.candidate{background:#7cc7ff;box-shadow:0 0 0 2px #7cc7ff55}
 .dot.last{background:#ffd166;box-shadow:0 0 0 2px #ffd16655}
 .dot.eat{background:#ff6b6b;box-shadow:0 0 0 2px #ff6b6b55}
-.hint{font-size:12px;color:#9aa6b2;margin-top:6px;line-height:1.5}
+.hint{font-size:12px;color:#9aa6b2;margin-top:8px;line-height:1.5}
+
+/* 弹窗层 */
 .result-overlay{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:rgba(10,12,15,.72);z-index:100;opacity:0;pointer-events:none;transition:opacity .3s}
 .result-overlay.show{opacity:1;pointer-events:auto}
 .result-big{font-size:min(38vw,260px);font-weight:900;line-height:1;letter-spacing:8px;text-shadow:0 8px 40px #000}
@@ -115,19 +123,12 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
 </head>
 <body>
 <div class="app">
-
   <div id="viewMenu" class="view">
-    <div class="menu-hero">
-      <h1>行 棋</h1>
-      <div class="author">作者：失踪的小芒</div>
-    </div>
+    <div class="menu-hero"><h1>行 棋</h1><div class="author">作者：失踪的小芒</div></div>
     <div class="menu-grid" id="menuGrid"></div>
     <button class="donation-card" id="donationBtn">
       <div class="donation-icon">🧋</div>
-      <div class="donation-text">
-        <div class="donation-title">支持作者</div>
-        <div class="donation-desc">如果觉得好玩，可以请作者喝杯奶茶</div>
-      </div>
+      <div class="donation-text"><div class="donation-title">支持作者</div><div class="donation-desc">如果觉得好玩，可以请作者喝杯奶茶</div></div>
     </button>
   </div>
 
@@ -159,21 +160,24 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
           <button type="button" class="diff-btn" data-diff="hard"><span class="diff-name">困难</span><span class="diff-note">歌颂你的勇气，但不要哭鼻子</span></button>
         </div>
       </div>
-      <label class="check ai-only" id="thinkingSimWrap" hidden style="flex-direction:column;align-items:flex-start;gap:2px;">
-        <div style="display:flex;align-items:center;gap:6px;">
-          <input type="checkbox" id="thinkingSim" checked> 
-          <span>思考模拟</span>
-        </div>
-        <span style="font-size:10px;color:#8d99a6;margin-left:22px;line-height:1;">关闭可以让AI下棋更迅速</span>
+      <label class="check ai-only" id="thinkingSimWrap" hidden>
+        <div class="check-row"><input type="checkbox" id="thinkingSim" checked> 思考模拟</div>
+        <span class="check-note">关闭可以让AI下棋更迅速</span>
       </label>
-      <label class="check" title="勾选后所有模式的布阵行数都 +1"><input type="checkbox" id="depthBoost" checked> 布阵行数 +1</label>
+      <label class="check">
+        <div class="check-row"><input type="checkbox" id="depthBoost" checked> 布阵行数 +1</div>
+        <span class="check-note">打开可以加快节奏</span>
+      </label>
       <button id="restartBtn" class="primary">重新开始</button>
       <button id="finishSetupBtn">结束布阵</button>
       <button id="passBtn">停一手</button>
       <button id="undoBtn" class="undo">悔棋</button>
-      <div class="status" id="status"></div>
     </div>
+    
     <div class="board-wrap"><canvas id="board"></canvas></div>
+    
+    <div id="status" class="status-board"></div>
+    <hr class="divider">
     <div class="legend">
       <span><i class="dot candidate"></i>可走位置</span>
       <span><i class="dot last"></i>上一步</span>
@@ -181,6 +185,7 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
     </div>
     <div class="hint" id="hint"></div>
   </div>
+
   <div id="viewTutorial" class="view" hidden>
     <h1>教程 <small>《行棋》简版玩法</small></h1>
     <div class="author">作者：失踪的小芒</div>
@@ -377,39 +382,59 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
         </ul>
       </div>
 
+      <div class="cl-entry">
+        <div class="cl-date">2026年12月14日午 · UI精修与规则完善</div>
+        <div class="cl-title">体验细节打磨</div>
+        <ul>
+          <li><b>UI 界面重构</b>：主菜单卡片加入木纹质感；双人对弈与人机对弈位置互换；难度按钮改为 2×2 网格排列。</li>
+          <li><b>状态提示优化</b>：将状态文字移至棋盘下方，与图例隔开；上一步提示增加黄光效果。</li>
+          <li><b>打赏接入</b>：接入 zanshang.png 赞赏码，替换文字占位。</li>
+          <li><b>教程完善</b>：教程页正式加入 20 手防僵持规则说明。</li>
+        </ul>
+      </div>
+
       <div class="cl-section-title">📡 联机模式开发记录</div>
 
       <div class="cl-entry">
         <div class="cl-date">2026年12月12日午</div>
         <ul>
-          <li>引入 Trystero 库进行 P2P 联机初测，因默认海外节点被网络屏蔽，出现 <code>Failed to fetch</code> 报错。</li>
-          <li>尝试替换为淘宝 NPM 镜像站（<code>registry.npmmirror.com</code>）获取代码，由于抓取到了 JSON 格式的包信息说明而非源码，导致浏览器解析报错 <code>Unexpected token ':'</code>（冒号错误）。</li>
-          <li>尝试利用 MT 管理器进行本地文件部署，因在手机浏览器复制网页代码时混入了非法符号，导致本地文件加载失败。</li>
-          <li>更换 <code>esm.sh</code> 网络节点，并查阅文档修复了联机库新版 API 引起的 <code>room.onMessage</code> 失效问题，成功弹出联机等待界面。</li>
+          <li>引入 Trystero 库进行 P2P 联机初测，因默认海外节点被网络屏蔽，报错 <code>Failed to fetch</code>。</li>
+          <li>换用淘宝 NPM 镜像站获取代码，抓取到 JSON 格式说明而非源码，导致浏览器报错 <code>Unexpected token ':'</code>。</li>
+          <li>尝试利用 MT 管理器本地部署，因复制混入非法符号导致加载失败。</li>
+          <li>更换 <code>esm.sh</code> 节点，修复新版 API 引起的 <code>room.onMessage</code> 失效问题，成功弹出等待界面。</li>
+          <li>使用真实设备及热点测试，发现 P2P 被国内运营商封锁。</li>
         </ul>
       </div>
 
       <div class="cl-entry">
         <div class="cl-date">2026年12月12日晚</div>
         <ul>
-          <li>使用两台真实设备及热点局域网进行联机测试，发现均卡在“等待对方加入”，确认国内网络环境与运营商已阻断 WebRTC 的 P2P 穿透信令。</li>
-          <li>放弃 P2P 直连方案，接入国内 MQTT 公共服务器（<code>broker.emqx.io</code>），转为 WebSocket 消息中转方案，成功实现数据同步。</li>
-          <li>尝试开发第三人观战逻辑，经测试发现由于多端状态同步存在冲突，极易导致游戏卡死，暂缓该功能的开发。</li>
+          <li>放弃 P2P，接入 MQTT 公共服务器（<code>broker.emqx.io</code>），转为 WebSocket 消息中转，成功初步同步。</li>
+          <li>尝试开发第三人观战逻辑，因多端状态冲突导致卡死，暂缓开发。</li>
         </ul>
       </div>
 
       <div class="cl-entry">
         <div class="cl-date">2026年12月13日午</div>
         <ul>
-          <li>部分手机出现 <code>mqtt is not defined</code> 报错，排查发现是原 MQTT 库的 CDN 节点被部分网络运营商拦截。</li>
+          <li>部分手机出现 <code>mqtt is not defined</code> 报错，原 MQTT CDN 被拦截。</li>
+          <li>重组更新日志页，将联机开发记录独立出常规日志。</li>
         </ul>
       </div>
 
       <div class="cl-entry">
         <div class="cl-date">2026年12月13日晚</div>
         <ul>
-          <li>MQTT 库加载地址全面替换为 360 极速节点（<code>lib.baomitu.com</code>），解决部分手机白屏报错问题。</li>
-          <li>更新日志页重组，将联机开发的迭代过程作为独立版块记录在案。</li>
+          <li>MQTT 库加载地址替换为 360 极速节点（<code>lib.baomitu.com</code>）。</li>
+          <li>修复了身份判断冲突导致双端卡在等待界面的逻辑死锁。</li>
+        </ul>
+      </div>
+
+      <div class="cl-entry">
+        <div class="cl-date">2026年12月14日午</div>
+        <ul>
+          <li>为提升连通率，MQTT 库加载地址更换为 <code>unpkg</code> 节点。</li>
+          <li>联机等待界面加入实时服务器连接状态提示。</li>
         </ul>
       </div>
 
@@ -419,7 +444,7 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
           <li>更多模式扩展</li>
           <li>AI 进一步强化（开局库、迭代加深、Web Worker）</li>
           <li>地狱 18 层闯关</li>
-          <li>观战功能、打赏图片替换</li>
+          <li>观战功能</li>
         </ul>
       </div>
     </div>
@@ -445,10 +470,8 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
     </div>
     <div class="lesson-status" id="lessonStatus"></div>
   </div>
-
 </div>
 
-<!-- 各种覆盖层 -->
 <div id="resultOverlay" class="result-overlay">
   <div id="resultBig" class="result-big">胜</div>
   <div id="resultSub" class="result-sub">你赢了</div>
@@ -492,7 +515,7 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
   </div>
   
   <div id="netWaitState" style="display:none;text-align:center;">
-    <div style="font-size:22px;font-weight:700" id="netTitle">等待对方加入...</div>
+    <div style="font-size:22px;font-weight:700" id="netTitle">正在连接服务器...</div>
     <div style="margin:10px 0 16px;color:#aeb9c4;font-size:14px" id="netSub">房间码：<span id="netRoomCode" style="color:#7cc7ff; font-size:20px; font-weight:bold; letter-spacing:2px;"></span></div>
     <button id="netCancelWaitBtn" style="background:#3a2f2f;border:1px solid #6b4a4a;border-radius:9px;padding:10px 20px;color:#e9eef3;font-size:15px;cursor:pointer">取消</button>
   </div>
@@ -500,8 +523,8 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
 
 <div id="donationOverlay" class="result-overlay" style="cursor:pointer;">
   <div style="font-size:20px;font-weight:700;margin-bottom:10px;">支持作者</div>
-  <div style="color:#aeb9c4;font-size:14px;margin-bottom:20px;">赞赏码图片暂时未上传，后续更新补上</div>
-  <div style="font-size:40px;">🧋</div>
+  <div style="color:#aeb9c4;font-size:14px;margin-bottom:20px;">感谢支持</div>
+  <img src="zanshang.png" style="width: 100%; max-width: 280px; border-radius: 12px; box-shadow: 0 0 20px rgba(255,209,102,0.3);">
 </div>
 <script>
 /* ========== 视图 ========== */
@@ -523,10 +546,10 @@ function showView(name){
   if(name==='lesson') requestAnimationFrame(()=>startLesson(0));
 }
 
-/* ========== 主菜单渲染（梯形布局） ========== */
+/* ========== 主菜单渲染 ========== */
 const MENU_ITEMS=[
-  {id:'ai',icon:'🤖',title:'人机对弈',desc:'和电脑下，可选难度',isLeft:true,action:()=>{vsAI=true;isNetMode=false;showView('game');}},
-  {id:'pvp',icon:'⚫⚪',title:'双人对弈',desc:'两人同屏轮流走',isLeft:false,action:()=>{vsAI=false;isNetMode=false;showView('game');}},
+  {id:'pvp',icon:'⚫⚪',title:'双人对弈',desc:'两人同屏轮流走',isLeft:true,action:()=>{vsAI=false;isNetMode=false;showView('game');}},
+  {id:'ai',icon:'🤖',title:'人机对弈',desc:'和电脑下，可选难度',isLeft:false,action:()=>{vsAI=true;isNetMode=false;showView('game');}},
   {id:'net',icon:'🌐',title:'联机模式',isNew:true,desc:'房间码开房对弈',isLeft:true,action:()=>{
     document.getElementById('netInputState').style.display='block';
     document.getElementById('netWaitState').style.display='none';
@@ -556,14 +579,9 @@ document.getElementById('backBtn2').addEventListener('click',()=>showView('menu'
 document.getElementById('backBtn3').addEventListener('click',()=>showView('menu'));
 document.getElementById('lessonBackBtn').addEventListener('click',()=>showView('menu'));
 
-// 打赏弹窗
 const donationOverlay = document.getElementById('donationOverlay');
-document.getElementById('donationBtn').addEventListener('click', () => {
-  donationOverlay.classList.add('show');
-});
-donationOverlay.addEventListener('click', () => {
-  donationOverlay.classList.remove('show');
-});
+document.getElementById('donationBtn').addEventListener('click', () => donationOverlay.classList.add('show'));
+donationOverlay.addEventListener('click', () => donationOverlay.classList.remove('show'));
 
 /* ========== 联机逻辑（MQTT 公共中转） ========== */
 let mqttClient = null;
@@ -591,6 +609,7 @@ document.getElementById('netJoinBtn').addEventListener('click', () => {
   document.getElementById('netInputState').style.display='none';
   document.getElementById('netWaitState').style.display='block';
   document.getElementById('netRoomCode').textContent = code;
+  document.getElementById('netTitle').textContent = '正在连接服务器...';
 
   isNetMode = true;
   vsAI = false;
@@ -598,11 +617,19 @@ document.getElementById('netJoinBtn').addEventListener('click', () => {
   const clientId = 'client_' + Math.random().toString(16).substr(2, 8);
 
   try {
-    mqttClient = mqtt.connect('wss://broker-cn.emqx.io:8084/mqtt', {
+    mqttClient = mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
       clientId: clientId, clean: true, connectTimeout: 5000, reconnectPeriod: 2000
     });
 
+    mqttClient.on('error', (err) => {
+      document.getElementById('netTitle').textContent = '连接服务器失败，请重试';
+      document.getElementById('netTitle').style.color = '#ff6b6b';
+    });
+
     mqttClient.on('connect', () => {
+      document.getElementById('netTitle').textContent = '等待对方加入...';
+      document.getElementById('netTitle').style.color = '#e9eef3';
+      
       mqttClient.subscribe(netTopic, (err) => {
         if (!err) {
           mqttClient.publish(netTopic, JSON.stringify({ type: 'hello', sender: clientId }));
@@ -614,31 +641,21 @@ document.getElementById('netJoinBtn').addEventListener('click', () => {
       if (topic !== netTopic) return;
       try {
         const data = JSON.parse(message.toString());
-        if (data.sender === clientId) return;
+        if (data.sender === clientId) return; // 忽略自己发的
         
-        if (data.type === 'hello') {
-          mqttClient.publish(netTopic, JSON.stringify({ type: 'hello-reply', sender: clientId }));
-          return;
-        }
-        if (data.type === 'hello-reply') {
-          if(document.getElementById('netOverlay').classList.contains('show')){
-            document.getElementById('netOverlay').classList.remove('show');
-            showView('game');
-            myNetColor = clientId > data.sender ? 'black' : 'white';
-            msg = `对方已连接，你执${myNetColor==='black'?'黑':'白'}！开始布阵。`;
-            render();
-          }
-          return;
-        }
-
+        // 如果还在等待界面，收到任何别人的消息，立刻进游戏
         if(document.getElementById('netOverlay').classList.contains('show')){
           document.getElementById('netOverlay').classList.remove('show');
           showView('game');
+          // 根据 clientId 大小分配黑白，确保双方不同
           myNetColor = clientId > data.sender ? 'white' : 'black';
-          msg = `对方已连接，你执${myNetColor==='black'?'黑':'白'}！`;
+          msg = `对方已连接，你执${myNetColor === 'black' ? '黑' : '白'}！开始布阵。`;
+          render();
         }
 
-        if (data.type === 'setup') {
+        if (data.type === 'hello') {
+          mqttClient.publish(netTopic, JSON.stringify({ type: 'hello-reply', sender: clientId }));
+        } else if (data.type === 'setup') {
           board[data.to.r][data.to.c] = board[data.from.r][data.from.c];
           board[data.from.r][data.from.c] = null;
           board[data.to.r][data.to.c].setupMoved = true;
@@ -915,8 +932,13 @@ function drawBoard(){
   }
   if(lastMove){
     const x=pad+lastMove.c*step,y=pad+lastMove.r*step;
-    ctx.beginPath();ctx.arc(x,y,step*0.1,0,Math.PI*2);
+    // 上一步黄光效果
+    ctx.save();
+    ctx.shadowColor='#ffd166';
+    ctx.shadowBlur=15;
+    ctx.beginPath();ctx.arc(x,y,step*0.15,0,Math.PI*2);
     ctx.fillStyle='#ffd166';ctx.fill();
+    ctx.restore();
   }
 }
 function drawStone(x,y,step,color){
@@ -1321,7 +1343,7 @@ function pickSubOptimal(rated){
   const nextBest=subOptimal[0].score;
   const candidates=subOptimal.filter(m=>m.score===nextBest).map(m=>m.mv);
   return candidates[Math.floor(Math.random()*candidates.length)];
-                                }
+  }
   // 全新动态思考逻辑：距离判定
 function computeAIDelay(mv){
   if(!thinkingSimEl.checked)return 650;
