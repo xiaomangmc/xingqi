@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>行棋 · 作者：失踪的小芒</title>
-<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+<script src="mqtt.min.js"></script>
 <style>
 :root{--board:#d9a55f;--panel:#2b3138;--text:#e9eef3;--accent:#7cc7ff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -811,19 +811,32 @@ document.getElementById('netJoinBtn').addEventListener('click',()=>{
   document.getElementById('netInputState').style.display='none';
   document.getElementById('netWaitState').style.display='block';
   document.getElementById('netRoomCode').textContent=code;
-  document.getElementById('netTitle').textContent='正在连接服务器...';
+  const netTitleEl=document.getElementById('netTitle');
+  let netWatchdog=null;
+  function netJoinFail(text){
+    if(netWatchdog){clearTimeout(netWatchdog);netWatchdog=null;}
+    if(mqttClient){try{mqttClient.end(true);}catch(e){}mqttClient=null;}
+    isNetMode=false;
+    document.getElementById('netWaitState').style.display='none';
+    document.getElementById('netInputState').style.display='block';
+    btn.textContent='加入/创建';btn.disabled=false;
+    alert(text);
+  }
+  if(typeof mqtt==='undefined'){netJoinFail('联机组件未加载，请确认 mqtt.min.js 与 index.html 在同一目录');return;}
+  netTitleEl.textContent='正在连接服务器...';
   isNetMode=true;vsAI=false;
   netTopic=`xingqi-xiaomang/room/${code}`;
   const clientId='client_'+Math.random().toString(16).substr(2,8);
   try{
-    mqttClient=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId,clean:true,connectTimeout:5000,reconnectPeriod:2000});
-    mqttClient.on('error',()=>{
-      document.getElementById('netTitle').textContent='连接服务器失败，请重试';
-      document.getElementById('netTitle').style.color='#ff6b6b';
-    });
+    mqttClient=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId,clean:true,connectTimeout:6000,reconnectPeriod:3000});
+    netWatchdog=setTimeout(()=>{netJoinFail('连接超时：联机服务器不可达，换个网络（如切 WiFi/流量）再试');},18000);
+    mqttClient.on('error',()=>{netJoinFail('连接服务器失败，请重新点"加入/创建"，或先用双人对弈');});
+    mqttClient.on('close',()=>{if(mqttClient&&isNetMode)netTitleEl.textContent='服务器断线，正在自动重连...';});
     mqttClient.on('connect',()=>{
-      document.getElementById('netTitle').textContent='等待对方加入...';
-      document.getElementById('netTitle').style.color='#e9eef3';
+      if(netWatchdog){clearTimeout(netWatchdog);netWatchdog=null;}
+      netTitleEl.textContent='等待对方加入...';
+      netTitleEl.style.color='#e9eef3';
+      btn.textContent='加入/创建';btn.disabled=false;
       mqttClient.subscribe(netTopic,(err)=>{
         if(!err)mqttClient.publish(netTopic,JSON.stringify({type:'hello',sender:clientId}));
       });
