@@ -16,7 +16,9 @@ h1{font-size:17px;margin:0 0 2px;font-weight:700;letter-spacing:.5px}
 h1 small{font-weight:400;color:#9aa6b2;font-size:12px;margin-left:6px}
 .author{font-size:12px;color:#9aa6b2;margin:0 0 12px}
 
-/* 主菜单 */
+button,.menu-card,.tut-choice,.donation-card,.settings-square,.result-btn,.undo-btn{transition:transform .08s ease,filter .12s ease}
+button:active,.menu-card:active,.tut-choice:active,.donation-card:active,.settings-square:active,.result-btn:active,.undo-btn:active{transform:translateY(2px) scale(.97);filter:brightness(.95)}
+
 #viewMenu{position:relative;border-radius:16px;padding:4px 12px 14px;overflow:hidden;background:radial-gradient(circle at 50% 48%,#f4ead8 0%,#ead9bd 38%,#d7bf9a 68%,#b89a72 100%)}
 #viewMenu::before{content:"";position:absolute;inset:0;pointer-events:none;
   background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);
@@ -32,9 +34,8 @@ h1 small{font-weight:400;color:#9aa6b2;font-size:12px;margin-left:6px}
 .menu-hero h1{font-size:26px;margin:0 0 6px;letter-spacing:4px}
 .menu-hero .author{margin:0}
 .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:14px}
-.menu-card{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#3b3127,#241b13);border:1px solid #523f2e;padding:16px 10px;color:var(--text);cursor:pointer;text-align:center;transition:transform .15s,filter .15s;touch-action:manipulation;position:relative;height:110px;box-shadow:inset 0 0 15px rgba(0,0,0,.5)}
-.menu-card:hover{transform:scale(1.02);filter:brightness(1.2);z-index:2}
-.menu-card:active{transform:scale(.98)}
+.menu-card{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#3b3127,#241b13);border:1px solid #523f2e;padding:16px 10px;color:var(--text);cursor:pointer;text-align:center;touch-action:manipulation;position:relative;height:110px;box-shadow:inset 0 0 15px rgba(0,0,0,.5)}
+.menu-card:hover{filter:brightness(1.2);z-index:2}
 .menu-card.left-trapezoid{clip-path:polygon(0 0,100% 20%,100% 80%,0 100%);margin-right:2px}
 .menu-card.right-trapezoid{clip-path:polygon(0 20%,100% 0,100% 100%,0 80%);margin-left:2px}
 .card-desc{font-size:11px;color:#b8a999;margin-bottom:4px;line-height:1.2}
@@ -44,18 +45,14 @@ h1 small{font-weight:400;color:#9aa6b2;font-size:12px;margin-left:6px}
 
 .bottom-row{display:flex;gap:8px;margin-top:8px;align-items:stretch}
 .donation-card{display:flex;flex:1;flex-direction:row;align-items:center;justify-content:center;gap:12px;background:linear-gradient(160deg,#3a2f2f,#2a1f1f);border:1px solid #6b4a4a;border-radius:16px;padding:14px;cursor:pointer;color:var(--text);touch-action:manipulation}
-.donation-card:hover{filter:brightness(1.1)}
 .donation-icon{font-size:24px}
 .donation-text{text-align:left}
 .donation-title{font-size:16px;font-weight:700}
 .donation-desc{font-size:11px;color:#b99a9a;margin-top:2px}
 .settings-square{width:74px;min-width:74px;height:74px;border-radius:16px;border:1px solid #4b5662;background:linear-gradient(160deg,#3a3f47,#262b31);color:var(--text);font-size:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
-.settings-square:hover{filter:brightness(1.15)}
 
-/* 教程三选一 */
 .tut-choice-wrap{display:flex;flex-direction:column;gap:12px;margin-top:14px}
 .tut-choice{background:linear-gradient(160deg,#333c46,#272d34);border:1px solid #46525f;border-radius:16px;padding:18px;cursor:pointer;text-align:left;color:var(--text);touch-action:manipulation}
-.tut-choice:hover{border-color:#5b8bb5;filter:brightness(1.1)}
 .tut-choice-title{font-size:17px;font-weight:700}
 .tut-choice-desc{font-size:12px;color:#aeb9c4;margin-top:4px}
 
@@ -147,16 +144,11 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
 .settings-val{font-size:14px;color:var(--accent);margin:6px 0 14px;text-align:center}
 .term-float{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);pointer-events:none;z-index:90;font-weight:900;color:#ffd166;text-shadow:0 4px 24px #000,0 0 18px rgba(255,209,102,.7);font-size:64px;letter-spacing:6px;opacity:0}
 .term-float.play{animation:termDrop 1.05s ease-out forwards}
-@keyframes termDrop{
-  0%{opacity:0;transform:translate(-50%,40px) scale(1.65)}
-  22%{opacity:1;transform:translate(-50%,-10px) scale(1.55)}
-  55%{opacity:1;transform:translate(-50%,20px) scale(1.2)}
-  100%{opacity:0;transform:translate(-50%,120px) scale(.45)}
-}
+@keyframes termDrop{0%{opacity:0;transform:translate(-50%,40px) scale(1.65)}22%{opacity:1;transform:translate(-50%,-10px) scale(1.55)}55%{opacity:1;transform:translate(-50%,20px) scale(1.2)}100%{opacity:0;transform:translate(-50%,120px) scale(.45)}}
 </style>
+</head>
 <body>
 <div class="app">
-
   <div id="viewMenu" class="view">
     <div class="menu-hero"><h1>行 棋</h1><div class="author">作者：失踪的小芒</div></div>
     <div class="menu-grid" id="menuGrid"></div>
@@ -186,10 +178,7 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
         </select>
       </label>
       <label class="ai-only" id="aiSideWrap" hidden>我执：
-        <select id="aiSideSel">
-          <option value="black" selected>黑</option>
-          <option value="white">白</option>
-        </select>
+        <select id="aiSideSel"><option value="black" selected>黑</option><option value="white">白</option></select>
       </label>
       <div class="ai-only diff-group" id="aiDiffWrap" hidden>
         <span class="diff-label">难度：</span>
@@ -213,7 +202,6 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
       <button id="passBtn">停一手</button>
       <button id="undoBtn" class="undo">悔棋</button>
     </div>
-
     <div class="board-wrap"><canvas id="board"></canvas></div>
     <div id="status" class="status-board"></div>
     <hr class="divider">
@@ -224,7 +212,6 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
     </div>
     <div class="hint" id="hint"></div>
   </div>
-
   <div id="viewTutChoice" class="view" hidden>
     <h1>教程 <small>选择要查看的内容</small></h1>
     <div class="author">作者：失踪的小芒</div>
@@ -262,7 +249,6 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
     <div class="changelog">
       <h2>《行棋》更新日志</h2>
       <div class="cl-author">作者：失踪的小芒</div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年11月18日午 · 初版</div>
         <div class="cl-title">基础棋盘与规则</div>
@@ -275,7 +261,6 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
           <li>对方只剩 1 子或 0 子判负</li>
         </ul>
       </div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年11月18日午 · 规则定稿</div>
         <div class="cl-title">吃子细节确定</div>
@@ -288,7 +273,6 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
           <li>十七路布阵深度确认为 7 行</li>
         </ul>
       </div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年11月18日午 · 命名与主菜单</div>
         <div class="cl-title">正式定名“行棋”</div>
@@ -300,7 +284,6 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
           <li>教程页显示简版玩法教程</li>
         </ul>
       </div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年11月18日晚 · 人机对战初版</div>
         <div class="cl-title">加入 AI</div>
@@ -311,7 +294,6 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
           <li>AI 自动布阵、自动走子</li>
         </ul>
       </div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年11月18日晚 · AI 稳妥升级</div>
         <div class="cl-title">搜索与评估增强</div>
@@ -321,7 +303,6 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
           <li>加入走法排序：优先尝试可能吃子的走法</li>
         </ul>
       </div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年11月19日午 · 界面调整</div>
         <div class="cl-title">布阵与难度</div>
@@ -331,23 +312,16 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
           <li>难度备注更新</li>
         </ul>
       </div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年11月19日午 · AI 节奏调整</div>
         <div class="cl-title">AI 延迟</div>
-        <ul>
-          <li>AI 每步增加约 0.65 秒延迟</li>
-        </ul>
+        <ul><li>AI 每步增加约 0.65 秒延迟</li></ul>
       </div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年11月19日午 · 人机胜负反馈</div>
         <div class="cl-title">胜负大字覆盖层</div>
-        <ul>
-          <li>人机模式下，胜利 / 失败时屏幕中央显示大字</li>
-        </ul>
+        <ul><li>人机模式下，胜利 / 失败时屏幕中央显示大字</li></ul>
       </div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年11月19日晚 · 红点、重开判负、布阵固定</div>
         <div class="cl-title">体验细节</div>
@@ -357,17 +331,14 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
           <li>布阵阶段选中己方棋子后点“停一手”，可将该子固定原地</li>
         </ul>
       </div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年11月19日晚 · 更新日志页</div>
         <div class="cl-title">主菜单新增更新日志</div>
       </div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年11月19日晚 · 新手教学</div>
         <div class="cl-title">一关一关学规则</div>
       </div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年12月11日晚 · AI 难度与布阵算法调整</div>
         <div class="cl-title">新增休闲难度，重做布阵逻辑</div>
@@ -376,7 +347,6 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
           <li>布阵算法调整：三三制偏前（35%先锋、40%机动、25%储备）</li>
         </ul>
       </div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年12月12日午 · 悔棋、思考模拟、默认配置调整</div>
         <div class="cl-title">体验与节奏优化</div>
@@ -388,123 +358,110 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
           <li>新增思考模拟（前期快，后期慢）</li>
         </ul>
       </div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年12月13日晚 · 规则与体验优化</div>
         <div class="cl-title">AI思考重构、防僵持规则与UI升级</div>
         <ul>
-          <li><b>重构 AI 思考逻辑</b>：新增落子点与最近敌方棋子的距离判定。落子点远离战区或能直接吃子时直接秒下；中距离稍作思考；近距离进入长考。</li>
-          <li><b>长考时间微调</b>：后期长考时间改为 1~5 秒随机，且随机算法极度偏向 1~3 秒区间，偶尔才出现长考。</li>
-          <li><b>新增防僵持规则</b>：当任一方棋子 ≤3 子时，若 20 手内未发生吃子，则直接判棋子少的一方输。</li>
-          <li><b>UI 主菜单重构</b>：采用正反直角梯形无缝拼接设计，充分利用屏幕空间。卡片排版改为简介在上、标题在中、图标在下。</li>
-          <li><b>功能精简</b>：为降低代码复杂度与加载负担，暂时移除观战功能；新增底部打赏占位模块。</li>
+          <li><b>重构 AI 思考逻辑</b>：新增落子点与最近敌方棋子的距离判定。</li>
+          <li><b>长考时间微调</b>：后期长考时间改为 1~5 秒随机，偏向 1~3 秒。</li>
+          <li><b>新增防僵持规则</b>：任一方棋子 ≤3 子时，20 手内未吃子判少方输。</li>
+          <li><b>UI 主菜单重构</b>：正反直角梯形拼接；简介在上、标题在中、图标在下。</li>
+          <li><b>功能精简</b>：暂时移除观战；新增底部打赏占位。</li>
         </ul>
       </div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年12月14日午 · UI精修与规则完善</div>
         <div class="cl-title">体验细节打磨</div>
         <ul>
-          <li><b>UI 界面重构</b>：主菜单卡片加入木纹质感；双人对弈与人机对弈位置互换；难度按钮改为 2×2 网格排列。</li>
-          <li><b>状态提示优化</b>：将状态文字移至棋盘下方，与图例隔开；上一步提示增加黄光效果。</li>
-          <li><b>打赏接入</b>：接入 zanshang.png 赞赏码，替换文字占位。</li>
-          <li><b>教程完善</b>：教程页正式加入 20 手防僵持规则说明。</li>
+          <li><b>UI 界面重构</b>：主菜单木纹质感；双人对弈与人机对弈互换；难度 2×2 网格。</li>
+          <li><b>状态提示优化</b>：状态文字移至棋盘下方并与图例隔开；上一步黄光。</li>
+          <li><b>打赏接入</b>：接入 zanshang.png。</li>
+          <li><b>教程完善</b>：加入 20 手防僵持说明。</li>
         </ul>
       </div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年12月14日晚 · 僵持结算与双端确认</div>
         <div class="cl-title">平局规则、结算确认与双向弹窗</div>
         <ul>
-          <li><b>20手僵持改为弹出结算窗口</b>：任一方选择结束即按当前子数判胜负，子数相同判平；双方都选继续则继续对局，再满20手未吃子会再次弹窗。</li>
-          <li><b>人机平局文案</b>：人机模式平局时，下方小字按败方文案显示（败之愈蠢）。</li>
-          <li><b>双人双向确认弹窗</b>：双人模式的悔棋确认与僵持结算弹窗，改为黑白双方各一栏，白方栏位倒置。</li>
-          <li><b>联机确认弹窗</b>：联机模式下双方各自弹窗确认结算或悔棋。</li>
-          <li><b>视觉回退</b>：上一步黄点改回小黄点。</li>
-          <li><b>主菜单背景</b>：改为浅棕色底 + 半透明无限棋盘网格，标题改为黑色。</li>
+          <li><b>20手僵持弹窗</b>：结束按子数判胜负，相同判平；双继续再等20手。</li>
+          <li><b>人机平局文案</b>：平局按败方文案显示。</li>
+          <li><b>双人双向确认</b>：悔棋与结算弹窗黑白各一栏，白方倒置。</li>
+          <li><b>联机确认</b>：双方各自弹窗确认。</li>
+          <li><b>视觉回退</b>：黄点改回小黄点。</li>
+          <li><b>主菜单背景</b>：浅棕底+半透明网格，标题黑色。</li>
         </ul>
       </div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年12月15日晚 · 术语、音效与设置</div>
         <div class="cl-title">行棋术语、音效接入与休闲难度设置</div>
         <ul>
-          <li><b>行棋术语</b>：教程改为三选一：简易版玩法 / 行棋术语 / 阵法定式与进阶；行棋术语写入行术、行子两部分内容。</li>
-          <li><b>行术动画与音效</b>：走子触发吃、突、压、移、躲、退、援、游击、游龙等行术时，显示下落大字动画并播放对应拼音音效（如 sounds/chi.mp3）。</li>
-          <li><b>行子不触发</b>：行子内容仅写入教程，不触发动画和音效。</li>
-          <li><b>音效挂接</b>：点击按钮/卡片/弹窗播放 sounds/touch.mp3，落子播放 sounds/down.mp3。</li>
-          <li><b>休闲难度设置</b>：主菜单支持作者右侧新增 1:1 设置按钮，可调休闲次优率 10%~50% 对应 1~5 级，默认 20% 为 2 级；休闲结算显示难度等级，2 级显示默认难度。</li>
+          <li><b>行棋术语</b>：教程三选一；写入行术、行子。</li>
+          <li><b>行术动画与音效</b>：吃、突、压、移、躲、退、援、游击、游龙触发下落大字与拼音音效。</li>
+          <li><b>行子不触发</b>：仅教程显示。</li>
+          <li><b>音效</b>：touch.mp3 点击，down.mp3 落子。</li>
+          <li><b>休闲设置</b>：支持作者右侧 1:1 设置按钮，1~5 级次优率 10%~50%。</li>
         </ul>
       </div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年12月16日午 · 联机同步与确认修复</div>
         <div class="cl-title">联机确认弹窗与状态同步</div>
         <ul>
-          <li>修复联机悔棋单边成功导致对方棋子消失的问题：双方都弹确认框，确认后同步恢复同一快照。</li>
-          <li>联机模式下，重新开始、切换路数、结束布阵均增加双方确认弹窗，确认后同步执行。</li>
+          <li>修复联机悔棋单边成功导致对方棋子消失：双方确认后同步恢复同一快照。</li>
+          <li>联机重新开始、切换路数、结束布阵加入双方确认弹窗。</li>
         </ul>
       </div>
-
       <div class="cl-section-title">📡 联机模式开发记录</div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年12月12日午</div>
         <ul>
-          <li>引入 Trystero 库进行 P2P 联机初测，因默认海外节点被网络屏蔽，报错 Failed to fetch。</li>
-          <li>换用淘宝 NPM 镜像站获取代码，抓取到 JSON 格式说明而非源码，导致浏览器报错 Unexpected token ':'。</li>
-          <li>尝试利用 MT 管理器本地部署，因复制混入非法符号导致加载失败。</li>
-          <li>更换 esm.sh 节点，修复新版 API 引起的 room.onMessage 失效问题，成功弹出等待界面。</li>
-          <li>使用真实设备及热点测试，发现 P2P 被国内运营商封锁。</li>
+          <li>引入 Trystero 库进行 P2P 联机初测，海外节点被屏蔽，报错 Failed to fetch。</li>
+          <li>换淘宝 NPM 镜像站，抓到 JSON 说明而非源码，报 Unexpected token ':'。</li>
+          <li>MT 管理器本地部署，复制混入非法符号导致加载失败。</li>
+          <li>更换 esm.sh，修复 room.onMessage 失效，成功弹出等待界面。</li>
+          <li>真机及热点测试，发现 P2P 被运营商封锁。</li>
         </ul>
       </div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年12月12日晚</div>
         <ul>
-          <li>放弃 P2P，接入 MQTT 公共服务器（broker.emqx.io），转为 WebSocket 消息中转，成功初步同步。</li>
-          <li>尝试开发第三人观战逻辑，因多端状态冲突导致卡死，暂缓开发。</li>
+          <li>放弃 P2P，接入 MQTT 公共服务器 broker.emqx.io，WebSocket 中转初步同步。</li>
+          <li>尝试第三人观战，因状态冲突卡死暂缓。</li>
         </ul>
       </div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年12月13日午</div>
         <ul>
-          <li>部分手机出现 mqtt is not defined 报错，原 MQTT CDN 被拦截。</li>
-          <li>重组更新日志页，将联机开发记录独立出常规日志。</li>
+          <li>部分手机 mqtt is not defined，原 CDN 被拦截。</li>
+          <li>重组更新日志页，将联机开发记录独立。</li>
         </ul>
       </div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年12月13日晚</div>
         <ul>
-          <li>MQTT 库加载地址替换为 360 极速节点（lib.baomitu.com）。</li>
-          <li>修复了身份判断冲突导致双端卡在等待界面的逻辑死锁。</li>
+          <li>MQTT 库 CDN 换 lib.baomitu.com。</li>
+          <li>修复身份判断冲突导致双端卡等待的死锁。</li>
         </ul>
       </div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年12月14日午</div>
         <ul>
-          <li>为提升连通率，MQTT 库加载地址更换为 unpkg 节点。</li>
-          <li>联机等待界面加入实时服务器连接状态提示。</li>
+          <li>MQTT 库 CDN 换 unpkg。</li>
+          <li>联机等待界面加入服务器连接状态提示。</li>
         </ul>
       </div>
-
       <div class="cl-entry">
         <div class="cl-date">2026年12月16日午</div>
         <ul>
           <li>联机成功连通。</li>
-          <li>修复联机悔棋单边执行导致对方棋子消失的问题，改为双方确认后同步恢复。</li>
+          <li>修复联机悔棋单边执行导致棋子消失，改双方确认同步恢复。</li>
           <li>联机重新开始、切换路数、结束布阵加入双方确认弹窗。</li>
         </ul>
       </div>
-
       <div class="cl-future">
         <div class="cl-title">后续计划（未实现）</div>
         <ul>
           <li>更多模式扩展</li>
-          <li>AI 进一步强化（开局库、迭代加深、Web Worker）</li>
+          <li>AI 进一步强化</li>
           <li>地狱 18 层闯关</li>
           <li>观战功能</li>
         </ul>
@@ -537,13 +494,11 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
   <div id="resultSub" class="result-sub">你赢了</div>
   <div class="result-hint">点击任意处关闭</div>
 </div>
-
 <div id="lessonOverlay" class="result-overlay">
   <div id="lessonBig" class="result-big">过</div>
   <div id="lessonSub" class="result-sub">过关！</div>
   <button id="lessonOverlayBtn" class="result-btn">下一关 →</button>
 </div>
-
 <div id="undoOverlay" class="result-overlay">
   <div id="undoPvpContent" class="dual-confirm" style="display:none">
     <div class="dual-panel rotate">
@@ -565,7 +520,6 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
     </div>
   </div>
 </div>
-
 <div id="undoAIConfirmOverlay" class="result-overlay">
   <div style="font-size:22px;font-weight:700;text-align:center;padding:0 20px">你确认悔棋吗？</div>
   <div style="margin:10px 0 16px;color:#aeb9c4;font-size:14px">输赢都可能被嘲笑呦</div>
@@ -574,23 +528,16 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
     <button id="undoAIConfirmNo" style="background:#3a2f2f;border:1px solid #6b4a4a;border-radius:9px;padding:10px 20px;color:#e9eef3;font-size:15px;cursor:pointer">取消</button>
   </div>
 </div>
-
 <div id="settleOverlay" class="result-overlay">
   <div id="settlePvpContent" class="dual-confirm" style="display:none">
     <div style="font-size:18px;font-weight:700;text-align:center">已连续20手未吃子，是否结算？</div>
     <div class="dual-panel rotate">
       <div class="dual-title">白方</div>
-      <div class="dual-btns">
-        <button id="settleWhiteEnd" class="undo-btn">结束</button>
-        <button id="settleWhiteCont" class="undo-btn">继续</button>
-      </div>
+      <div class="dual-btns"><button id="settleWhiteEnd" class="undo-btn">结束</button><button id="settleWhiteCont" class="undo-btn">继续</button></div>
     </div>
     <div class="dual-panel">
       <div class="dual-title">黑方</div>
-      <div class="dual-btns">
-        <button id="settleBlackEnd" class="undo-btn">结束</button>
-        <button id="settleBlackCont" class="undo-btn">继续</button>
-      </div>
+      <div class="dual-btns"><button id="settleBlackEnd" class="undo-btn">结束</button><button id="settleBlackCont" class="undo-btn">继续</button></div>
     </div>
   </div>
   <div id="settleNetContent" style="display:none;text-align:center">
@@ -610,7 +557,6 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
     </div>
   </div>
 </div>
-
 <div id="netOverlay" class="result-overlay">
   <div id="netInputState">
     <div style="font-size:22px;font-weight:700;margin-bottom:10px">联机对战</div>
@@ -627,7 +573,6 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
     <button id="netCancelWaitBtn" style="background:#3a2f2f;border:1px solid #6b4a4a;border-radius:9px;padding:10px 20px;color:#e9eef3;font-size:15px;cursor:pointer">取消</button>
   </div>
 </div>
-
 <div id="netConfirmOverlay" class="result-overlay">
   <div style="text-align:center">
     <div style="font-size:20px;font-weight:700" id="netConfirmText">对方请求操作，请确认</div>
@@ -637,14 +582,12 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
     </div>
   </div>
 </div>
-
 <div id="netMsgOverlay" class="result-overlay">
   <div style="text-align:center">
     <div style="font-size:18px;font-weight:700" id="netMsgText">等待对方确认...</div>
     <div style="margin-top:16px"><button id="netMsgClose" class="undo-btn">关闭</button></div>
   </div>
 </div>
-
 <div id="settingsOverlay" class="result-overlay">
   <div class="settings-box">
     <h3>休闲难度设置</h3>
@@ -656,28 +599,20 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
     </div>
   </div>
 </div>
-
 <div id="donationOverlay" class="result-overlay" style="cursor:pointer">
   <div style="font-size:20px;font-weight:700;margin-bottom:10px">支持作者</div>
   <div style="color:#aeb9c4;font-size:14px;margin-bottom:20px">感谢支持</div>
   <img src="zanshang.png" style="width:100%;max-width:280px;border-radius:12px;box-shadow:0 0 20px rgba(255,209,102,.3)">
 </div>
-
 <div id="termFloat" class="term-float"></div>
-<script>
-/* ========== 全局音效 ========== */
+  <script>
+/* ========== 音效 ========== */
 const AUDIO_BASE='sounds/';
-function playSound(name, vol=0.8){
-  try{
-    const a=new Audio(AUDIO_BASE+name+'.mp3');
-    a.volume=vol;
-    a.play().catch(()=>{});
-  }catch(e){}
+function playSound(name,vol=0.8){
+  try{const a=new Audio(AUDIO_BASE+name+'.mp3');a.volume=vol;a.play().catch(()=>{});}catch(e){}
 }
 document.addEventListener('click',(e)=>{
-  if(e.target.closest('button,.menu-card,.tut-choice,.donation-card,.settings-square')){
-    playSound('touch',0.55);
-  }
+  if(e.target.closest('button,.menu-card,.tut-choice,.donation-card,.settings-square'))playSound('touch',0.55);
 },true);
 
 /* ========== 视图 ========== */
@@ -697,8 +632,8 @@ function showView(name){
   viewTutorial.hidden=name!=='tutorial';
   viewChangelog.hidden=name!=='changelog';
   viewLesson.hidden=name!=='lesson';
-  if(name==='game') initGame();
-  if(name==='lesson') requestAnimationFrame(()=>startLesson(0));
+  if(name==='game')initGame();
+  if(name==='lesson')requestAnimationFrame(()=>startLesson(0));
 }
 
 /* ========== 主菜单 ========== */
@@ -731,7 +666,6 @@ document.getElementById('backBtn3').addEventListener('click',()=>showView('menu'
 document.getElementById('lessonBackBtn').addEventListener('click',()=>showView('menu'));
 document.getElementById('backBtnTutChoice').addEventListener('click',()=>showView('menu'));
 
-/* 打赏 */
 const donationOverlay=document.getElementById('donationOverlay');
 document.getElementById('donationBtn').addEventListener('click',()=>donationOverlay.classList.add('show'));
 donationOverlay.addEventListener('click',()=>donationOverlay.classList.remove('show'));
@@ -741,20 +675,13 @@ let casualLevel=parseInt(localStorage.getItem('xingqi_casualLevel')||'2',10);
 const settingsOverlay=document.getElementById('settingsOverlay');
 const casualRateRange=document.getElementById('casualRateRange');
 const casualRateVal=document.getElementById('casualRateVal');
-function casualRateByLevel(){
-  return [0,0.10,0.20,0.30,0.40,0.50][casualLevel]||0.20;
-}
+function casualRateByLevel(){return [0,0.10,0.20,0.30,0.40,0.50][casualLevel]||0.20;}
 function updateSettingsUI(){
   casualRateRange.value=casualLevel;
   const rate=Math.round(casualRateByLevel()*100);
-  casualRateVal.textContent = casualLevel===2
-    ? `当前：2级（默认难度） · 次优率 ${rate}%`
-    : `当前：${casualLevel}级难度 · 次优率 ${rate}%`;
+  casualRateVal.textContent=casualLevel===2?`当前：2级（默认难度） · 次优率 ${rate}%`:`当前：${casualLevel}级难度 · 次优率 ${rate}%`;
 }
-document.getElementById('settingsBtn').addEventListener('click',()=>{
-  updateSettingsUI();
-  settingsOverlay.classList.add('show');
-});
+document.getElementById('settingsBtn').addEventListener('click',()=>{updateSettingsUI();settingsOverlay.classList.add('show');});
 document.getElementById('settingsCloseBtn').addEventListener('click',()=>settingsOverlay.classList.remove('show'));
 casualRateRange.addEventListener('input',()=>{
   casualLevel=parseInt(casualRateRange.value,10);
@@ -810,7 +737,6 @@ const TUT_TERMS=`<h2>行棋术语</h2>
 </ul>`;
 
 const TUT_ADVANCED=`<h2>阵法定式与进阶</h2><div class="tut-author">作者：失踪的小芒</div><p>内容待作者补充。</p>`;
-
 function openTutorial(kind){
   const titleEl=document.getElementById('tutTitle');
   const contentEl=document.getElementById('tutContent');
@@ -823,20 +749,15 @@ document.getElementById('tutBasicBtn').addEventListener('click',()=>openTutorial
 document.getElementById('tutTermsBtn').addEventListener('click',()=>openTutorial('terms'));
 document.getElementById('tutAdvancedBtn').addEventListener('click',()=>openTutorial('advanced'));
 
-/* ========== 联机通用确认 ========== */
+/* ========== 联机确认 ========== */
 const netConfirmOverlay=document.getElementById('netConfirmOverlay');
 const netConfirmText=document.getElementById('netConfirmText');
 const netMsgOverlay=document.getElementById('netMsgOverlay');
 const netMsgText=document.getElementById('netMsgText');
+let netPendingAction=null;
+let netPeerAction=null;
 
-let netPendingAction=null; // 本地发起待确认
-let netPeerAction=null;    // 对方发起待确认
-let netPendingResolve=null;
-
-function showNetMsg(text){
-  netMsgText.textContent=text;
-  netMsgOverlay.classList.add('show');
-}
+function showNetMsg(text){netMsgText.textContent=text;netMsgOverlay.classList.add('show');}
 document.getElementById('netMsgClose').addEventListener('click',()=>netMsgOverlay.classList.remove('show'));
 
 function requestNetAction(action,desc){
@@ -845,31 +766,25 @@ function requestNetAction(action,desc){
   sendNetAction({type:'op_req',action,desc});
   showNetMsg('等待对方确认...');
 }
-function onNetConfirmYes(){
+document.getElementById('netConfirmYes').addEventListener('click',()=>{
   netConfirmOverlay.classList.remove('show');
   if(!netPeerAction)return;
   const act=netPeerAction;netPeerAction=null;
   sendNetAction({type:'op_res',action:act,ok:true});
   executeNetAction(act);
-}
-function onNetConfirmNo(){
+});
+document.getElementById('netConfirmNo').addEventListener('click',()=>{
   netConfirmOverlay.classList.remove('show');
-  if(netPeerAction){
-    sendNetAction({type:'op_res',action:netPeerAction,ok:false});
-    netPeerAction=null;
-  }
-}
-document.getElementById('netConfirmYes').addEventListener('click',onNetConfirmYes);
-document.getElementById('netConfirmNo').addEventListener('click',onNetConfirmNo);
-
+  if(netPeerAction){sendNetAction({type:'op_res',action:netPeerAction,ok:false});netPeerAction=null;}
+});
 function executeNetAction(act){
-  if(act==='undo'){ finishNetUndo(); }
-  else if(act==='restart'){ initGame(); }
-  else if(act==='size7'){ sizeSel.value='7'; initGame(); }
-  else if(act==='size9'){ sizeSel.value='9'; initGame(); }
-  else if(act==='size13'){ sizeSel.value='13'; initGame(); }
-  else if(act==='size17'){ sizeSel.value='17'; initGame(); }
-  else if(act==='finishSetup'){ if(phase==='setup') finishSetup(); }
+  if(act==='undo')finishNetUndo();
+  else if(act==='restart')initGame();
+  else if(act==='size7'){sizeSel.value='7';initGame();}
+  else if(act==='size9'){sizeSel.value='9';initGame();}
+  else if(act==='size13'){sizeSel.value='13';initGame();}
+  else if(act==='size17'){sizeSel.value='17';initGame();}
+  else if(act==='finishSetup'){if(phase==='setup')finishSetup();}
 }
 
 /* ========== 联机核心 ========== */
@@ -881,7 +796,6 @@ let netSettleChoice=null;
 let netPeerSettleChoice=null;
 let netUndoRequested=false;
 let netPeerUndoRequested=false;
-let netStateSyncing=false;
 
 document.getElementById('netCancelInputBtn').addEventListener('click',()=>document.getElementById('netOverlay').classList.remove('show'));
 document.getElementById('netCancelWaitBtn').addEventListener('click',()=>{
@@ -889,7 +803,6 @@ document.getElementById('netCancelWaitBtn').addEventListener('click',()=>{
   document.getElementById('netOverlay').classList.remove('show');
   location.reload();
 });
-
 document.getElementById('netJoinBtn').addEventListener('click',()=>{
   const code=document.getElementById('roomInput').value.trim();
   if(!code){alert('请输入房间码');return;}
@@ -960,20 +873,12 @@ document.getElementById('netJoinBtn').addEventListener('click',()=>{
           netConfirmText.textContent=data.desc||'对方请求操作，请确认';
           netConfirmOverlay.classList.add('show');
         }else if(data.type==='op_res'){
+          netMsgOverlay.classList.remove('show');
           if(data.ok){
-            netMsgOverlay.classList.remove('show');
-            if(netPendingAction===data.action){
-              executeNetAction(data.action);
-              netPendingAction=null;
-            }
+            if(netPendingAction===data.action){executeNetAction(data.action);netPendingAction=null;}
           }else{
-            netMsgOverlay.classList.remove('show');
-            msg='对方已取消该操作。';
-            render();
+            msg='对方已取消该操作。';render();
           }
-        }else if(data.type==='state_sync'){
-          board=data.board;turn=data.turn;phase=data.phase;moveCount=data.moveCount;lastMove=data.lastMove;eatMarks=data.eatMarks||[];
-          render();
         }
       }catch(e){}
     });
@@ -982,11 +887,8 @@ document.getElementById('netJoinBtn').addEventListener('click',()=>{
     btn.textContent='加入/创建';btn.disabled=false;
   }
 });
-
 function sendNetAction(action){
-  if(isNetMode&&mqttClient&&mqttClient.connected){
-    mqttClient.publish(netTopic,JSON.stringify(action));
-  }
+  if(isNetMode&&mqttClient&&mqttClient.connected)mqttClient.publish(netTopic,JSON.stringify(action));
 }
 
 /* ========== 通用吃子 ========== */
@@ -1000,8 +902,7 @@ function collectLineIn(b,size,r,c,dr,dc,color){
   return arr;
 }
 function resolveCapturesOn(b,size){
-  const toRemove=new Set();
-  const pairDirs=[[0,1],[1,0]];
+  const toRemove=new Set();const pairDirs=[[0,1],[1,0]];
   for(let r=0;r<size;r++)for(let c=0;c<size;c++){
     const A=b[r][c];if(!A)continue;
     for(const [dr,dc] of pairDirs){
@@ -1024,12 +925,10 @@ function resolveCapturesOn(b,size){
   return removed;
 }
 function countOnBoard(b,size,color){
-  let n=0;
-  for(let r=0;r<size;r++)for(let c=0;c<size;c++)if(b[r][c]&&b[r][c].color===color)n++;
-  return n;
+  let n=0;for(let r=0;r<size;r++)for(let c=0;c<size;c++)if(b[r][c]&&b[r][c].color===color)n++;return n;
 }
 
-/* ========== 基础全局状态 ========== */
+/* ========== 全局状态 ========== */
 const canvas=document.getElementById('board');
 const ctx=canvas.getContext('2d');
 const statusEl=document.getElementById('status');
@@ -1052,20 +951,11 @@ const MODE_NAME={7:'七路行棋',9:'九路行棋',13:'十三路行棋',17:'十�
 let N=9,board=[],phase='setup',turn='black',selected=null,candidates=[],lastMove=null,moveCount=0,msg='',eatMarks=[];
 let vsAI=false,aiColor='white',aiDifficulty='casual',aiThinking=false,gameToken=0,pendingRestart=false;
 let history=[],undoCount=0,noCaptureMoves=0,settlePending=false;
-const STAR_POINTS={
-  7:[[3,3]],9:[[2,2],[2,6],[6,2],[6,6],[4,4]],
-  13:[[3,3],[3,9],[9,3],[9,9],[6,6]],17:[[4,4],[4,12],[12,4],[12,12],[8,8]]
-};
-
-function getSetupDepth(){
-  const base=BASE_DEPTH[N]||2;
-  const boost=depthBoostEl.checked?1:0;
-  return Math.min(base+boost,Math.floor((N-1)/2));
-}
+const STAR_POINTS={7:[[3,3]],9:[[2,2],[2,6],[6,2],[6,6],[4,4]],13:[[3,3],[3,9],[9,3],[9,9],[6,6]],17:[[4,4],[4,12],[12,4],[12,12],[8,8]]};
+    <script>
+function getSetupDepth(){const base=BASE_DEPTH[N]||2;const boost=depthBoostEl.checked?1:0;return Math.min(base+boost,Math.floor((N-1)/2));}
 function syncAIVisibility(){
-  aiSideWrap.hidden=!(vsAI&&!isNetMode);
-  aiDiffWrap.hidden=!(vsAI&&!isNetMode);
-  thinkingSimWrap.hidden=!(vsAI&&!isNetMode);
+  aiSideWrap.hidden=!(vsAI&&!isNetMode);aiDiffWrap.hidden=!(vsAI&&!isNetMode);thinkingSimWrap.hidden=!(vsAI&&!isNetMode);
   if(isNetMode)gameTitle.innerHTML='行棋 <small>联机对弈</small>';
   else if(vsAI)gameTitle.innerHTML='行棋 <small>人机对弈</small>';
   else gameTitle.innerHTML='行棋 <small>双人对弈</small>';
@@ -1084,15 +974,14 @@ function showResult(playerWin,isDraw=false){
     else subText=`你悔了 ${undoCount} 次棋 · `+(playerWin?'胜之不武':'败之愈蠢');
   }
   if(vsAI&&!isNetMode&&aiDifficulty==='casual'){
-    subText+='<br><span style="font-size:13px;color:#aeb9c4">'+ (casualLevel===2?'默认难度（2级）':casualLevel+'级难度') +'</span>';
+    subText+='<br><span style="font-size:13px;color:#aeb9c4">'+(casualLevel===2?'默认难度（2级）':casualLevel+'级难度')+'</span>';
   }
   sub.innerHTML=subText;
   overlay.classList.add('show');
 }
 function hideResult(){document.getElementById('resultOverlay').classList.remove('show');}
 document.getElementById('resultOverlay').addEventListener('click',()=>{
-  hideResult();
-  if(pendingRestart){pendingRestart=false;initGame();}
+  hideResult();if(pendingRestart){pendingRestart=false;initGame();}
 });
 function deepCopyBoard(b){return b.map(row=>row.map(s=>s?{...s}:null));}
 function pushHistory(){
@@ -1104,15 +993,13 @@ function restoreSnapshot(snap){
   lastMove=snap.lastMove?{...snap.lastMove}:null;eatMarks=snap.eatMarks.map(p=>({...p}));
   selected=null;candidates=[];hideResult();
 }
-  <script>
 function initGame(){
   gameToken++;pendingRestart=false;hideResult();history=[];undoCount=0;noCaptureMoves=0;settlePending=false;
   syncAIVisibility();
   N=parseInt(sizeSel.value,10);
   board=Array.from({length:N},()=>Array(N).fill(null));
   phase='setup';selected=null;candidates=[];lastMove=null;moveCount=0;eatMarks=[];aiThinking=false;
-  aiColor=aiSideSel.value==='black'?'white':'black';
-  turn='black';
+  aiColor=aiSideSel.value==='black'?'white':'black';turn='black';
   msg='布阵阶段：双方轮流，每次动 1 子，每个子只能动一次。选中棋子后可点停一手固定该子。';
   for(let c=0;c<N;c++){
     board[N-1][c]={color:'black',id:'b'+c,setupMoved:false};
@@ -1130,7 +1017,7 @@ function setupRowsFor(color){
 function getStone(r,c){return(r<0||r>=N||c<0||c>=N)?null:board[r][c];}
 function countColorOn(b){
   let black=0,white=0;
-  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const s=b[r][c];if(s){s.color==='black'?black++:white++;}}
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const s=b[r][c];if(s)s.color==='black'?black++:white++;}
   return {black,white};
 }
 function countColor(){return countColorOn(board);}
@@ -1233,36 +1120,25 @@ function drawStone(x,y,step,color){
 }
 function render(){drawBoard();updateStatus();}
 function updateStatus(){
-  const depth=getSetupDepth();
-  const cnt=countColor();
-  const mode=MODE_NAME[N]||`${N} 路行棋`;
+  const depth=getSetupDepth();const cnt=countColor();const mode=MODE_NAME[N]||`${N} 路行棋`;
   let who=turnName(turn);
   if(isNetMode)who=(turn===myNetColor?'你':'对方')+`（${turn==='black'?'黑':'白'}）`;
-  const aiTurn=(vsAI&&!isNetMode&&turn===aiColor);
-  const aiTag=aiTurn?' · <b>AI思考中…</b>':'';
+  const aiTurn=(vsAI&&!isNetMode&&turn===aiColor);const aiTag=aiTurn?' · <b>AI思考中…</b>':'';
   let s='';
-  if(phase==='setup'){
-    s=`<b>${mode}</b> · 布阵阶段 · 当前：${who}${aiTag} · 候选深度 ${depth} 行<br>${msg}`;
-  }else if(phase==='play'){
-    s=`<b>${mode}</b> · 对局阶段 · <b>第 ${moveCount+1} 手</b> · 轮到：${who}${aiTag} · 黑 ${cnt.black} 子 / 白 ${cnt.white} 子<br>${msg}`;
-  }else{
-    s=`<b>${mode}</b> · 已结束 · ${msg}`;
-  }
+  if(phase==='setup')s=`<b>${mode}</b> · 布阵阶段 · 当前：${who}${aiTag} · 候选深度 ${depth} 行<br>${msg}`;
+  else if(phase==='play')s=`<b>${mode}</b> · 对局阶段 · <b>第 ${moveCount+1} 手</b> · 轮到：${who}${aiTag} · 黑 ${cnt.black} 子 / 白 ${cnt.white} 子<br>${msg}`;
+  else s=`<b>${mode}</b> · 已结束 · ${msg}`;
   statusEl.innerHTML=s;
   hintEl.textContent=phase==='setup'
     ?`提示：双方轮流布阵，每个子只能动一次，只能在己方竖列候选行内移动。选中棋子后点“停一手”可固定该子。当前布阵深度 ${depth} 行。`
     :`提示：每回合走一个己方子到上下左右相邻空点。相碰时，从碰点往各自后方统计所有己方子（不要求连续），多的一方吃掉碰点及碰点后方所有敌子。对方只剩 1 子或 0 子即败。`;
 }
 function turnName(t){
-  if(vsAI&&!isNetMode){
-    if(t===aiColor)return t==='black'?'黑方（AI）':'白方（AI）';
-    return t==='black'?'黑方（你）':'白方（你）';
-  }
+  if(vsAI&&!isNetMode){if(t===aiColor)return t==='black'?'黑方（AI）':'白方（AI）';return t==='black'?'黑方（你）':'白方（你）';}
   return t==='black'?'黑方':'白方';
 }
 function switchTurn(){turn=turn==='black'?'white':'black';selected=null;candidates=[];}
 function clearSelection(){selected=null;candidates=[];}
-
 function handleClick(ev){
   ev.preventDefault();
   if(phase==='over'||settlePending)return;
@@ -1282,8 +1158,7 @@ function handleSetupClick(r,c){
   if(st&&st.color===turn){
     if(st.setupMoved){msg='该子在布阵阶段已经动过一次，不能再动。';return;}
     selected={r,c};candidates=setupCandidatesFor(r,c);
-    msg=`已选中 ${turnName(turn)} 棋子，点蓝色候选格移动，或点“停一手”固定该子。`;
-    return;
+    msg=`已选中 ${turnName(turn)} 棋子，点蓝色候选格移动，或点“停一手”固定该子。`;return;
   }
   if(!st&&selected){
     const ok=candidates.some(p=>p.r===r&&p.c===c);
@@ -1331,8 +1206,7 @@ function handlePlayClick(r,c){
   clearSelection();msg='已取消选择。';
 }
 function checkWin(){
-  const cnt=countColor();
-  let winner=null;
+  const cnt=countColor();let winner=null;
   if(cnt.black<=1){phase='over';msg=`白方胜利！黑方只剩 ${cnt.black} 子。`;winner='white';}
   else if(cnt.white<=1){phase='over';msg=`黑方胜利！白方只剩 ${cnt.white} 子。`;winner='black';}
   if(!winner)return false;
@@ -1354,8 +1228,7 @@ function passTurn(){
     if(!selected){msg='请先选中一个己方棋子，再点停一手。';render();return;}
     const st=board[selected.r][selected.c];
     if(!st||st.color!==turn||st.setupMoved){msg='该子不可固定。';render();return;}
-    pushHistory();
-    st.setupMoved=true;clearSelection();
+    pushHistory();st.setupMoved=true;clearSelection();
     if(isNetMode)sendNetAction({type:'pass'});
     msg=`${turnName(turn)} 固定一子原地不动。`;
     afterSetupStep();render();
@@ -1369,11 +1242,10 @@ function passTurn(){
   msg=`${turnName(turn)} 停一手。`;eatMarks=[];switchTurn();
   noCaptureMoves++;
   if(isNetMode)sendNetAction({type:'pass'});
-  render();
-  maybeTriggerSettle();
+  render();maybeTriggerSettle();
   if(vsAI&&!isNetMode&&turn===aiColor&&phase!=='over')maybeRunAI();
-                            }
-  <script>
+    }
+    <script>
 const settleOverlay=document.getElementById('settleOverlay');
 const settlePvpContent=document.getElementById('settlePvpContent');
 const settleNetContent=document.getElementById('settleNetContent');
@@ -1389,8 +1261,8 @@ function openSettle(){
   settlePending=true;noCaptureMoves=0;
   settlePvpContent.style.display='none';settleNetContent.style.display='none';settleAIContent.style.display='none';
   if(isNetMode){netSettleChoice=null;netPeerSettleChoice=null;settleNetContent.style.display='block';}
-  else if(vsAI){settleAIContent.style.display='block';}
-  else{settlePvpContent.style.display='flex';}
+  else if(vsAI)settleAIContent.style.display='block';
+  else settlePvpContent.style.display='flex';
   settleOverlay.classList.add('show');
 }
 function finishSettle(){settlePending=false;settleOverlay.classList.remove('show');}
@@ -1473,30 +1345,17 @@ function tryExecPvp(){
 undoWhiteBtn.addEventListener('click',()=>{pvpWhiteOk=true;undoWhiteBtn.classList.add('confirmed');undoWhiteBtn.textContent='白方已确认';tryExecPvp();});
 undoBlackBtn.addEventListener('click',()=>{pvpBlackOk=true;undoBlackBtn.classList.add('confirmed');undoBlackBtn.textContent='黑方已确认';tryExecPvp();});
 undoCancelBtn.addEventListener('click',()=>undoOverlay.classList.remove('show'));
-
 function finishNetUndo(){
-  undoOverlay.classList.remove('show');
-  netUndoRequested=false;netPeerUndoRequested=false;
-  if(history.length>0){
-    const snap=history.pop();restoreSnapshot(snap);noCaptureMoves=0;
-    msg='双方确认，悔棋成功。';render();
-  }else{
-    msg='没有可悔的棋。';render();
-  }
+  undoOverlay.classList.remove('show');netUndoRequested=false;netPeerUndoRequested=false;
+  if(history.length>0){const snap=history.pop();restoreSnapshot(snap);noCaptureMoves=0;msg='双方确认，悔棋成功。';render();}
+  else{msg='没有可悔的棋。';render();}
 }
 function handleNetUndoBoth(){
   if(!isNetMode||!netUndoRequested||!netPeerUndoRequested)return;
   finishNetUndo();
 }
-undoNetYes.addEventListener('click',()=>{
-  netUndoRequested=true;
-  sendNetAction({type:'undo_req'});
-  if(netPeerUndoRequested)handleNetUndoBoth();
-});
-undoNetNo.addEventListener('click',()=>{
-  netUndoRequested=false;netPeerUndoRequested=false;
-  undoOverlay.classList.remove('show');msg='已取消悔棋。';render();
-});
+undoNetYes.addEventListener('click',()=>{netUndoRequested=true;sendNetAction({type:'undo_req'});if(netPeerUndoRequested)handleNetUndoBoth();});
+undoNetNo.addEventListener('click',()=>{netUndoRequested=false;netPeerUndoRequested=false;undoOverlay.classList.remove('show');msg='已取消悔棋。';render();});
 undoBtn.addEventListener('click',()=>{
   if(aiThinking)return;
   if(isNetMode){
@@ -1505,8 +1364,7 @@ undoBtn.addEventListener('click',()=>{
     sendNetAction({type:'undo_req'});
     undoPvpContent.style.display='none';undoNetContent.style.display='block';
     document.getElementById('undoNetText').textContent='已发送悔棋请求，等待对方确认';
-    undoOverlay.classList.add('show');
-    return;
+    undoOverlay.classList.add('show');return;
   }
   if(vsAI){
     if(phase==='play'&&undoCount>=5){msg='本局悔棋已达上限（5 次）。';render();return;}
@@ -1519,8 +1377,7 @@ undoAIConfirmYes.addEventListener('click',()=>{
   const wasPlay=(phase==='play');
   if(doUndoAI()){
     if(wasPlay)undoCount++;
-    msg=wasPlay?`悔棋成功，本局已悔 ${undoCount} 次。`:'悔棋成功（布阵悔棋不计入次数）。';
-    render();
+    msg=wasPlay?`悔棋成功，本局已悔 ${undoCount} 次。`:'悔棋成功（布阵悔棋不计入次数）。';render();
   }else{msg='没有可悔的棋。';render();}
 });
 undoAIConfirmNo.addEventListener('click',()=>undoAIConfirmOverlay.classList.remove('show'));
@@ -1586,13 +1443,7 @@ function evaluateBoard(b,ai){
   }
   return score;
 }
-function aiDepth(){
-  if(aiDifficulty==='easy')return 2;
-  if(aiDifficulty==='casual')return 3;
-  if(aiDifficulty==='normal')return 3;
-  if(N>=13)return 3;
-  return 4;
-}
+function aiDepth(){if(aiDifficulty==='easy')return 2;if(aiDifficulty==='casual')return 3;if(aiDifficulty==='normal')return 3;if(N>=13)return 3;return 4;}
 function minimax(b,depth,alpha,beta,colorToMove,ai){
   const aiOpp=ai==='black'?'white':'black';const cnt=countColorOn(b);
   if(cnt[aiOpp]<=1)return 1000000+depth*1000;
@@ -1631,7 +1482,7 @@ function aiPickMove(){
     rated.push({mv:item.mv,score});
   }
   rated.sort((a,b)=>b.score-a.score);
-  const rate = aiDifficulty==='casual' ? casualRateByLevel() : (aiDifficulty==='easy'?0.4:0);
+  const rate=aiDifficulty==='casual'?casualRateByLevel():(aiDifficulty==='easy'?0.4:0);
   const r=Math.random();
   if(rate>0&&r<rate&&rated.length>1)return pickSubOptimal(rated);
   const bestScore=rated[0].score;
@@ -1645,9 +1496,8 @@ function pickSubOptimal(rated){
   const nextBest=subOptimal[0].score;
   const candidates=subOptimal.filter(m=>m.score===nextBest).map(m=>m.mv);
   return candidates[Math.floor(Math.random()*candidates.length)];
-}
-  <script>
-/* ============ 动态思考时间 ============ */
+     }
+    <script>
 function computeAIDelay(mv){
   if(!thinkingSimEl.checked)return 650;
   const opp=aiColor==='black'?'white':'black';
@@ -1773,7 +1623,7 @@ function maybeRunAI(){
 const termFloat=document.getElementById('termFloat');
 let termQueue=[];
 let termAnimating=false;
-const TERM_SOUND={ '吃':'chi','突':'tu','压':'ya','移':'yi','躲':'duo','退':'tui','援':'yuan','围':'wei','破':'po','劫':'jie','游击':'youji','游龙':'youlong' };
+const TERM_SOUND={'吃':'chi','突':'tu','压':'ya','移':'yi','躲':'duo','退':'tui','援':'yuan','围':'wei','破':'po','劫':'jie','游击':'youji','游龙':'youlong'};
 function playTermAnimation(term){
   termQueue.push(term);
   if(termAnimating)return;
@@ -1790,29 +1640,26 @@ function playTermAnimation(term){
   };
   next();
 }
-
+function countBackOnBoard(b,r,c,dr,dc,color){
+  let cnt=0,rr=r,cc=c;
+  while(rr>=0&&rr<N&&cc>=0&&cc<N){const s=b[rr][cc];if(s&&s.color===color)cnt++;rr+=dr;cc+=dc;}
+  return cnt;
+}
 function detectAndPlayTerms(from,to,beforeBoard,hasCapture){
-  // 仅行术触发；行子不触发
   const terms=[];
-  const movingColor = beforeBoard[from.r][from.c] ? beforeBoard[from.r][from.c].color : turn;
-  const dr=to.r-from.r, dc=to.c-from.c;
-  const isHorizontal = dr===0 && dc!==0;
+  const movingColor=beforeBoard[from.r][from.c]?beforeBoard[from.r][from.c].color:turn;
+  const dr=to.r-from.r,dc=to.c-from.c;
+  const isHorizontal=dr===0&&dc!==0;
 
-  // 移：水平移动且后方子多/侧方较弱
   if(isHorizontal){
-    const backCount = countBackOnBoard(beforeBoard, from.r, from.c, 0, dc>0?-1:1, movingColor);
-    if(backCount>=1) terms.push('移');
+    const backCount=countBackOnBoard(beforeBoard,from.r,from.c,0,dc>0?-1:1,movingColor);
+    if(backCount>=1)terms.push('移');
   }
-
-  // 退：向后方大面积较多子区域回退
   if(dr!==0){
-    const movingDown = dr>0;
-    const backDir = movingDown ? -1 : 1;
-    const backCount = countBackOnBoard(beforeBoard, from.r, from.c, backDir, 0, movingColor);
-    if(backCount>=2) terms.push('退');
+    const backDir=dr>0?-1:1;
+    const backCount=countBackOnBoard(beforeBoard,from.r,from.c,backDir,0,movingColor);
+    if(backCount>=2)terms.push('退');
   }
-
-  // 躲：移动后避开威胁（简化：终点附近有敌子但未被吃）
   if(!hasCapture){
     let threat=false;
     const dirs=[[-1,0],[1,0],[0,-1],[0,1]];
@@ -1821,22 +1668,18 @@ function detectAndPlayTerms(from,to,beforeBoard,hasCapture){
       const s=beforeBoard[nr]&&beforeBoard[nr][nc];
       if(s&&s.color!==movingColor)threat=true;
     }
-    if(threat) terms.push('躲');
+    if(threat)terms.push('躲');
   }
-
-  // 压：向前行两且有敌方子在前方风险
-  if(dr!==0 && Math.abs(dr)===1){
-    const forwardDir = movingColor==='black' ? -1 : 1;
+  if(dr!==0&&Math.abs(dr)===1){
+    const forwardDir=movingColor==='black'?-1:1;
     if(dr===forwardDir){
       const nextR=to.r+forwardDir;
       const s=beforeBoard[nextR]&&beforeBoard[nextR][to.c];
-      if(s&&s.color!==movingColor) terms.push('压');
+      if(s&&s.color!==movingColor)terms.push('压');
     }
   }
-
-  // 突：整列无其他己方子且向前进攻
   if(dr!==0){
-    const forwardDir = movingColor==='black' ? -1 : 1;
+    const forwardDir=movingColor==='black'?-1:1;
     if(dr===forwardDir){
       let others=0;
       for(let r=0;r<N;r++){
@@ -1847,48 +1690,25 @@ function detectAndPlayTerms(from,to,beforeBoard,hasCapture){
       if(others===0)terms.push('突');
     }
   }
-
-  // 援：后方子移入同列打破对立
   if(isHorizontal){
-    const col=to.c;
-    let sameCol=0;
-    for(let r=0;r<N;r++){
-      const s=board[r][col];
-      if(s&&s.color===movingColor)sameCol++;
-    }
+    const col=to.c;let sameCol=0;
+    for(let r=0;r<N;r++){const s=board[r][col];if(s&&s.color===movingColor)sameCol++;}
     if(sameCol>=2)terms.push('援');
   }
-
-  // 游击：≤4子整体转移后吃子（简化判定：己方总子≤4且横向移动且吃子）
-  const totalOwn = countOnBoard(board,N,movingColor);
-  if(totalOwn<=4 && hasCapture && isHorizontal) terms.push('游击');
-
-  // 游龙：深入敌方后排后吃子（简化：进入对方半场且吃子）
+  const totalOwn=countOnBoard(board,N,movingColor);
+  if(totalOwn<=4&&hasCapture&&isHorizontal)terms.push('游击');
   if(hasCapture){
-    const enemyHalf = movingColor==='black' ? to.r < Math.floor(N/2) : to.r > Math.floor(N/2);
-    if(enemyHalf) terms.push('游龙');
+    const enemyHalf=movingColor==='black'?to.r<Math.floor(N/2):to.r>Math.floor(N/2);
+    if(enemyHalf)terms.push('游龙');
   }
-
-  // 吃：本次有吃子
-  if(hasCapture) terms.push('吃');
-
+  if(hasCapture)terms.push('吃');
   const unique=[...new Set(terms)];
-  // 顺序：移/躲/退/援/突/压/游击/游龙/吃
   const order=['移','躲','退','援','突','压','游击','游龙','吃'];
   unique.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
-  for(const t of unique) playTermAnimation(t);
-}
-function countBackOnBoard(b,r,c,dr,dc,color){
-  let cnt=0,rr=r,cc=c;
-  while(rr>=0&&rr<N&&cc>=0&&cc<N){
-    const s=b[rr][cc];
-    if(s&&s.color===color)cnt++;
-    rr+=dr;cc+=dc;
-  }
-  return cnt;
+  for(const t of unique)playTermAnimation(t);
 }
 
-/* ============ 教学模式（7关） ============ */
+/* ============ 教学模式 ============ */
 const LESSONS=[
   {title:'第一关 · 二吃一',hint:'黑方有两子，白方一子。选中上面的黑子，往上走一步，和白方相碰。碰点下方黑子比上方白子多，就能吃掉白子。',size:5,phase:'play',maxMoves:1,stones:[{r:4,c:2,color:'black'},{r:3,c:2,color:'black'},{r:1,c:2,color:'white'}],goal:(b,s)=>countOnBoard(b,s,'white')===0,doneText:'白子被吃掉了。'},
   {title:'第二关 · 三吃二',hint:'黑方三子，白方两子。把左边那个黑子走到中间列，和上方白子相碰。3 对 2，多的一方吃掉少的一方。',size:5,phase:'play',maxMoves:1,stones:[{r:4,c:2,color:'black'},{r:3,c:2,color:'black'},{r:2,c:3,color:'black'},{r:0,c:2,color:'white'},{r:1,c:2,color:'white'}],goal:(b,s)=>countOnBoard(b,s,'white')===0,doneText:'3 对 2，白方两子都被吃掉了。'},
@@ -1933,8 +1753,7 @@ function startLesson(idx){
   lessonSelected=null;lessonCandidates=[];lessonDone=false;lessonMsg=L.hint;
   lessonTitleEl.textContent=L.title;lessonHintEl.textContent=L.hint;
   lessonProgressEl.textContent=`第 ${idx+1} / ${LESSONS.length} 关`;
-  lessonPrevBtn.disabled=(idx===0);
-  lessonNextBtn.disabled=(idx===LESSONS.length-1);
+  lessonPrevBtn.disabled=(idx===0);lessonNextBtn.disabled=(idx===LESSONS.length-1);
   hideLessonOverlay();lessonResizeCanvas();drawLesson();updateLessonStatus();
 }
 function updateLessonStatus(){lessonStatusEl.textContent=lessonMsg;}
@@ -2030,11 +1849,9 @@ function handleLessonSetupClick(r,c){
 }
 function checkLessonGoal(){
   const L=LESSONS[lessonIdx];
-  if(L.goal(lessonBoard,lessonSize)){
-    lessonDone=true;lessonMsg='过关！'+L.doneText;showLessonOverlay('pass');
-  }else if(lessonMoves>=lessonMaxMoves){
-    lessonDone=true;lessonMsg='没达成目标，本关失败。';showLessonOverlay('fail');
-  }else lessonMsg='还没达成目标，可以再试。';
+  if(L.goal(lessonBoard,lessonSize)){lessonDone=true;lessonMsg='过关！'+L.doneText;showLessonOverlay('pass');}
+  else if(lessonMoves>=lessonMaxMoves){lessonDone=true;lessonMsg='没达成目标，本关失败。';showLessonOverlay('fail');}
+  else lessonMsg='还没达成目标，可以再试。';
 }
 function showLessonOverlay(kind){
   if(kind==='pass'){
@@ -2087,10 +1904,7 @@ document.querySelectorAll('.diff-btn').forEach(btn=>{
   });
 });
 restartBtn.addEventListener('click',()=>{
-  if(isNetMode){
-    requestNetAction('restart','对方请求重新开始');
-    return;
-  }
+  if(isNetMode){requestNetAction('restart','对方请求重新开始');return;}
   if(vsAI&&!isNetMode&&(phase==='setup'||phase==='play')){showResult(false);pendingRestart=true;return;}
   initGame();
 });
@@ -2105,3 +1919,4 @@ showView('menu');
 </script>
 </body>
 </html>
+  
