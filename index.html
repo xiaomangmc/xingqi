@@ -605,7 +605,7 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
   <img src="zanshang.png" style="width:100%;max-width:280px;border-radius:12px;box-shadow:0 0 20px rgba(255,209,102,.3)">
 </div>
 <div id="termFloat" class="term-float"></div>
-  <script>
+<script>
 /* ========== 音效 ========== */
 const AUDIO_BASE='sounds/';
 function playSound(name,vol=0.8){
@@ -952,7 +952,7 @@ let N=9,board=[],phase='setup',turn='black',selected=null,candidates=[],lastMove
 let vsAI=false,aiColor='white',aiDifficulty='casual',aiThinking=false,gameToken=0,pendingRestart=false;
 let history=[],undoCount=0,noCaptureMoves=0,settlePending=false;
 const STAR_POINTS={7:[[3,3]],9:[[2,2],[2,6],[6,2],[6,6],[4,4]],13:[[3,3],[3,9],[9,3],[9,9],[6,6]],17:[[4,4],[4,12],[12,4],[12,12],[8,8]]};
-    <script>
+<script>
 function getSetupDepth(){const base=BASE_DEPTH[N]||2;const boost=depthBoostEl.checked?1:0;return Math.min(base+boost,Math.floor((N-1)/2));}
 function syncAIVisibility(){
   aiSideWrap.hidden=!(vsAI&&!isNetMode);aiDiffWrap.hidden=!(vsAI&&!isNetMode);thinkingSimWrap.hidden=!(vsAI&&!isNetMode);
@@ -1244,8 +1244,8 @@ function passTurn(){
   if(isNetMode)sendNetAction({type:'pass'});
   render();maybeTriggerSettle();
   if(vsAI&&!isNetMode&&turn===aiColor&&phase!=='over')maybeRunAI();
-    }
-    <script>
+}
+  <script>
 const settleOverlay=document.getElementById('settleOverlay');
 const settlePvpContent=document.getElementById('settlePvpContent');
 const settleNetContent=document.getElementById('settleNetContent');
@@ -1496,8 +1496,260 @@ function pickSubOptimal(rated){
   const nextBest=subOptimal[0].score;
   const candidates=subOptimal.filter(m=>m.score===nextBest).map(m=>m.mv);
   return candidates[Math.floor(Math.random()*candidates.length)];
-     }
-    <script>
+                                          }
+  <script>
+const settleOverlay=document.getElementById('settleOverlay');
+const settlePvpContent=document.getElementById('settlePvpContent');
+const settleNetContent=document.getElementById('settleNetContent');
+const settleAIContent=document.getElementById('settleAIContent');
+function maybeTriggerSettle(){
+  const cnt=countColor();
+  if(cnt.black>3&&cnt.white>3)return;
+  if(noCaptureMoves<20)return;
+  openSettle();
+}
+function openSettle(){
+  if(settlePending||phase==='over')return;
+  settlePending=true;noCaptureMoves=0;
+  settlePvpContent.style.display='none';settleNetContent.style.display='none';settleAIContent.style.display='none';
+  if(isNetMode){netSettleChoice=null;netPeerSettleChoice=null;settleNetContent.style.display='block';}
+  else if(vsAI)settleAIContent.style.display='block';
+  else settlePvpContent.style.display='flex';
+  settleOverlay.classList.add('show');
+}
+function finishSettle(){settlePending=false;settleOverlay.classList.remove('show');}
+function settleByCount(){
+  const cnt=countColor();
+  if(cnt.black===cnt.white){phase='over';msg='双方子数相同，判平。';showResult(false,true);render();return;}
+  const winner=cnt.black>cnt.white?'black':'white';
+  phase='over';
+  msg=winner==='black'?`黑方胜利！黑 ${cnt.black} 子 / 白 ${cnt.white} 子。`:`白方胜利！黑 ${cnt.black} 子 / 白 ${cnt.white} 子。`;
+  if(vsAI&&!isNetMode)showResult(winner===aiSideSel.value);
+  else if(isNetMode)showResult(winner===myNetColor);
+  else showResult(winner==='black');
+  render();
+}
+document.getElementById('settleAIEnd').addEventListener('click',()=>{if(!vsAI||isNetMode)return;finishSettle();settleByCount();});
+document.getElementById('settleAICont').addEventListener('click',()=>{
+  if(!vsAI||isNetMode)return;finishSettle();msg='继续对局，再过20手未吃子将再次询问。';render();
+  if(phase!=='over'&&turn===aiColor)maybeRunAI();
+});
+let pvpSettleWhite=null,pvpSettleBlack=null;
+document.getElementById('settleWhiteEnd').addEventListener('click',()=>{pvpSettleWhite='end';checkPvpSettle();});
+document.getElementById('settleWhiteCont').addEventListener('click',()=>{pvpSettleWhite='cont';checkPvpSettle();});
+document.getElementById('settleBlackEnd').addEventListener('click',()=>{pvpSettleBlack='end';checkPvpSettle();});
+document.getElementById('settleBlackCont').addEventListener('click',()=>{pvpSettleBlack='cont';checkPvpSettle();});
+function checkPvpSettle(){
+  if(pvpSettleWhite==='end'||pvpSettleBlack==='end'){finishSettle();settleByCount();return;}
+  if(pvpSettleWhite==='cont'&&pvpSettleBlack==='cont'){
+    finishSettle();pvpSettleWhite=null;pvpSettleBlack=null;
+    msg='双方选择继续，再过20手未吃子将再次询问。';render();
+  }
+}
+function handleNetSettle(){
+  if(!isNetMode||!settlePending)return;
+  if(netSettleChoice==='end'||netPeerSettleChoice==='end'){finishSettle();settleByCount();return;}
+  if(netSettleChoice==='cont'&&netPeerSettleChoice==='cont'){
+    finishSettle();netSettleChoice=null;netPeerSettleChoice=null;
+    msg='双方选择继续，再过20手未吃子将再次询问。';render();
+  }
+}
+document.getElementById('settleNetEnd').addEventListener('click',()=>{if(!isNetMode)return;netSettleChoice='end';sendNetAction({type:'settle_choice',choice:'end'});handleNetSettle();});
+document.getElementById('settleNetCont').addEventListener('click',()=>{if(!isNetMode)return;netSettleChoice='cont';sendNetAction({type:'settle_choice',choice:'cont'});handleNetSettle();});
+
+/* ============ 悔棋 ============ */
+const undoOverlay=document.getElementById('undoOverlay');
+const undoPvpContent=document.getElementById('undoPvpContent');
+const undoNetContent=document.getElementById('undoNetContent');
+const undoWhiteBtn=document.getElementById('undoWhiteBtn');
+const undoBlackBtn=document.getElementById('undoBlackBtn');
+const undoCancelBtn=document.getElementById('undoCancelBtn');
+const undoNetYes=document.getElementById('undoNetYes');
+const undoNetNo=document.getElementById('undoNetNo');
+const undoAIConfirmOverlay=document.getElementById('undoAIConfirmOverlay');
+const undoAIConfirmYes=document.getElementById('undoAIConfirmYes');
+const undoAIConfirmNo=document.getElementById('undoAIConfirmNo');
+let pvpWhiteOk=false,pvpBlackOk=false;
+
+function doUndoAI(){
+  for(let i=history.length-1;i>=0;i--){
+    if(history[i].turn===aiSideSel.value){
+      restoreSnapshot(history[i]);history=history.slice(0,i);noCaptureMoves=0;return true;
+    }
+  }
+  return false;
+}
+function doUndoPvp(){
+  if(history.length===0)return false;
+  const snap=history.pop();restoreSnapshot(snap);noCaptureMoves=0;return true;
+}
+function showPvpConfirm(){
+  if(history.length===0){msg='没有可悔的棋。';render();return;}
+  pvpWhiteOk=false;pvpBlackOk=false;
+  undoWhiteBtn.classList.remove('confirmed');undoBlackBtn.classList.remove('confirmed');
+  undoWhiteBtn.textContent='白方确认';undoBlackBtn.textContent='黑方确认';
+  undoPvpContent.style.display='flex';undoNetContent.style.display='none';
+  undoOverlay.classList.add('show');
+}
+function tryExecPvp(){
+  if(pvpWhiteOk&&pvpBlackOk){undoOverlay.classList.remove('show');if(doUndoPvp()){msg='双方确认，悔棋成功。';render();}}
+}
+undoWhiteBtn.addEventListener('click',()=>{pvpWhiteOk=true;undoWhiteBtn.classList.add('confirmed');undoWhiteBtn.textContent='白方已确认';tryExecPvp();});
+undoBlackBtn.addEventListener('click',()=>{pvpBlackOk=true;undoBlackBtn.classList.add('confirmed');undoBlackBtn.textContent='黑方已确认';tryExecPvp();});
+undoCancelBtn.addEventListener('click',()=>undoOverlay.classList.remove('show'));
+function finishNetUndo(){
+  undoOverlay.classList.remove('show');netUndoRequested=false;netPeerUndoRequested=false;
+  if(history.length>0){const snap=history.pop();restoreSnapshot(snap);noCaptureMoves=0;msg='双方确认，悔棋成功。';render();}
+  else{msg='没有可悔的棋。';render();}
+}
+function handleNetUndoBoth(){
+  if(!isNetMode||!netUndoRequested||!netPeerUndoRequested)return;
+  finishNetUndo();
+}
+undoNetYes.addEventListener('click',()=>{netUndoRequested=true;sendNetAction({type:'undo_req'});if(netPeerUndoRequested)handleNetUndoBoth();});
+undoNetNo.addEventListener('click',()=>{netUndoRequested=false;netPeerUndoRequested=false;undoOverlay.classList.remove('show');msg='已取消悔棋。';render();});
+undoBtn.addEventListener('click',()=>{
+  if(aiThinking)return;
+  if(isNetMode){
+    if(history.length===0){msg='没有可悔的棋。';render();return;}
+    netUndoRequested=true;netPeerUndoRequested=false;
+    sendNetAction({type:'undo_req'});
+    undoPvpContent.style.display='none';undoNetContent.style.display='block';
+    document.getElementById('undoNetText').textContent='已发送悔棋请求，等待对方确认';
+    undoOverlay.classList.add('show');return;
+  }
+  if(vsAI){
+    if(phase==='play'&&undoCount>=5){msg='本局悔棋已达上限（5 次）。';render();return;}
+    if(history.length===0){msg='没有可悔的棋。';render();return;}
+    undoAIConfirmOverlay.classList.add('show');
+  }else showPvpConfirm();
+});
+undoAIConfirmYes.addEventListener('click',()=>{
+  undoAIConfirmOverlay.classList.remove('show');
+  const wasPlay=(phase==='play');
+  if(doUndoAI()){
+    if(wasPlay)undoCount++;
+    msg=wasPlay?`悔棋成功，本局已悔 ${undoCount} 次。`:'悔棋成功（布阵悔棋不计入次数）。';render();
+  }else{msg='没有可悔的棋。';render();}
+});
+undoAIConfirmNo.addEventListener('click',()=>undoAIConfirmOverlay.classList.remove('show'));
+
+/* ============ AI ============ */
+function cloneBoard(b){
+  const nb=new Array(N);
+  for(let r=0;r<N;r++){const row=b[r];const nr=new Array(N);for(let c=0;c<N;c++)nr[c]=row[c]?{...row[c]}:null;nb[r]=nr;}
+  return nb;
+}
+function simulateMove(b,from,to){
+  const nb=cloneBoard(b);const moving=nb[from.r][from.c];
+  nb[from.r][from.c]=null;nb[to.r][to.c]=moving;resolveCapturesOn(nb,N);return nb;
+}
+function getAllMoves(b,color){
+  const moves=[];const dirs=[[-1,0],[1,0],[0,-1],[0,1]];
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const s=b[r][c];if(!s||s.color!==color)continue;
+    for(const [dr,dc] of dirs){
+      const rr=r+dr,cc=c+dc;
+      if(rr<0||rr>=N||cc<0||cc>=N)continue;
+      if(!b[rr][cc])moves.push({from:{r,c},to:{r:rr,c:cc}});
+    }
+  }
+  return moves;
+}
+function countBack(b,r,c,dr,dc,color){
+  let cnt=0;let rr=r,cc=c;
+  while(rr>=0&&rr<N&&cc>=0&&cc<N){const s=b[rr][cc];if(s&&s.color===color)cnt++;rr+=dr;cc+=dc;}
+  return cnt;
+}
+function estimateGain(b,from,to,colorToMove){
+  const opp=colorToMove==='black'?'white':'black';
+  const dirs=[[-1,0],[1,0],[0,-1],[0,1]];let adjEnemy=false;
+  for(const [dr,dc] of dirs){
+    const nr=to.r+dr,nc=to.c+dc;
+    if(nr<0||nr>=N||nc<0||nc>=N)continue;
+    const s=b[nr][nc];if(s&&s.color===opp){adjEnemy=true;break;}
+  }
+  if(!adjEnemy)return 0;
+  const nb=simulateMove(b,from,to);
+  return countColorOn(b)[opp]-countColorOn(nb)[opp];
+}
+function evaluateBoard(b,ai){
+  const opp=ai==='black'?'white':'black';const cnt=countColorOn(b);
+  if(cnt[opp]<=1)return 1000000+cnt[ai]*1000;
+  if(cnt[ai]<=1)return -1000000-cnt[opp]*1000;
+  let score=(cnt[ai]-cnt[opp])*1000;
+  const pairDirs=[[0,1],[1,0]];
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const s=b[r][c];if(!s)continue;
+    for(const [dr,dc] of pairDirs){
+      const nr=r+dr,nc=c+dc;if(nr>=N||nc>=N)continue;
+      const ns=b[nr][nc];if(!ns)continue;
+      if(s.color===ns.color)score+=(s.color===ai?3:-3);
+      else{
+        const sBack=countBack(b,r,c,-dr,-dc,s.color);
+        const nBack=countBack(b,nr,nc,dr,dc,ns.color);
+        if(s.color===ai){if(sBack>nBack)score+=nBack*50;else if(sBack<nBack)score-=sBack*50;}
+        else{if(nBack>sBack)score+=sBack*50;else if(nBack<sBack)score-=nBack*50;}
+      }
+    }
+  }
+  return score;
+}
+function aiDepth(){if(aiDifficulty==='easy')return 2;if(aiDifficulty==='casual')return 3;if(aiDifficulty==='normal')return 3;if(N>=13)return 3;return 4;}
+function minimax(b,depth,alpha,beta,colorToMove,ai){
+  const aiOpp=ai==='black'?'white':'black';const cnt=countColorOn(b);
+  if(cnt[aiOpp]<=1)return 1000000+depth*1000;
+  if(cnt[ai]<=1)return -1000000-depth*1000;
+  if(depth===0)return evaluateBoard(b,ai);
+  const nextColor=colorToMove==='black'?'white':'black';
+  const moves=getAllMoves(b,colorToMove);
+  if(moves.length===0)return minimax(b,depth-1,alpha,beta,nextColor,ai);
+  const scored=moves.map(mv=>({mv,gain:estimateGain(b,mv.from,mv.to,colorToMove)}));
+  scored.sort((a,b)=>b.gain-a.gain);
+  const maximizing=colorToMove===ai;let best=maximizing?-Infinity:Infinity;
+  for(const {mv} of scored){
+    const nb=simulateMove(b,mv.from,mv.to);
+    const score=minimax(nb,depth-1,alpha,beta,nextColor,ai);
+    if(maximizing){if(score>best)best=score;if(best>alpha)alpha=best;}
+    else{if(score<best)best=score;if(best<beta)beta=best;}
+    if(beta<=alpha)break;
+  }
+  return best;
+}
+function aiPickMove(){
+  const moves=getAllMoves(board,aiColor);if(moves.length===0)return null;
+  const depth=aiDepth();const opp=aiColor==='black'?'white':'black';const nextColor=opp;
+  const scored=moves.map(mv=>{
+    const nb=simulateMove(board,mv.from,mv.to);
+    const gain=countColorOn(board)[opp]-countColorOn(nb)[opp];
+    return {mv,nb,gain};
+  });
+  scored.sort((a,b)=>b.gain-a.gain);
+  const rated=[];
+  for(const item of scored){
+    const cnt=countColorOn(item.nb);let score;
+    if(cnt[opp]<=1)score=1000000+depth*1000;
+    else if(cnt[aiColor]<=1)score=-1000000-depth*1000;
+    else score=minimax(item.nb,depth-1,-Infinity,Infinity,nextColor,aiColor);
+    rated.push({mv:item.mv,score});
+  }
+  rated.sort((a,b)=>b.score-a.score);
+  const rate=aiDifficulty==='casual'?casualRateByLevel():(aiDifficulty==='easy'?0.4:0);
+  const r=Math.random();
+  if(rate>0&&r<rate&&rated.length>1)return pickSubOptimal(rated);
+  const bestScore=rated[0].score;
+  const bestMoves=rated.filter(m=>m.score===bestScore).map(m=>m.mv);
+  return bestMoves[Math.floor(Math.random()*bestMoves.length)];
+}
+function pickSubOptimal(rated){
+  const topScore=rated[0].score;
+  const subOptimal=rated.filter(m=>m.score<topScore);
+  if(subOptimal.length===0)return rated[0].mv;
+  const nextBest=subOptimal[0].score;
+  const candidates=subOptimal.filter(m=>m.score===nextBest).map(m=>m.mv);
+  return candidates[Math.floor(Math.random()*candidates.length)];
+}
+  <script>
 function computeAIDelay(mv){
   if(!thinkingSimEl.checked)return 650;
   const opp=aiColor==='black'?'white':'black';
@@ -1919,4 +2171,3 @@ showView('menu');
 </script>
 </body>
 </html>
-  
