@@ -16,17 +16,14 @@ h1{font-size:17px;margin:0 0 2px;font-weight:700;letter-spacing:.5px}
 h1 small{font-weight:400;color:#9aa6b2;font-size:12px;margin-left:6px}
 .author{font-size:12px;color:#9aa6b2;margin:0 0 12px}
 
-/* 主菜单：宣纸渐变 + 密网格中心渐隐 */
-#viewMenu{position:relative;border-radius:16px;padding:4px 12px 14px;overflow:hidden;background:radial-gradient(circle at 50% 48%,#f4ead8 0%,#ead9bd 38%,#d7bf9a 68%,#b89a72 100%);}
+/* 主菜单 */
+#viewMenu{position:relative;border-radius:16px;padding:4px 12px 14px;overflow:hidden;background:radial-gradient(circle at 50% 48%,#f4ead8 0%,#ead9bd 38%,#d7bf9a 68%,#b89a72 100%)}
 #viewMenu::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:
-    linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);
+  background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);
   background-size:16px 16px;
   -webkit-mask-image:radial-gradient(circle at 50% 48%,transparent 0%,transparent 18%,rgba(0,0,0,.35) 45%,#000 100%);
   mask-image:radial-gradient(circle at 50% 48%,transparent 0%,transparent 18%,rgba(0,0,0,.35) 45%,#000 100%);
-  opacity:.55;
-}
+  opacity:.55}
 #viewMenu>*{position:relative;z-index:1}
 #viewMenu .menu-hero h1{color:#1e1a15;text-shadow:none}
 #viewMenu .menu-hero .author{color:#5a4a36}
@@ -45,7 +42,6 @@ h1 small{font-weight:400;color:#9aa6b2;font-size:12px;margin-left:6px}
 .badge-new{font-size:9px;background:#e74c3c;color:#fff;padding:1px 4px;border-radius:4px;font-weight:normal}
 .card-icon{font-size:26px;line-height:1;margin-top:4px}
 
-/* 底部两按钮：支持作者 + 设置 */
 .bottom-row{display:flex;gap:8px;margin-top:8px;align-items:stretch}
 .donation-card{display:flex;flex:1;flex-direction:row;align-items:center;justify-content:center;gap:12px;background:linear-gradient(160deg,#3a2f2f,#2a1f1f);border:1px solid #6b4a4a;border-radius:16px;padding:14px;cursor:pointer;color:var(--text);touch-action:manipulation}
 .donation-card:hover{filter:brightness(1.1)}
@@ -139,14 +135,12 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
 .lesson-board-wrap canvas{width:100%;height:100%;display:block;touch-action:manipulation}
 .lesson-status{font-size:13px;color:#9aa6b2;margin-top:8px;line-height:1.5}
 
-/* 双人双向弹窗 */
 .dual-confirm{display:flex;flex-direction:column;gap:14px;width:100%;max-width:420px}
 .dual-panel{background:#2b3138;border:1px solid #4b5662;border-radius:12px;padding:12px}
 .dual-panel.rotate{transform:rotate(180deg)}
 .dual-title{font-size:16px;font-weight:700;margin-bottom:8px;text-align:center}
 .dual-btns{display:flex;gap:10px;justify-content:center}
 
-/* 设置弹窗、术语动画、棋子动画 */
 .settings-box{background:#2b3138;border:1px solid #4b5662;border-radius:16px;padding:18px;width:min(92vw,380px);text-align:left}
 .settings-box h3{margin:0 0 10px;font-size:18px}
 .settings-range{width:100%;accent-color:#3a82b8}
@@ -160,7 +154,6 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
   100%{opacity:0;transform:translate(-50%,120px) scale(.45)}
 }
 </style>
-</head>
 <body>
 <div class="app">
 
@@ -232,7 +225,6 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
     <div class="hint" id="hint"></div>
   </div>
 
-  <!-- 教程三选一入口 -->
   <div id="viewTutChoice" class="view" hidden>
     <h1>教程 <small>选择要查看的内容</small></h1>
     <div class="author">作者：失踪的小芒</div>
@@ -538,7 +530,6 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
     <div class="lesson-board-wrap"><canvas id="lessonCanvas"></canvas></div>
     <div class="lesson-status" id="lessonStatus"></div>
   </div>
-
 </div>
 
 <div id="resultOverlay" class="result-overlay">
@@ -624,8 +615,56 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
   <div id="netInputState">
     <div style="font-size:22px;font-weight:700;margin-bottom:10px">联机对战</div>
     <div style="margin:0 0 16px;color:#aeb9c4;font-size:14px;text-align:center">输入相同的房间码即可匹配</div>
-    <input type="text" id="roomInput" placeholder="输入房间码" maxlength="6" style="padding:10px;border-radius:8px;border:1px solid #4b5662;background:#1
-      <script>
+    <input type="text" id="roomInput" placeholder="输入房间码" maxlength="6" style="padding:10px;border-radius:8px;border:1px solid #4b5662;background:#1f2328;color:#fff;width:160px;text-align:center;letter-spacing:2px;font-size:16px;margin-bottom:16px">
+    <div style="display:flex;gap:12px;justify-content:center">
+      <button id="netJoinBtn" class="result-btn" style="padding:10px 20px">加入/创建</button>
+      <button id="netCancelInputBtn" style="background:#3a2f2f;border:1px solid #6b4a4a;border-radius:9px;padding:10px 20px;color:#e9eef3;font-size:15px;cursor:pointer">取消</button>
+    </div>
+  </div>
+  <div id="netWaitState" style="display:none;text-align:center">
+    <div style="font-size:22px;font-weight:700" id="netTitle">正在连接服务器...</div>
+    <div style="margin:10px 0 16px;color:#aeb9c4;font-size:14px" id="netSub">房间码：<span id="netRoomCode" style="color:#7cc7ff;font-size:20px;font-weight:bold;letter-spacing:2px"></span></div>
+    <button id="netCancelWaitBtn" style="background:#3a2f2f;border:1px solid #6b4a4a;border-radius:9px;padding:10px 20px;color:#e9eef3;font-size:15px;cursor:pointer">取消</button>
+  </div>
+</div>
+
+<div id="netConfirmOverlay" class="result-overlay">
+  <div style="text-align:center">
+    <div style="font-size:20px;font-weight:700" id="netConfirmText">对方请求操作，请确认</div>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:16px">
+      <button id="netConfirmYes" class="result-btn">确认</button>
+      <button id="netConfirmNo" class="undo-btn">取消</button>
+    </div>
+  </div>
+</div>
+
+<div id="netMsgOverlay" class="result-overlay">
+  <div style="text-align:center">
+    <div style="font-size:18px;font-weight:700" id="netMsgText">等待对方确认...</div>
+    <div style="margin-top:16px"><button id="netMsgClose" class="undo-btn">关闭</button></div>
+  </div>
+</div>
+
+<div id="settingsOverlay" class="result-overlay">
+  <div class="settings-box">
+    <h3>休闲难度设置</h3>
+    <div style="font-size:13px;color:#aeb9c4;margin-bottom:8px">调整休闲 AI 的次优失误率（10%~50%），对应 1~5 级难度。</div>
+    <input id="casualRateRange" class="settings-range" type="range" min="1" max="5" step="1" value="2">
+    <div class="settings-val" id="casualRateVal">当前：2级（默认难度） · 次优率 20%</div>
+    <div style="display:flex;gap:12px;justify-content:center">
+      <button id="settingsCloseBtn" class="undo-btn">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div id="donationOverlay" class="result-overlay" style="cursor:pointer">
+  <div style="font-size:20px;font-weight:700;margin-bottom:10px">支持作者</div>
+  <div style="color:#aeb9c4;font-size:14px;margin-bottom:20px">感谢支持</div>
+  <img src="zanshang.png" style="width:100%;max-width:280px;border-radius:12px;box-shadow:0 0 20px rgba(255,209,102,.3)">
+</div>
+
+<div id="termFloat" class="term-float"></div>
+<script>
 /* ========== 全局音效 ========== */
 const AUDIO_BASE='sounds/';
 function playSound(name, vol=0.8){
@@ -1065,7 +1104,7 @@ function restoreSnapshot(snap){
   lastMove=snap.lastMove?{...snap.lastMove}:null;eatMarks=snap.eatMarks.map(p=>({...p}));
   selected=null;candidates=[];hideResult();
 }
-    <script>
+  <script>
 function initGame(){
   gameToken++;pendingRestart=false;hideResult();history=[];undoCount=0;noCaptureMoves=0;settlePending=false;
   syncAIVisibility();
@@ -1333,8 +1372,8 @@ function passTurn(){
   render();
   maybeTriggerSettle();
   if(vsAI&&!isNetMode&&turn===aiColor&&phase!=='over')maybeRunAI();
-}
-      <script>
+                            }
+  <script>
 const settleOverlay=document.getElementById('settleOverlay');
 const settlePvpContent=document.getElementById('settlePvpContent');
 const settleNetContent=document.getElementById('settleNetContent');
@@ -1606,8 +1645,8 @@ function pickSubOptimal(rated){
   const nextBest=subOptimal[0].score;
   const candidates=subOptimal.filter(m=>m.score===nextBest).map(m=>m.mv);
   return candidates[Math.floor(Math.random()*candidates.length)];
-      }
-      <script>
+}
+  <script>
 /* ============ 动态思考时间 ============ */
 function computeAIDelay(mv){
   if(!thinkingSimEl.checked)return 650;
