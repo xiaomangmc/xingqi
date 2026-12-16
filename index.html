@@ -16,37 +16,52 @@ h1{font-size:17px;margin:0 0 2px;font-weight:700;letter-spacing:.5px}
 h1 small{font-weight:400;color:#9aa6b2;font-size:12px;margin-left:6px}
 .author{font-size:12px;color:#9aa6b2;margin:0 0 12px}
 
-/* 主菜单 */
-#viewMenu{
-  background-color:#d9c6a5;
+/* 主菜单：宣纸渐变 + 密网格中心渐隐 */
+#viewMenu{position:relative;border-radius:16px;padding:4px 12px 14px;overflow:hidden;background:radial-gradient(circle at 50% 48%,#f4ead8 0%,#ead9bd 38%,#d7bf9a 68%,#b89a72 100%);}
+#viewMenu::before{content:"";position:absolute;inset:0;pointer-events:none;
   background-image:
-    linear-gradient(rgba(60,45,30,.18) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(60,45,30,.18) 1px, transparent 1px);
-  background-size:28px 28px;
-  border-radius:16px;
-  padding:4px 12px 14px;
+    linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);
+  background-size:16px 16px;
+  -webkit-mask-image:radial-gradient(circle at 50% 48%,transparent 0%,transparent 18%,rgba(0,0,0,.35) 45%,#000 100%);
+  mask-image:radial-gradient(circle at 50% 48%,transparent 0%,transparent 18%,rgba(0,0,0,.35) 45%,#000 100%);
+  opacity:.55;
 }
+#viewMenu>*{position:relative;z-index:1}
 #viewMenu .menu-hero h1{color:#1e1a15;text-shadow:none}
 #viewMenu .menu-hero .author{color:#5a4a36}
+
 .menu-hero{text-align:center;padding:18px 0 10px}
 .menu-hero h1{font-size:26px;margin:0 0 6px;letter-spacing:4px}
 .menu-hero .author{margin:0}
 .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:14px}
-.menu-card{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#3b3127,#241b13);border:1px solid #523f2e;padding:16px 10px;color:var(--text);cursor:pointer;text-align:center;transition:transform .15s,filter .15s;touch-action:manipulation;position:relative;height:110px;box-shadow:inset 0 0 15px rgba(0,0,0,0.5);}
+.menu-card{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#3b3127,#241b13);border:1px solid #523f2e;padding:16px 10px;color:var(--text);cursor:pointer;text-align:center;transition:transform .15s,filter .15s;touch-action:manipulation;position:relative;height:110px;box-shadow:inset 0 0 15px rgba(0,0,0,.5)}
 .menu-card:hover{transform:scale(1.02);filter:brightness(1.2);z-index:2}
-.menu-card:active{transform:scale(0.98)}
-.menu-card.left-trapezoid{clip-path:polygon(0 0, 100% 20%, 100% 80%, 0 100%);margin-right:2px;}
-.menu-card.right-trapezoid{clip-path:polygon(0 20%, 100% 0, 100% 100%, 0 80%);margin-left:2px;}
+.menu-card:active{transform:scale(.98)}
+.menu-card.left-trapezoid{clip-path:polygon(0 0,100% 20%,100% 80%,0 100%);margin-right:2px}
+.menu-card.right-trapezoid{clip-path:polygon(0 20%,100% 0,100% 100%,0 80%);margin-left:2px}
 .card-desc{font-size:11px;color:#b8a999;margin-bottom:4px;line-height:1.2}
 .card-title{font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px;color:#f4e8d9}
 .badge-new{font-size:9px;background:#e74c3c;color:#fff;padding:1px 4px;border-radius:4px;font-weight:normal}
 .card-icon{font-size:26px;line-height:1;margin-top:4px}
-.donation-card{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:12px;background:linear-gradient(160deg,#3a2f2f,#2a1f1f);border:1px solid #6b4a4a;border-radius:16px;padding:16px;margin-top:8px;cursor:pointer;width:100%;color:var(--text);touch-action:manipulation}
+
+/* 底部两按钮：支持作者 + 设置 */
+.bottom-row{display:flex;gap:8px;margin-top:8px;align-items:stretch}
+.donation-card{display:flex;flex:1;flex-direction:row;align-items:center;justify-content:center;gap:12px;background:linear-gradient(160deg,#3a2f2f,#2a1f1f);border:1px solid #6b4a4a;border-radius:16px;padding:14px;cursor:pointer;color:var(--text);touch-action:manipulation}
 .donation-card:hover{filter:brightness(1.1)}
 .donation-icon{font-size:24px}
 .donation-text{text-align:left}
 .donation-title{font-size:16px;font-weight:700}
 .donation-desc{font-size:11px;color:#b99a9a;margin-top:2px}
+.settings-square{width:74px;min-width:74px;height:74px;border-radius:16px;border:1px solid #4b5662;background:linear-gradient(160deg,#3a3f47,#262b31);color:var(--text);font-size:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+.settings-square:hover{filter:brightness(1.15)}
+
+/* 教程三选一 */
+.tut-choice-wrap{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.tut-choice{background:linear-gradient(160deg,#333c46,#272d34);border:1px solid #46525f;border-radius:16px;padding:18px;cursor:pointer;text-align:left;color:var(--text);touch-action:manipulation}
+.tut-choice:hover{border-color:#5b8bb5;filter:brightness(1.1)}
+.tut-choice-title{font-size:17px;font-weight:700}
+.tut-choice-desc{font-size:12px;color:#aeb9c4;margin-top:4px}
 
 .tutorial{background:linear-gradient(160deg,#2f363f,#262b31);border:1px solid #3d4650;border-radius:16px;padding:18px 18px 22px;box-shadow:0 10px 26px #0005;line-height:1.65;font-size:14px}
 .tutorial h2{font-size:19px;margin:0 0 4px}
@@ -67,23 +82,21 @@ h1 small{font-weight:400;color:#9aa6b2;font-size:12px;margin-left:6px}
 .cl-entry li{margin:2px 0}
 .cl-future{border-left:3px solid #6b4a4a;padding:2px 0 2px 10px;margin:16px 0 6px}
 .cl-future .cl-title{color:#e0a9a9}
-.cl-section-title{font-size:16px;font-weight:700;color:#ffd166;margin:24px 0 10px;padding-bottom:6px;border-bottom:1px dashed #46525f;}
+.cl-section-title{font-size:16px;font-weight:700;color:#ffd166;margin:24px 0 10px;padding-bottom:6px;border-bottom:1px dashed #46525f}
 
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid #3d4650;border-radius:12px;padding:10px;margin-bottom:10px;box-shadow:0 8px 24px #0005}
 .toolbar button,.toolbar select{background:#343c45;color:var(--text);border:1px solid #4b5662;border-radius:9px;padding:8px 10px;font-size:14px;cursor:pointer;touch-action:manipulation}
 .toolbar button.primary{background:#245b82;border-color:#3a82b8}
 .toolbar button.back{background:#3a2f2f;border-color:#6b4a4a}
-.toolbar button.back:hover{background:#4a3a3a}
 .toolbar button.undo{background:#4a3a1f;border-color:#7a6a2f}
-.toolbar button.undo:hover{background:#5a4a2f}
 .check{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;background:#343c45;color:var(--text);border:1px solid #4b5662;border-radius:9px;padding:8px 10px;font-size:14px;cursor:pointer;user-select:none;touch-action:manipulation}
-.check-row{display:flex;align-items:center;gap:6px;}
+.check-row{display:flex;align-items:center;gap:6px}
 .check input{width:16px;height:16px;accent-color:#3a82b8}
-.check-note{font-size:10px;color:#8d99a6;margin-left:22px;line-height:1;}
+.check-note{font-size:10px;color:#8d99a6;margin-left:22px;line-height:1}
 .ai-only[hidden]{display:none}
-.diff-group{display:flex;flex-direction:column;gap:6px;background:#343c45;border:1px solid #4b5662;border-radius:9px;padding:8px;}
+.diff-group{display:flex;flex-direction:column;gap:6px;background:#343c45;border:1px solid #4b5662;border-radius:9px;padding:8px}
 .diff-label{font-size:14px;color:var(--text)}
-.diff-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.diff-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .diff-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#272d34;color:var(--text);border:1px solid #4b5662;border-radius:9px;padding:6px;cursor:pointer;text-align:center;touch-action:manipulation}
 .diff-btn.active{background:#245b82;border-color:#3a82b8}
 .diff-name{font-size:14px;font-weight:700;line-height:1.2}
@@ -92,17 +105,17 @@ h1 small{font-weight:400;color:#9aa6b2;font-size:12px;margin-left:6px}
 
 .board-wrap{position:relative;width:100%;aspect-ratio:1/1;max-height:80vh;background:var(--board);border-radius:14px;overflow:hidden;box-shadow:0 16px 40px #0008,inset 0 0 0 1px #0003;touch-action:manipulation}
 canvas{width:100%;height:100%;display:block;touch-action:manipulation}
-.status-board{font-size:13px;color:#cbd5df;line-height:1.4;margin-top:12px;text-align:center;background:var(--panel);padding:10px;border-radius:10px;border:1px solid #3d4650;}
+.status-board{font-size:13px;color:#cbd5df;line-height:1.4;margin-top:12px;text-align:center;background:var(--panel);padding:10px;border-radius:10px;border:1px solid #3d4650}
 .status-board b{color:var(--accent)}
-.divider{height:1px;background:#3d4650;border:none;margin:12px 0;}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#aeb9c4;}
+.divider{height:1px;background:#3d4650;border:none;margin:12px 0}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#aeb9c4}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:4px}
 .dot.candidate{background:#7cc7ff;box-shadow:0 0 0 2px #7cc7ff55}
 .dot.last{background:#ffd166;box-shadow:0 0 0 2px #ffd16655}
 .dot.eat{background:#ff6b6b;box-shadow:0 0 0 2px #ff6b6b55}
 .hint{font-size:12px;color:#9aa6b2;margin-top:8px;line-height:1.5}
 
-.result-overlay{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:rgba(10,12,15,.72);z-index:100;opacity:0;pointer-events:none;transition:opacity .3s;padding:16px;text-align:center;}
+.result-overlay{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:rgba(10,12,15,.72);z-index:100;opacity:0;pointer-events:none;transition:opacity .3s;padding:16px;text-align:center}
 .result-overlay.show{opacity:1;pointer-events:auto}
 .result-big{font-size:min(38vw,260px);font-weight:900;line-height:1;letter-spacing:8px;text-shadow:0 8px 40px #000}
 .result-big.win{color:#7cc7ff}
@@ -113,6 +126,7 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
 .result-btn{margin-top:0;background:#245b82;color:#e9eef3;border:1px solid #3a82b8;border-radius:9px;padding:12px 24px;font-size:15px;cursor:pointer;touch-action:manipulation}
 .undo-btn{background:#343c45;color:var(--text);border:1px solid #4b5662;border-radius:9px;padding:10px 18px;font-size:15px;cursor:pointer;touch-action:manipulation}
 .undo-btn.confirmed{background:#245b82;border-color:#3a82b8}
+
 .lesson-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid #3d4650;border-radius:12px;padding:10px;margin-bottom:10px;box-shadow:0 8px 24px #0005}
 .lesson-toolbar button{background:#343c45;color:var(--text);border:1px solid #4b5662;border-radius:9px;padding:8px 10px;font-size:14px;cursor:pointer;touch-action:manipulation}
 .lesson-toolbar button.primary{background:#245b82;border-color:#3a82b8}
@@ -126,22 +140,43 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
 .lesson-status{font-size:13px;color:#9aa6b2;margin-top:8px;line-height:1.5}
 
 /* 双人双向弹窗 */
-.dual-confirm{display:flex;flex-direction:column;gap:14px;width:100%;max-width:420px;}
-.dual-panel{background:#2b3138;border:1px solid #4b5662;border-radius:12px;padding:12px;}
-.dual-panel.rotate{transform:rotate(180deg);}
-.dual-title{font-size:16px;font-weight:700;margin-bottom:8px;text-align:center;}
-.dual-btns{display:flex;gap:10px;justify-content:center;}
+.dual-confirm{display:flex;flex-direction:column;gap:14px;width:100%;max-width:420px}
+.dual-panel{background:#2b3138;border:1px solid #4b5662;border-radius:12px;padding:12px}
+.dual-panel.rotate{transform:rotate(180deg)}
+.dual-title{font-size:16px;font-weight:700;margin-bottom:8px;text-align:center}
+.dual-btns{display:flex;gap:10px;justify-content:center}
+
+/* 设置弹窗、术语动画、棋子动画 */
+.settings-box{background:#2b3138;border:1px solid #4b5662;border-radius:16px;padding:18px;width:min(92vw,380px);text-align:left}
+.settings-box h3{margin:0 0 10px;font-size:18px}
+.settings-range{width:100%;accent-color:#3a82b8}
+.settings-val{font-size:14px;color:var(--accent);margin:6px 0 14px;text-align:center}
+.term-float{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);pointer-events:none;z-index:90;font-weight:900;color:#ffd166;text-shadow:0 4px 24px #000,0 0 18px rgba(255,209,102,.7);font-size:64px;letter-spacing:6px;opacity:0}
+.term-float.play{animation:termDrop 1.05s ease-out forwards}
+@keyframes termDrop{
+  0%{opacity:0;transform:translate(-50%,40px) scale(1.65)}
+  22%{opacity:1;transform:translate(-50%,-10px) scale(1.55)}
+  55%{opacity:1;transform:translate(-50%,20px) scale(1.2)}
+  100%{opacity:0;transform:translate(-50%,120px) scale(.45)}
+}
 </style>
 </head>
 <body>
 <div class="app">
+
   <div id="viewMenu" class="view">
     <div class="menu-hero"><h1>行 棋</h1><div class="author">作者：失踪的小芒</div></div>
     <div class="menu-grid" id="menuGrid"></div>
-    <button class="donation-card" id="donationBtn">
-      <div class="donation-icon">🧋</div>
-      <div class="donation-text"><div class="donation-title">支持作者</div><div class="donation-desc">如果觉得好玩，可以请作者喝杯奶茶</div></div>
-    </button>
+    <div class="bottom-row">
+      <button class="donation-card" id="donationBtn">
+        <div class="donation-icon">🧋</div>
+        <div class="donation-text">
+          <div class="donation-title">支持作者</div>
+          <div class="donation-desc">如果觉得好玩，可以请作者喝杯奶茶</div>
+        </div>
+      </button>
+      <button class="settings-square" id="settingsBtn" title="休闲难度设置">⚙️</button>
+    </div>
   </div>
 
   <div id="viewGame" class="view" hidden>
@@ -187,7 +222,6 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
     </div>
 
     <div class="board-wrap"><canvas id="board"></canvas></div>
-
     <div id="status" class="status-board"></div>
     <hr class="divider">
     <div class="legend">
@@ -198,54 +232,35 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
     <div class="hint" id="hint"></div>
   </div>
 
-  <div id="viewTutorial" class="view" hidden>
-    <h1>教程 <small>《行棋》简版玩法</small></h1>
+  <!-- 教程三选一入口 -->
+  <div id="viewTutChoice" class="view" hidden>
+    <h1>教程 <small>选择要查看的内容</small></h1>
     <div class="author">作者：失踪的小芒</div>
-    <div class="tutorial">
-      <h2>《行棋》简版玩法教程</h2>
-      <div class="tut-author">作者：失踪的小芒</div>
-      <h3>一、棋具</h3>
-      <p>用围棋盘和黑白子。模式有：七路行棋、九路行棋、十三路行棋、十七路行棋。<br>每方棋子数 = 路数：七路每方七子，九路每方九子，以此类推。</p>
-      <h3>二、开局摆子</h3>
-      <p>黑方在下侧第一行，白方在上侧第一行，每个竖列各放 1 子，一字排开。黑先。</p>
-      <h3>三、布阵</h3>
-      <ul>
-        <li>双方轮流布阵，每次动 1 个己方子。</li>
-        <li>每个子只能动一次，只能在自己竖列内上下移动。</li>
-        <li>布阵行数：七路 2 行、九路 3 行、十三路 5 行、十七路 7 行。</li>
-        <li>开启“布阵行数 +1”后，各模式布阵行数都加 1 行。</li>
-        <li>布阵不能吃子。双方布完后进入对局。</li>
-        <li>布阵时选中一个己方棋子后点“停一手”，可将该子固定在原地，不可再动。</li>
-      </ul>
-      <h3>四、对局走子</h3>
-      <ul>
-        <li>双方轮流，每回合动 1 个己方子。</li>
-        <li>只能上下左右走 1 格，不能斜走。</li>
-        <li>只能走空点，不能走到对方子上。</li>
-        <li>棋盘空点都可走，没有区域限制。</li>
-      </ul>
-      <h3>五、相碰吃子</h3>
-      <p>双方棋子在上下或左右相邻，就是相碰。</p>
-      <p>相碰后，沿相碰方向以碰点为界：</p>
-      <ul>
-        <li>己方统计自己这一侧的所有己方子。</li>
-        <li>对方统计对方这一侧的所有对方子。</li>
-        <li>统计不要求连续，中间有空格也算，一直数到棋盘边。</li>
-      </ul>
-      <p>谁多，谁吃掉对方碰点及碰点后方的所有子。</p>
-      <div class="note">
-        数量相同，双方不动；之后有人在后方添子，会重新检测。<br>
-        横竖同时相碰，两个方向分别判定，都可吃。<br>
-        吃子方原地不动，被吃子移走。
-      </div>
-      <h3>六、胜负与防僵持</h3>
-      <p>一方只剩 1 子或 0 子，该方失败，另一方获胜。</p>
-      <p><b>防僵持规则：</b>当有一方棋子数量 ≤ 3 子时，连续 20 手未发生吃子，将弹出是否结算窗口。选择结束即按当前子数判胜负，子数相同判平；都选择继续则继续对局，再过 20 手仍未吃子会再次弹窗。</p>
-      <h3>一句话总结</h3>
-      <p>先布阵，再轮流走子；相碰时以碰点为界各数各这一侧的己方子，谁多谁吃掉对方碰点及后方的所有子；把对方吃到只剩 1 子或 0 子即胜。</p>
+    <div class="tut-choice-wrap">
+      <button class="tut-choice" id="tutBasicBtn">
+        <div class="tut-choice-title">简易版玩法</div>
+        <div class="tut-choice-desc">基础规则、布阵、吃子、胜负</div>
+      </button>
+      <button class="tut-choice" id="tutTermsBtn">
+        <div class="tut-choice-title">行棋术语</div>
+        <div class="tut-choice-desc">行术与行子定义</div>
+      </button>
+      <button class="tut-choice" id="tutAdvancedBtn">
+        <div class="tut-choice-title">阵法定式与进阶</div>
+        <div class="tut-choice-desc">后续补充内容</div>
+      </button>
     </div>
     <div style="margin-top:12px">
-      <button id="backBtn2" style="background:#343c45;color:#e9eef3;border:1px solid #4b5662;border-radius:9px;padding:10px 14px;font-size:14px;cursor:pointer">← 返回主菜单</button>
+      <button id="backBtnTutChoice" style="background:#343c45;color:#e9eef3;border:1px solid #4b5662;border-radius:9px;padding:10px 14px;font-size:14px;cursor:pointer">← 返回主菜单</button>
+    </div>
+  </div>
+
+  <div id="viewTutorial" class="view" hidden>
+    <h1 id="tutTitle">教程 <small>《行棋》简版玩法</small></h1>
+    <div class="author">作者：失踪的小芒</div>
+    <div id="tutContent" class="tutorial"></div>
+    <div style="margin-top:12px">
+      <button id="backBtn2" style="background:#343c45;color:#e9eef3;border:1px solid #4b5662;border-radius:9px;padding:10px 14px;font-size:14px;cursor:pointer">← 返回教程选择</button>
     </div>
   </div>
 
@@ -418,15 +433,36 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
         </ul>
       </div>
 
+      <div class="cl-entry">
+        <div class="cl-date">2026年12月15日晚 · 术语、音效与设置</div>
+        <div class="cl-title">行棋术语、音效接入与休闲难度设置</div>
+        <ul>
+          <li><b>行棋术语</b>：教程改为三选一：简易版玩法 / 行棋术语 / 阵法定式与进阶；行棋术语写入行术、行子两部分内容。</li>
+          <li><b>行术动画与音效</b>：走子触发吃、突、压、移、躲、退、援、游击、游龙等行术时，显示下落大字动画并播放对应拼音音效（如 sounds/chi.mp3）。</li>
+          <li><b>行子不触发</b>：行子内容仅写入教程，不触发动画和音效。</li>
+          <li><b>音效挂接</b>：点击按钮/卡片/弹窗播放 sounds/touch.mp3，落子播放 sounds/down.mp3。</li>
+          <li><b>休闲难度设置</b>：主菜单支持作者右侧新增 1:1 设置按钮，可调休闲次优率 10%~50% 对应 1~5 级，默认 20% 为 2 级；休闲结算显示难度等级，2 级显示默认难度。</li>
+        </ul>
+      </div>
+
+      <div class="cl-entry">
+        <div class="cl-date">2026年12月16日午 · 联机同步与确认修复</div>
+        <div class="cl-title">联机确认弹窗与状态同步</div>
+        <ul>
+          <li>修复联机悔棋单边成功导致对方棋子消失的问题：双方都弹确认框，确认后同步恢复同一快照。</li>
+          <li>联机模式下，重新开始、切换路数、结束布阵均增加双方确认弹窗，确认后同步执行。</li>
+        </ul>
+      </div>
+
       <div class="cl-section-title">📡 联机模式开发记录</div>
 
       <div class="cl-entry">
         <div class="cl-date">2026年12月12日午</div>
         <ul>
-          <li>引入 Trystero 库进行 P2P 联机初测，因默认海外节点被网络屏蔽，报错 <code>Failed to fetch</code>。</li>
-          <li>换用淘宝 NPM 镜像站获取代码，抓取到 JSON 格式说明而非源码，导致浏览器报错 <code>Unexpected token ':'</code>。</li>
+          <li>引入 Trystero 库进行 P2P 联机初测，因默认海外节点被网络屏蔽，报错 Failed to fetch。</li>
+          <li>换用淘宝 NPM 镜像站获取代码，抓取到 JSON 格式说明而非源码，导致浏览器报错 Unexpected token ':'。</li>
           <li>尝试利用 MT 管理器本地部署，因复制混入非法符号导致加载失败。</li>
-          <li>更换 <code>esm.sh</code> 节点，修复新版 API 引起的 <code>room.onMessage</code> 失效问题，成功弹出等待界面。</li>
+          <li>更换 esm.sh 节点，修复新版 API 引起的 room.onMessage 失效问题，成功弹出等待界面。</li>
           <li>使用真实设备及热点测试，发现 P2P 被国内运营商封锁。</li>
         </ul>
       </div>
@@ -434,7 +470,7 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
       <div class="cl-entry">
         <div class="cl-date">2026年12月12日晚</div>
         <ul>
-          <li>放弃 P2P，接入 MQTT 公共服务器（<code>broker.emqx.io</code>），转为 WebSocket 消息中转，成功初步同步。</li>
+          <li>放弃 P2P，接入 MQTT 公共服务器（broker.emqx.io），转为 WebSocket 消息中转，成功初步同步。</li>
           <li>尝试开发第三人观战逻辑，因多端状态冲突导致卡死，暂缓开发。</li>
         </ul>
       </div>
@@ -442,7 +478,7 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
       <div class="cl-entry">
         <div class="cl-date">2026年12月13日午</div>
         <ul>
-          <li>部分手机出现 <code>mqtt is not defined</code> 报错，原 MQTT CDN 被拦截。</li>
+          <li>部分手机出现 mqtt is not defined 报错，原 MQTT CDN 被拦截。</li>
           <li>重组更新日志页，将联机开发记录独立出常规日志。</li>
         </ul>
       </div>
@@ -450,7 +486,7 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
       <div class="cl-entry">
         <div class="cl-date">2026年12月13日晚</div>
         <ul>
-          <li>MQTT 库加载地址替换为 360 极速节点（<code>lib.baomitu.com</code>）。</li>
+          <li>MQTT 库加载地址替换为 360 极速节点（lib.baomitu.com）。</li>
           <li>修复了身份判断冲突导致双端卡在等待界面的逻辑死锁。</li>
         </ul>
       </div>
@@ -458,8 +494,17 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
       <div class="cl-entry">
         <div class="cl-date">2026年12月14日午</div>
         <ul>
-          <li>为提升连通率，MQTT 库加载地址更换为 <code>unpkg</code> 节点。</li>
+          <li>为提升连通率，MQTT 库加载地址更换为 unpkg 节点。</li>
           <li>联机等待界面加入实时服务器连接状态提示。</li>
+        </ul>
+      </div>
+
+      <div class="cl-entry">
+        <div class="cl-date">2026年12月16日午</div>
+        <ul>
+          <li>联机成功连通。</li>
+          <li>修复联机悔棋单边执行导致对方棋子消失的问题，改为双方确认后同步恢复。</li>
+          <li>联机重新开始、切换路数、结束布阵加入双方确认弹窗。</li>
         </ul>
       </div>
 
@@ -490,11 +535,10 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
     </div>
     <div class="lesson-title" id="lessonTitle">第一关 · 二吃一</div>
     <div class="lesson-hint" id="lessonHint"></div>
-    <div class="lesson-board-wrap">
-      <canvas id="lessonCanvas"></canvas>
-    </div>
+    <div class="lesson-board-wrap"><canvas id="lessonCanvas"></canvas></div>
     <div class="lesson-status" id="lessonStatus"></div>
   </div>
+
 </div>
 
 <div id="resultOverlay" class="result-overlay">
@@ -510,25 +554,21 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
 </div>
 
 <div id="undoOverlay" class="result-overlay">
-  <div id="undoPvpContent" class="dual-confirm" style="display:none;">
+  <div id="undoPvpContent" class="dual-confirm" style="display:none">
     <div class="dual-panel rotate">
       <div class="dual-title">白方确认悔棋</div>
-      <div class="dual-btns">
-        <button id="undoWhiteBtn" class="undo-btn">白方确认</button>
-      </div>
+      <div class="dual-btns"><button id="undoWhiteBtn" class="undo-btn">白方确认</button></div>
     </div>
     <div class="dual-panel">
       <div class="dual-title">黑方确认悔棋</div>
-      <div class="dual-btns">
-        <button id="undoBlackBtn" class="undo-btn">黑方确认</button>
-      </div>
+      <div class="dual-btns"><button id="undoBlackBtn" class="undo-btn">黑方确认</button></div>
     </div>
     <button id="undoCancelBtn" style="background:transparent;border:none;color:#8d99a6;font-size:13px;cursor:pointer">取消</button>
   </div>
-  <div id="undoNetContent" style="display:none;text-align:center;">
+  <div id="undoNetContent" style="display:none;text-align:center">
     <div style="font-size:22px;font-weight:700">悔棋确认</div>
-    <div style="margin:8px 0 16px;color:#aeb9c4;font-size:14px">确认后双方退回上一步</div>
-    <div style="display:flex;gap:12px;justify-content:center;">
+    <div style="margin:8px 0 16px;color:#aeb9c4;font-size:14px" id="undoNetText">对方请求悔棋，请确认</div>
+    <div style="display:flex;gap:12px;justify-content:center">
       <button id="undoNetYes" class="undo-btn">确认悔棋</button>
       <button id="undoNetNo" class="undo-btn">取消</button>
     </div>
@@ -545,8 +585,8 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
 </div>
 
 <div id="settleOverlay" class="result-overlay">
-  <div id="settlePvpContent" class="dual-confirm" style="display:none;">
-    <div style="font-size:18px;font-weight:700;text-align:center;">已连续20手未吃子，是否结算？</div>
+  <div id="settlePvpContent" class="dual-confirm" style="display:none">
+    <div style="font-size:18px;font-weight:700;text-align:center">已连续20手未吃子，是否结算？</div>
     <div class="dual-panel rotate">
       <div class="dual-title">白方</div>
       <div class="dual-btns">
@@ -562,18 +602,18 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
       </div>
     </div>
   </div>
-  <div id="settleNetContent" style="display:none;text-align:center;">
-    <div style="font-size:20px;font-weight:700;">已连续20手未吃子</div>
-    <div style="margin:10px 0 18px;color:#aeb9c4;font-size:14px;">是否结束结算？任一方选择结束即按当前子数判定。</div>
-    <div style="display:flex;gap:12px;justify-content:center;">
+  <div id="settleNetContent" style="display:none;text-align:center">
+    <div style="font-size:20px;font-weight:700">已连续20手未吃子</div>
+    <div style="margin:10px 0 18px;color:#aeb9c4;font-size:14px">是否结束结算？任一方选择结束即按当前子数判定。</div>
+    <div style="display:flex;gap:12px;justify-content:center">
       <button id="settleNetEnd" class="result-btn">结束结算</button>
       <button id="settleNetCont" class="undo-btn">继续</button>
     </div>
   </div>
-  <div id="settleAIContent" style="display:none;text-align:center;">
-    <div style="font-size:20px;font-weight:700;">已连续20手未吃子</div>
-    <div style="margin:10px 0 18px;color:#aeb9c4;font-size:14px;">是否结束结算？结束则按当前子数判胜负，相同则平。</div>
-    <div style="display:flex;gap:12px;justify-content:center;">
+  <div id="settleAIContent" style="display:none;text-align:center">
+    <div style="font-size:20px;font-weight:700">已连续20手未吃子</div>
+    <div style="margin:10px 0 18px;color:#aeb9c4;font-size:14px">是否结束结算？结束则按当前子数判胜负，相同则平。</div>
+    <div style="display:flex;gap:12px;justify-content:center">
       <button id="settleAIEnd" class="result-btn">结束结算</button>
       <button id="settleAICont" class="undo-btn">继续</button>
     </div>
@@ -583,29 +623,28 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
 <div id="netOverlay" class="result-overlay">
   <div id="netInputState">
     <div style="font-size:22px;font-weight:700;margin-bottom:10px">联机对战</div>
-    <div style="margin:0 0 16px;color:#aeb9c4;font-size:14px;text-align:center;">输入相同的房间码即可匹配</div>
-    <input type="text" id="roomInput" placeholder="输入房间码" maxlength="6" style="padding:10px;border-radius:8px;border:1px solid #4b5662;background:#1f2328;color:#fff;width:160px;text-align:center;letter-spacing:2px;font-size:16px;margin-bottom:16px;">
-    <div style="display:flex;gap:12px;justify-content:center;">
-      <button id="netJoinBtn" class="result-btn" style="padding:10px 20px">加入/创建</button>
-      <button id="netCancelInputBtn" style="background:#3a2f2f;border:1px solid #6b4a4a;border-radius:9px;padding:10px 20px;color:#e9eef3;font-size:15px;cursor:pointer">取消</button>
-    </div>
-  </div>
-  <div id="netWaitState" style="display:none;text-align:center;">
-    <div style="font-size:22px;font-weight:700" id="netTitle">正在连接服务器...</div>
-    <div style="margin:10px 0 16px;color:#aeb9c4;font-size:14px" id="netSub">房间码：<span id="netRoomCode" style="color:#7cc7ff; font-size:20px; font-weight:bold; letter-spacing:2px;"></span></div>
-    <button id="netCancelWaitBtn" style="background:#3a2f2f;border:1px solid #6b4a4a;border-radius:9px;padding:10px 20px;color:#e9eef3;font-size:15px;cursor:pointer">取消</button>
-  </div>
-</div>
+    <div style="margin:0 0 16px;color:#aeb9c4;font-size:14px;text-align:center">输入相同的房间码即可匹配</div>
+    <input type="text" id="roomInput" placeholder="输入房间码" maxlength="6" style="padding:10px;border-radius:8px;border:1px solid #4b5662;background:#1
+      <script>
+/* ========== 全局音效 ========== */
+const AUDIO_BASE='sounds/';
+function playSound(name, vol=0.8){
+  try{
+    const a=new Audio(AUDIO_BASE+name+'.mp3');
+    a.volume=vol;
+    a.play().catch(()=>{});
+  }catch(e){}
+}
+document.addEventListener('click',(e)=>{
+  if(e.target.closest('button,.menu-card,.tut-choice,.donation-card,.settings-square')){
+    playSound('touch',0.55);
+  }
+},true);
 
-<div id="donationOverlay" class="result-overlay" style="cursor:pointer;">
-  <div style="font-size:20px;font-weight:700;margin-bottom:10px;">支持作者</div>
-  <div style="color:#aeb9c4;font-size:14px;margin-bottom:20px;">感谢支持</div>
-  <img src="zanshang.png" style="width: 100%; max-width: 280px; border-radius: 12px; box-shadow: 0 0 20px rgba(255,209,102,0.3);">
-            </div>
-            <script>
 /* ========== 视图 ========== */
 const viewMenu=document.getElementById('viewMenu');
 const viewGame=document.getElementById('viewGame');
+const viewTutChoice=document.getElementById('viewTutChoice');
 const viewTutorial=document.getElementById('viewTutorial');
 const viewChangelog=document.getElementById('viewChangelog');
 const viewLesson=document.getElementById('viewLesson');
@@ -615,6 +654,7 @@ function showView(name){
   currentView=name;
   viewMenu.hidden=name!=='menu';
   viewGame.hidden=name!=='game';
+  viewTutChoice.hidden=name!=='tutChoice';
   viewTutorial.hidden=name!=='tutorial';
   viewChangelog.hidden=name!=='changelog';
   viewLesson.hidden=name!=='lesson';
@@ -622,7 +662,7 @@ function showView(name){
   if(name==='lesson') requestAnimationFrame(()=>startLesson(0));
 }
 
-/* ========== 主菜单渲染 ========== */
+/* ========== 主菜单 ========== */
 const MENU_ITEMS=[
   {id:'pvp',icon:'⚫⚪',title:'双人对弈',desc:'两人同屏轮流走',isLeft:true,action:()=>{vsAI=false;isNetMode=false;showView('game');}},
   {id:'ai',icon:'🤖',title:'人机对弈',desc:'和电脑下，可选难度',isLeft:false,action:()=>{vsAI=true;isNetMode=false;showView('game');}},
@@ -632,138 +672,281 @@ const MENU_ITEMS=[
     document.getElementById('netOverlay').classList.add('show');
   }},
   {id:'lesson',icon:'🎓',title:'新手教学',desc:'一关一关学规则',isLeft:false,action:()=>showView('lesson')},
-  {id:'tutorial',icon:'📖',title:'教程',desc:'《行棋》玩法说明',isLeft:true,action:()=>showView('tutorial')},
+  {id:'tutorial',icon:'📖',title:'教程',desc:'《行棋》玩法说明',isLeft:true,action:()=>showView('tutChoice')},
   {id:'changelog',icon:'📝',title:'更新日志',desc:'作者闲着没事记录',isLeft:false,action:()=>showView('changelog')}
 ];
 function renderMenu(){
   menuGrid.innerHTML='';
   for(const item of MENU_ITEMS){
     const btn=document.createElement('button');
-    btn.className = 'menu-card ' + (item.isLeft ? 'left-trapezoid' : 'right-trapezoid');
-    btn.innerHTML = `
-      <div class="card-desc">${item.desc}</div>
-      <div class="card-title">${item.title}${item.isNew ? '<span class="badge-new">新</span>' : ''}</div>
-      <div class="card-icon">${item.icon}</div>
-    `;
+    btn.className='menu-card '+(item.isLeft?'left-trapezoid':'right-trapezoid');
+    btn.innerHTML=`<div class="card-desc">${item.desc}</div><div class="card-title">${item.title}${item.isNew?'<span class="badge-new">新</span>':''}</div><div class="card-icon">${item.icon}</div>`;
     btn.addEventListener('click',item.action);
     menuGrid.appendChild(btn);
   }
 }
 renderMenu();
 document.getElementById('backBtn').addEventListener('click',()=>showView('menu'));
-document.getElementById('backBtn2').addEventListener('click',()=>showView('menu'));
+document.getElementById('backBtn2').addEventListener('click',()=>showView('tutChoice'));
 document.getElementById('backBtn3').addEventListener('click',()=>showView('menu'));
 document.getElementById('lessonBackBtn').addEventListener('click',()=>showView('menu'));
+document.getElementById('backBtnTutChoice').addEventListener('click',()=>showView('menu'));
 
-const donationOverlay = document.getElementById('donationOverlay');
-document.getElementById('donationBtn').addEventListener('click', () => donationOverlay.classList.add('show'));
-donationOverlay.addEventListener('click', () => donationOverlay.classList.remove('show'));
+/* 打赏 */
+const donationOverlay=document.getElementById('donationOverlay');
+document.getElementById('donationBtn').addEventListener('click',()=>donationOverlay.classList.add('show'));
+donationOverlay.addEventListener('click',()=>donationOverlay.classList.remove('show'));
 
-/* ========== 联机逻辑 ========== */
-let mqttClient = null;
-let isNetMode = false;
-let myNetColor = 'black';
-let netTopic = '';
-let netSettleChoice = null; // 'end' | 'cont'
-let netPeerSettleChoice = null;
-let netUndoRequested = false;
-let netPeerUndoRequested = false;
-
-document.getElementById('netCancelInputBtn').addEventListener('click', () => {
-  document.getElementById('netOverlay').classList.remove('show');
+/* 设置：休闲次优率 1~5 级 */
+let casualLevel=parseInt(localStorage.getItem('xingqi_casualLevel')||'2',10);
+const settingsOverlay=document.getElementById('settingsOverlay');
+const casualRateRange=document.getElementById('casualRateRange');
+const casualRateVal=document.getElementById('casualRateVal');
+function casualRateByLevel(){
+  return [0,0.10,0.20,0.30,0.40,0.50][casualLevel]||0.20;
+}
+function updateSettingsUI(){
+  casualRateRange.value=casualLevel;
+  const rate=Math.round(casualRateByLevel()*100);
+  casualRateVal.textContent = casualLevel===2
+    ? `当前：2级（默认难度） · 次优率 ${rate}%`
+    : `当前：${casualLevel}级难度 · 次优率 ${rate}%`;
+}
+document.getElementById('settingsBtn').addEventListener('click',()=>{
+  updateSettingsUI();
+  settingsOverlay.classList.add('show');
 });
-document.getElementById('netCancelWaitBtn').addEventListener('click', () => {
-  if(mqttClient) mqttClient.end();
+document.getElementById('settingsCloseBtn').addEventListener('click',()=>settingsOverlay.classList.remove('show'));
+casualRateRange.addEventListener('input',()=>{
+  casualLevel=parseInt(casualRateRange.value,10);
+  localStorage.setItem('xingqi_casualLevel',String(casualLevel));
+  updateSettingsUI();
+});
+updateSettingsUI();
+
+/* ========== 教程内容 ========== */
+const TUT_BASIC=`<h2>《行棋》简版玩法教程</h2>
+<div class="tut-author">作者：失踪的小芒</div>
+<h3>一、棋具</h3><p>用围棋盘和黑白子。模式有：七路行棋、九路行棋、十三路行棋、十七路行棋。<br>每方棋子数 = 路数：七路每方七子，九路每方九子，以此类推。</p>
+<h3>二、开局摆子</h3><p>黑方在下侧第一行，白方在上侧第一行，每个竖列各放 1 子，一字排开。黑先。</p>
+<h3>三、布阵</h3><ul><li>双方轮流布阵，每次动 1 个己方子。</li><li>每个子只能动一次，只能在自己竖列内上下移动。</li><li>布阵行数：七路 2 行、九路 3 行、十三路 5 行、十七路 7 行。</li><li>开启“布阵行数 +1”后，各模式布阵行数都加 1 行。</li><li>布阵不能吃子。双方布完后进入对局。</li><li>布阵时选中一个己方棋子后点“停一手”，可将该子固定在原地，不可再动。</li></ul>
+<h3>四、对局走子</h3><ul><li>双方轮流，每回合动 1 个己方子。</li><li>只能上下左右走 1 格，不能斜走。</li><li>只能走空点，不能走到对方子上。</li><li>棋盘空点都可走，没有区域限制。</li></ul>
+<h3>五、相碰吃子</h3><p>双方棋子在上下或左右相邻，就是相碰。</p><p>相碰后，沿相碰方向以碰点为界：</p><ul><li>己方统计自己这一侧的所有己方子。</li><li>对方统计对方这一侧的所有对方子。</li><li>统计不要求连续，中间有空格也算，一直数到棋盘边。</li></ul><p>谁多，谁吃掉对方碰点及碰点后方的所有子。</p>
+<div class="note">数量相同，双方不动；之后有人在后方添子，会重新检测。<br>横竖同时相碰，两个方向分别判定，都可吃。<br>吃子方原地不动，被吃子移走。</div>
+<h3>六、胜负与防僵持</h3><p>一方只剩 1 子或 0 子，该方失败，另一方获胜。</p>
+<p><b>防僵持规则：</b>当有一方棋子数量 ≤ 3 子时，连续 20 手未发生吃子，将弹出是否结算窗口。选择结束即按当前子数判胜负，子数相同判平；都选择继续则继续对局，再过 20 手仍未吃子会再次弹窗。</p>
+<h3>一句话总结</h3><p>先布阵，再轮流走子；相碰时以碰点为界各数各这一侧的己方子，谁多谁吃掉对方碰点及后方的所有子；把对方吃到只剩 1 子或 0 子即胜。</p>`;
+
+const TUT_TERMS=`<h2>行棋术语</h2>
+<div class="tut-author">作者：失踪的小芒</div>
+<h3>行术</h3>
+<p>吃、突、压、移、躲、退、援、围、破、劫、游击、游龙。</p>
+<ul>
+<li><b>吃</b>：当多比少相碰吃棋即为“吃”，是最基本规则。</li>
+<li><b>突</b>：当水平或竖直一列无其他子，而相对应竖直或水平有更多子向前激进进攻，视为“突”。</li>
+<li><b>压</b>：若己方止步向前行两，敌方下子若不躲避，“压”“移”“躲”便有很大被“吃”的风险，受到压力，视为“压”。</li>
+<li><b>移</b>：若己方子后方无面子较多，侧方较弱，如“突”后之子，水平移动，寻求纵向其他路径较安全或较强势的“援”进行换路进攻或防守，称之为“移”。</li>
+<li><b>退</b>：当“突”后，攻子受到威胁，不得不后退时，向后方大面积较多个子区域回退称为“退”。</li>
+<li><b>躲</b>：当攻子被排打受威胁，向其他方向行一步躲开威胁，视为“躲”（注“躲”包括“退”和部分不明攻守的“移”）。</li>
+<li><b>援</b>：当一列行子被我双方形成对之如二对二无法吃子，后方卫子移入此列打破对立形成必势直接吃子或下子若对直不“退”“躲”便会被吃的称“援”。</li>
+<li><b>围</b>：（待补充）</li>
+<li><b>破</b>：（待补充）</li>
+<li><b>游击</b>：当我方子数为小于等于4的一部分子通过大量移站，从一片区域相互跟随整体移动或转旋到另一片区域和敌方子同该后吃子，称“游击”。</li>
+<li><b>游龙</b>：当“游子”深入后和敌方后排子碰后吃子，称“游龙”。</li>
+<li><b>劫</b>：（待补充）</li>
+</ul>
+<h3>行子</h3>
+<p>攻子、储子、卫子、游子、劫子。</p>
+<ul>
+<li><b>行子</b>：行棋或行阵棋中，所有棋子的统称，包括攻子、储子、卫子、游子等。攻储卫游可相互转化，也可以一子多性。</li>
+<li><b>大阵</b>：所有己方行子或大部分己方行子所在的一大面棋子称为“大阵”。</li>
+<li><b>小阵</b>：至少部分行子所在或面为己方小阵。</li>
+<li><b>阵列</b>：于一列有两子及以上数子，即攻势≥2的所有行列都可称为“阵列”。大阵、小阵统称为“阵地”，故行棋早期原名行阵棋。</li>
+<li><b>攻势</b>：一个攻子的进攻能力（即此列子数）为此列攻势，如1攻子+2储=3攻势。</li>
+<li><b>攻子</b>：位于阵前面对敌方子，有相碰进攻意图的子，通常就是前排子，统称“攻子”。</li>
+<li><b>储子</b>：位于阵中阵后不动的，为前方攻子提供保障和进攻能力的，统称“储子”。</li>
+<li><b>卫子</b>：位中间，串两边之子，前方没有攻子，或前方攻子离对方攻子距离大于2，两边有阵列，并且阵列留有空点，可供此行子直接进入阵列成为储子，此行子便是卫子。</li>
+<li><b>游子</b>：当一颗攻子深入，进入敌方阵地之中，在敌方大部分攻子之后称为游子，游子吃子后，称之“游龙”。</li>
+<li><b>劫子</b>：（待补充）</li>
+</ul>`;
+
+const TUT_ADVANCED=`<h2>阵法定式与进阶</h2><div class="tut-author">作者：失踪的小芒</div><p>内容待作者补充。</p>`;
+
+function openTutorial(kind){
+  const titleEl=document.getElementById('tutTitle');
+  const contentEl=document.getElementById('tutContent');
+  if(kind==='basic'){titleEl.innerHTML='教程 <small>《行棋》简版玩法</small>';contentEl.innerHTML=TUT_BASIC;}
+  else if(kind==='terms'){titleEl.innerHTML='教程 <small>行棋术语</small>';contentEl.innerHTML=TUT_TERMS;}
+  else{titleEl.innerHTML='教程 <small>阵法定式与进阶</small>';contentEl.innerHTML=TUT_ADVANCED;}
+  showView('tutorial');
+}
+document.getElementById('tutBasicBtn').addEventListener('click',()=>openTutorial('basic'));
+document.getElementById('tutTermsBtn').addEventListener('click',()=>openTutorial('terms'));
+document.getElementById('tutAdvancedBtn').addEventListener('click',()=>openTutorial('advanced'));
+
+/* ========== 联机通用确认 ========== */
+const netConfirmOverlay=document.getElementById('netConfirmOverlay');
+const netConfirmText=document.getElementById('netConfirmText');
+const netMsgOverlay=document.getElementById('netMsgOverlay');
+const netMsgText=document.getElementById('netMsgText');
+
+let netPendingAction=null; // 本地发起待确认
+let netPeerAction=null;    // 对方发起待确认
+let netPendingResolve=null;
+
+function showNetMsg(text){
+  netMsgText.textContent=text;
+  netMsgOverlay.classList.add('show');
+}
+document.getElementById('netMsgClose').addEventListener('click',()=>netMsgOverlay.classList.remove('show'));
+
+function requestNetAction(action,desc){
+  if(!isNetMode)return;
+  netPendingAction=action;
+  sendNetAction({type:'op_req',action,desc});
+  showNetMsg('等待对方确认...');
+}
+function onNetConfirmYes(){
+  netConfirmOverlay.classList.remove('show');
+  if(!netPeerAction)return;
+  const act=netPeerAction;netPeerAction=null;
+  sendNetAction({type:'op_res',action:act,ok:true});
+  executeNetAction(act);
+}
+function onNetConfirmNo(){
+  netConfirmOverlay.classList.remove('show');
+  if(netPeerAction){
+    sendNetAction({type:'op_res',action:netPeerAction,ok:false});
+    netPeerAction=null;
+  }
+}
+document.getElementById('netConfirmYes').addEventListener('click',onNetConfirmYes);
+document.getElementById('netConfirmNo').addEventListener('click',onNetConfirmNo);
+
+function executeNetAction(act){
+  if(act==='undo'){ finishNetUndo(); }
+  else if(act==='restart'){ initGame(); }
+  else if(act==='size7'){ sizeSel.value='7'; initGame(); }
+  else if(act==='size9'){ sizeSel.value='9'; initGame(); }
+  else if(act==='size13'){ sizeSel.value='13'; initGame(); }
+  else if(act==='size17'){ sizeSel.value='17'; initGame(); }
+  else if(act==='finishSetup'){ if(phase==='setup') finishSetup(); }
+}
+
+/* ========== 联机核心 ========== */
+let mqttClient=null;
+let isNetMode=false;
+let myNetColor='black';
+let netTopic='';
+let netSettleChoice=null;
+let netPeerSettleChoice=null;
+let netUndoRequested=false;
+let netPeerUndoRequested=false;
+let netStateSyncing=false;
+
+document.getElementById('netCancelInputBtn').addEventListener('click',()=>document.getElementById('netOverlay').classList.remove('show'));
+document.getElementById('netCancelWaitBtn').addEventListener('click',()=>{
+  if(mqttClient)mqttClient.end();
   document.getElementById('netOverlay').classList.remove('show');
   location.reload();
 });
 
-document.getElementById('netJoinBtn').addEventListener('click', () => {
-  const code = document.getElementById('roomInput').value.trim();
-  if (!code) { alert('请输入房间码'); return; }
-
-  const btn = document.getElementById('netJoinBtn');
-  btn.textContent = '连接中...';
-  btn.disabled = true;
-
+document.getElementById('netJoinBtn').addEventListener('click',()=>{
+  const code=document.getElementById('roomInput').value.trim();
+  if(!code){alert('请输入房间码');return;}
+  const btn=document.getElementById('netJoinBtn');
+  btn.textContent='连接中...';btn.disabled=true;
   document.getElementById('netInputState').style.display='none';
   document.getElementById('netWaitState').style.display='block';
-  document.getElementById('netRoomCode').textContent = code;
-  document.getElementById('netTitle').textContent = '正在连接服务器...';
-
-  isNetMode = true;
-  vsAI = false;
-  netTopic = `xingqi-xiaomang/room/${code}`;
-  const clientId = 'client_' + Math.random().toString(16).substr(2, 8);
-
-  try {
-    mqttClient = mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
-      clientId: clientId, clean: true, connectTimeout: 5000, reconnectPeriod: 2000
+  document.getElementById('netRoomCode').textContent=code;
+  document.getElementById('netTitle').textContent='正在连接服务器...';
+  isNetMode=true;vsAI=false;
+  netTopic=`xingqi-xiaomang/room/${code}`;
+  const clientId='client_'+Math.random().toString(16).substr(2,8);
+  try{
+    mqttClient=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId,clean:true,connectTimeout:5000,reconnectPeriod:2000});
+    mqttClient.on('error',()=>{
+      document.getElementById('netTitle').textContent='连接服务器失败，请重试';
+      document.getElementById('netTitle').style.color='#ff6b6b';
     });
-
-    mqttClient.on('error', () => {
-      document.getElementById('netTitle').textContent = '连接服务器失败，请重试';
-      document.getElementById('netTitle').style.color = '#ff6b6b';
-    });
-
-    mqttClient.on('connect', () => {
-      document.getElementById('netTitle').textContent = '等待对方加入...';
-      document.getElementById('netTitle').style.color = '#e9eef3';
-      mqttClient.subscribe(netTopic, (err) => {
-        if (!err) {
-          mqttClient.publish(netTopic, JSON.stringify({ type: 'hello', sender: clientId }));
-        }
+    mqttClient.on('connect',()=>{
+      document.getElementById('netTitle').textContent='等待对方加入...';
+      document.getElementById('netTitle').style.color='#e9eef3';
+      mqttClient.subscribe(netTopic,(err)=>{
+        if(!err)mqttClient.publish(netTopic,JSON.stringify({type:'hello',sender:clientId}));
       });
     });
-
-    mqttClient.on('message', (topic, message) => {
-      if (topic !== netTopic) return;
-      try {
-        const data = JSON.parse(message.toString());
-        if (data.sender === clientId) return;
-
+    mqttClient.on('message',(topic,message)=>{
+      if(topic!==netTopic)return;
+      try{
+        const data=JSON.parse(message.toString());
+        if(data.sender===clientId)return;
         if(document.getElementById('netOverlay').classList.contains('show')){
           document.getElementById('netOverlay').classList.remove('show');
           showView('game');
-          myNetColor = clientId > data.sender ? 'white' : 'black';
-          msg = `对方已连接，你执${myNetColor === 'black' ? '黑' : '白'}！开始布阵。`;
+          myNetColor=clientId>data.sender?'white':'black';
+          msg=`对方已连接，你执${myNetColor==='black'?'黑':'白'}！开始布阵。`;
           render();
         }
-
-        if (data.type === 'hello') {
-          mqttClient.publish(netTopic, JSON.stringify({ type: 'hello-reply', sender: clientId }));
-        } else if (data.type === 'setup') {
-          board[data.to.r][data.to.c] = board[data.from.r][data.from.c];
-          board[data.from.r][data.from.c] = null;
-          board[data.to.r][data.to.c].setupMoved = true;
-          lastMove = data.to; afterSetupStep(); render();
-        } else if (data.type === 'play') {
-          const moving = board[data.from.r][data.from.c];
-          board[data.from.r][data.from.c] = null; board[data.to.r][data.to.c] = moving;
-          lastMove = data.to; moveCount++; eatMarks = [];
-          const removed = resolveCapturesOn(board, N); checkWin();
-          if (phase !== 'over') switchTurn();
+        if(data.type==='hello'){
+          mqttClient.publish(netTopic,JSON.stringify({type:'hello-reply',sender:clientId}));
+        }else if(data.type==='setup'){
+          board[data.to.r][data.to.c]=board[data.from.r][data.from.c];
+          board[data.from.r][data.from.c]=null;
+          board[data.to.r][data.to.c].setupMoved=true;
+          lastMove=data.to;afterSetupStep();render();
+        }else if(data.type==='play'){
+          const moving=board[data.from.r][data.from.c];
+          board[data.from.r][data.from.c]=null;board[data.to.r][data.to.c]=moving;
+          lastMove=data.to;moveCount++;eatMarks=[];
+          resolveCapturesOn(board,N);checkWin();
+          if(phase!=='over')switchTurn();
           render();
-        } else if (data.type === 'pass') {
-          eatMarks = []; switchTurn(); render();
-        } else if (data.type === 'settle_choice') {
-          netPeerSettleChoice = data.choice;
+        }else if(data.type==='pass'){
+          eatMarks=[];switchTurn();render();
+        }else if(data.type==='settle_choice'){
+          netPeerSettleChoice=data.choice;
           handleNetSettle();
-        } else if (data.type === 'undo_req') {
-          netPeerUndoRequested = true;
-          if(netUndoRequested) handleNetUndoBoth();
+        }else if(data.type==='undo_req'){
+          netPeerUndoRequested=true;
+          document.getElementById('undoNetText').textContent='对方请求悔棋，请确认';
+          document.getElementById('undoNetContent').style.display='block';
+          document.getElementById('undoPvpContent').style.display='none';
+          document.getElementById('undoOverlay').classList.add('show');
+        }else if(data.type==='undo_ok'){
+          netPeerUndoRequested=true;
+          if(netUndoRequested)handleNetUndoBoth();
+        }else if(data.type==='op_req'){
+          netPeerAction=data.action;
+          netConfirmText.textContent=data.desc||'对方请求操作，请确认';
+          netConfirmOverlay.classList.add('show');
+        }else if(data.type==='op_res'){
+          if(data.ok){
+            netMsgOverlay.classList.remove('show');
+            if(netPendingAction===data.action){
+              executeNetAction(data.action);
+              netPendingAction=null;
+            }
+          }else{
+            netMsgOverlay.classList.remove('show');
+            msg='对方已取消该操作。';
+            render();
+          }
+        }else if(data.type==='state_sync'){
+          board=data.board;turn=data.turn;phase=data.phase;moveCount=data.moveCount;lastMove=data.lastMove;eatMarks=data.eatMarks||[];
+          render();
         }
-      } catch(e) {}
+      }catch(e){}
     });
-  } catch (err) {
-    alert('联机组件加载失败，请检查网络。\n错误信息：' + err.message);
-    btn.textContent = '加入/创建'; btn.disabled = false;
+  }catch(err){
+    alert('联机组件加载失败，请检查网络。\n错误信息：'+err.message);
+    btn.textContent='加入/创建';btn.disabled=false;
   }
 });
 
-function sendNetAction(action) {
-  if (isNetMode && mqttClient && mqttClient.connected) {
-    mqttClient.publish(netTopic, JSON.stringify(action));
+function sendNetAction(action){
+  if(isNetMode&&mqttClient&&mqttClient.connected){
+    mqttClient.publish(netTopic,JSON.stringify(action));
   }
 }
 
@@ -793,7 +976,7 @@ function resolveCapturesOn(b,size){
       else if(bBack.length>aBack.length)for(const p of aBack)toRemove.add(p.r+','+p.c);
     }
   }
-  if(toRemove.size===0)return [];
+  if(toRemove.size===0)return[];
   const removed=[];
   for(const key of toRemove){
     const [rr,cc]=key.split(',').map(Number);
@@ -803,13 +986,11 @@ function resolveCapturesOn(b,size){
 }
 function countOnBoard(b,size,color){
   let n=0;
-  for(let r=0;r<size;r++)for(let c=0;c<size;c++){
-    if(b[r][c]&&b[r][c].color===color)n++;
-  }
+  for(let r=0;r<size;r++)for(let c=0;c<size;c++)if(b[r][c]&&b[r][c].color===color)n++;
   return n;
 }
 
-/* ========== 行棋主程序 ========== */
+/* ========== 基础全局状态 ========== */
 const canvas=document.getElementById('board');
 const ctx=canvas.getContext('2d');
 const statusEl=document.getElementById('status');
@@ -829,17 +1010,12 @@ const undoBtn=document.getElementById('undoBtn');
 
 const BASE_DEPTH={7:2,9:3,13:5,17:7};
 const MODE_NAME={7:'七路行棋',9:'九路行棋',13:'十三路行棋',17:'十七路行棋'};
-
 let N=9,board=[],phase='setup',turn='black',selected=null,candidates=[],lastMove=null,moveCount=0,msg='',eatMarks=[];
 let vsAI=false,aiColor='white',aiDifficulty='casual',aiThinking=false,gameToken=0,pendingRestart=false;
-let history=[],undoCount=0,noCaptureMoves=0;
-let settlePending=false;
-
+let history=[],undoCount=0,noCaptureMoves=0,settlePending=false;
 const STAR_POINTS={
-  7:[[3,3]],
-  9:[[2,2],[2,6],[6,2],[6,6],[4,4]],
-  13:[[3,3],[3,9],[9,3],[9,9],[6,6]],
-  17:[[4,4],[4,12],[12,4],[12,12],[8,8]]
+  7:[[3,3]],9:[[2,2],[2,6],[6,2],[6,6],[4,4]],
+  13:[[3,3],[3,9],[9,3],[9,9],[6,6]],17:[[4,4],[4,12],[12,4],[12,12],[8,8]]
 };
 
 function getSetupDepth(){
@@ -851,34 +1027,27 @@ function syncAIVisibility(){
   aiSideWrap.hidden=!(vsAI&&!isNetMode);
   aiDiffWrap.hidden=!(vsAI&&!isNetMode);
   thinkingSimWrap.hidden=!(vsAI&&!isNetMode);
-  if(isNetMode) gameTitle.innerHTML='行棋 <small>联机对弈</small>';
-  else if(vsAI) gameTitle.innerHTML='行棋 <small>人机对弈</small>';
+  if(isNetMode)gameTitle.innerHTML='行棋 <small>联机对弈</small>';
+  else if(vsAI)gameTitle.innerHTML='行棋 <small>人机对弈</small>';
   else gameTitle.innerHTML='行棋 <small>双人对弈</small>';
 }
-function showResult(playerWin, isDraw=false){
+function showResult(playerWin,isDraw=false){
   const overlay=document.getElementById('resultOverlay');
   const big=document.getElementById('resultBig');
   const sub=document.getElementById('resultSub');
-  if(isDraw){
-    big.textContent='平';
-    big.className='result-big gold';
-  }else if(playerWin){
-    big.textContent='胜';
-    big.className='result-big win';
-  }else{
-    big.textContent='负';
-    big.className='result-big lose';
+  if(isDraw){big.textContent='平';big.className='result-big gold';}
+  else if(playerWin){big.textContent='胜';big.className='result-big win';}
+  else{big.textContent='负';big.className='result-big lose';}
+  let subText=playerWin?'你赢了':'你输了';
+  if(isDraw)subText='平局 · 悔棋同败';
+  else if(vsAI&&!isNetMode&&undoCount>0){
+    if(undoCount>=5)subText=playerWin?'人不要脸，天下无敌':'不要face并不能改变你菜的事实';
+    else subText=`你悔了 ${undoCount} 次棋 · `+(playerWin?'胜之不武':'败之愈蠢');
   }
-  let subText = playerWin ? '你赢了' : '你输了';
-  if(isDraw) subText = '平局 · 悔棋同败';
-  else if(vsAI && !isNetMode && undoCount>0){
-    if(undoCount>=5){
-      subText = playerWin ? '人不要脸，天下无敌' : '不要face并不能改变你菜的事实';
-    }else{
-      subText = `你悔了 ${undoCount} 次棋 · ` + (playerWin ? '胜之不武' : '败之愈蠢');
-    }
+  if(vsAI&&!isNetMode&&aiDifficulty==='casual'){
+    subText+='<br><span style="font-size:13px;color:#aeb9c4">'+ (casualLevel===2?'默认难度（2级）':casualLevel+'级难度') +'</span>';
   }
-  sub.textContent = subText;
+  sub.innerHTML=subText;
   overlay.classList.add('show');
 }
 function hideResult(){document.getElementById('resultOverlay').classList.remove('show');}
@@ -886,41 +1055,19 @@ document.getElementById('resultOverlay').addEventListener('click',()=>{
   hideResult();
   if(pendingRestart){pendingRestart=false;initGame();}
 });
-
-function deepCopyBoard(b){
-  return b.map(row=>row.map(s=>s?{...s}:null));
-}
+function deepCopyBoard(b){return b.map(row=>row.map(s=>s?{...s}:null));}
 function pushHistory(){
-  history.push({
-    board: deepCopyBoard(board),
-    turn: turn,
-    phase: phase,
-    moveCount: moveCount,
-    lastMove: lastMove ? {...lastMove} : null,
-    eatMarks: eatMarks.map(p=>({...p}))
-  });
-  if(history.length>300) history.shift();
+  history.push({board:deepCopyBoard(board),turn,phase,moveCount,lastMove:lastMove?{...lastMove}:null,eatMarks:eatMarks.map(p=>({...p}))});
+  if(history.length>300)history.shift();
 }
 function restoreSnapshot(snap){
-  board = deepCopyBoard(snap.board);
-  turn = snap.turn;
-  phase = snap.phase;
-  moveCount = snap.moveCount;
-  lastMove = snap.lastMove ? {...snap.lastMove} : null;
-  eatMarks = snap.eatMarks.map(p=>({...p}));
-  selected = null;
-  candidates = [];
-  hideResult();
+  board=deepCopyBoard(snap.board);turn=snap.turn;phase=snap.phase;moveCount=snap.moveCount;
+  lastMove=snap.lastMove?{...snap.lastMove}:null;eatMarks=snap.eatMarks.map(p=>({...p}));
+  selected=null;candidates=[];hideResult();
 }
-
+    <script>
 function initGame(){
-  gameToken++;
-  pendingRestart=false;
-  hideResult();
-  history=[];
-  undoCount=0;
-  noCaptureMoves=0;
-  settlePending=false;
+  gameToken++;pendingRestart=false;hideResult();history=[];undoCount=0;noCaptureMoves=0;settlePending=false;
   syncAIVisibility();
   N=parseInt(sizeSel.value,10);
   board=Array.from({length:N},()=>Array(N).fill(null));
@@ -933,18 +1080,18 @@ function initGame(){
     board[0][c]={color:'white',id:'w'+c,setupMoved:false};
   }
   resizeCanvas();render();
-  if(vsAI&&!isNetMode&&turn===aiColor) maybeRunAI();
+  if(vsAI&&!isNetMode&&turn===aiColor)maybeRunAI();
 }
 function setupRowsFor(color){
   const depth=getSetupDepth();const rows=[];
-  if(color==='black'){for(let i=0;i<depth;i++)rows.push(N-1-i);}
-  else{for(let i=0;i<depth;i++)rows.push(i);}
+  if(color==='black')for(let i=0;i<depth;i++)rows.push(N-1-i);
+  else for(let i=0;i<depth;i++)rows.push(i);
   return rows;
 }
-function getStone(r,c){if(r<0||r>=N||c<0||c>=N)return null;return board[r][c];}
+function getStone(r,c){return(r<0||r>=N||c<0||c>=N)?null:board[r][c];}
 function countColorOn(b){
   let black=0,white=0;
-  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const s=b[r][c];if(s){if(s.color==='black')black++;else white++;}}
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const s=b[r][c];if(s){s.color==='black'?black++:white++;}}
   return {black,white};
 }
 function countColor(){return countColorOn(board);}
@@ -953,32 +1100,34 @@ function allSetupMoved(color){
   return true;
 }
 function setupCandidatesFor(r,c){
-  const st=getStone(r,c);if(!st)return [];
+  const st=getStone(r,c);if(!st)return[];
   const rows=setupRowsFor(st.color);const out=[];
   for(const rr of rows){if(rr===r)continue;if(board[rr][c]==null)out.push({r:rr,c});}
   return out;
 }
 function playCandidatesFor(r,c){
-  const st=getStone(r,c);if(!st||st.color!==turn)return [];
+  const st=getStone(r,c);if(!st||st.color!==turn)return[];
   const dirs=[[-1,0],[1,0],[0,-1],[0,1]];const out=[];
-  for(const [dr,dc] of dirs){const rr=r+dr,cc=c+dc;if(rr<0||rr>=N||cc<0||cc>=N)continue;if(board[rr][cc]==null)out.push({r:rr,c:cc});}
+  for(const [dr,dc] of dirs){
+    const rr=r+dr,cc=c+dc;
+    if(rr<0||rr>=N||cc<0||cc>=N)continue;
+    if(board[rr][cc]==null)out.push({r:rr,c:cc});
+  }
   return out;
 }
 function resizeCanvas(){
-  const rect=canvas.getBoundingClientRect();
-  const dpr=window.devicePixelRatio||1;
+  const rect=canvas.getBoundingClientRect();const dpr=window.devicePixelRatio||1;
   canvas.width=Math.floor(rect.width*dpr);canvas.height=Math.floor(rect.height*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
 }
 function geometry(){
-  const rect=canvas.getBoundingClientRect();
-  const w=rect.width,h=rect.height;const pad=Math.max(16,w*0.055);
-  const step=(Math.min(w,h)-pad*2)/(N-1);
+  const rect=canvas.getBoundingClientRect();const w=rect.width,h=rect.height;
+  const pad=Math.max(16,w*0.055);const step=(Math.min(w,h)-pad*2)/(N-1);
   return {w,h,pad,step};
 }
 function pointToCell(x,y){
   const {pad,step}=geometry();
-  const c=Math.round((x-pad)/step);const r=Math.round((y-pad)/step);
+  const c=Math.round((x-pad)/step),r=Math.round((y-pad)/step);
   if(r<0||r>=N||c<0||c>=N)return null;
   const px=pad+c*step,py=pad+r*step;
   if(Math.hypot(x-px,y-py)>step*0.55)return null;
@@ -1018,7 +1167,10 @@ function drawBoard(){
     ctx.fillStyle='rgba(255,90,90,.32)';ctx.fill();
     ctx.strokeStyle='rgba(255,120,120,.95)';ctx.lineWidth=Math.max(1.5,step*0.03);ctx.stroke();
   }
-  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const st=board[r][c];if(!st)continue;drawStone(pad+c*step,pad+r*step,step,st.color);}
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const st=board[r][c];if(!st)continue;
+    drawStone(pad+c*step,pad+r*step,step,st.color);
+  }
   if(selected){
     const x=pad+selected.c*step,y=pad+selected.r*step;
     ctx.beginPath();ctx.arc(x,y,step*0.43,0,Math.PI*2);
@@ -1040,15 +1192,13 @@ function drawStone(x,y,step,color){
   ctx.strokeStyle=color==='black'?'rgba(255,255,255,.12)':'rgba(0,0,0,.25)';
   ctx.lineWidth=Math.max(1,step*0.012);ctx.stroke();
 }
-              function render(){drawBoard();updateStatus();}
+function render(){drawBoard();updateStatus();}
 function updateStatus(){
   const depth=getSetupDepth();
   const cnt=countColor();
   const mode=MODE_NAME[N]||`${N} 路行棋`;
   let who=turnName(turn);
-  if(isNetMode){
-    who = (turn === myNetColor ? '你' : '对方') + `（${turn==='black'?'黑':'白'}）`;
-  }
+  if(isNetMode)who=(turn===myNetColor?'你':'对方')+`（${turn==='black'?'黑':'白'}）`;
   const aiTurn=(vsAI&&!isNetMode&&turn===aiColor);
   const aiTag=aiTurn?' · <b>AI思考中…</b>':'';
   let s='';
@@ -1065,7 +1215,7 @@ function updateStatus(){
     :`提示：每回合走一个己方子到上下左右相邻空点。相碰时，从碰点往各自后方统计所有己方子（不要求连续），多的一方吃掉碰点及碰点后方所有敌子。对方只剩 1 子或 0 子即败。`;
 }
 function turnName(t){
-  if(vsAI && !isNetMode){
+  if(vsAI&&!isNetMode){
     if(t===aiColor)return t==='black'?'黑方（AI）':'白方（AI）';
     return t==='black'?'黑方（你）':'白方（你）';
   }
@@ -1073,12 +1223,12 @@ function turnName(t){
 }
 function switchTurn(){turn=turn==='black'?'white':'black';selected=null;candidates=[];}
 function clearSelection(){selected=null;candidates=[];}
+
 function handleClick(ev){
   ev.preventDefault();
-  if(phase==='over')return;
-  if(settlePending)return;
+  if(phase==='over'||settlePending)return;
   if(vsAI&&!isNetMode&&turn===aiColor)return;
-  if(isNetMode && turn!==myNetColor) return;
+  if(isNetMode&&turn!==myNetColor)return;
   if(aiThinking)return;
   const rect=canvas.getBoundingClientRect();
   const cell=pointToCell(ev.clientX-rect.left,ev.clientY-rect.top);
@@ -1100,11 +1250,10 @@ function handleSetupClick(r,c){
     const ok=candidates.some(p=>p.r===r&&p.c===c);
     if(!ok){msg='只能移动到同竖列的蓝色候选格。';return;}
     pushHistory();
-    const from=selected;
-    const moving=board[from.r][from.c];
+    const from=selected;const moving=board[from.r][from.c];
     board[from.r][from.c]=null;board[r][c]=moving;moving.setupMoved=true;
     lastMove={r,c};clearSelection();
-    if(isNetMode) sendNetAction({type:'setup', from, to:{r,c}});
+    if(isNetMode)sendNetAction({type:'setup',from,to:{r,c}});
     afterSetupStep();return;
   }
   clearSelection();msg='已取消选择。';
@@ -1125,16 +1274,18 @@ function handlePlayClick(r,c){
     const ok=candidates.some(p=>p.r===r&&p.c===c);
     if(!ok){msg='只能走到上下左右相邻的空点。';return;}
     pushHistory();
-    const from=selected;
-    const moving=board[from.r][from.c];
+    const from=selected;const moving=board[from.r][from.c];
     board[from.r][from.c]=null;board[r][c]=moving;lastMove={r,c};moveCount++;
     eatMarks=[];clearSelection();
+    const beforeBoard=deepCopyBoard(board);
     const removed=resolveCapturesOn(board,N);
     eatMarks=removed.map(p=>({r:p.r,c:p.c}));
-    if(isNetMode) sendNetAction({type:'play', from, to:{r,c}});
+    playSound('down',0.8);
+    if(isNetMode)sendNetAction({type:'play',from,to:{r,c}});
     msg=removed.length>0?`${turnName(moving.color)} 走一步并吃掉 ${removed.length} 子。`:`${turnName(moving.color)} 走了一步。`;
-    if (removed.length > 0) noCaptureMoves = 0; else noCaptureMoves++;
-    if(checkWin()) return;
+    if(removed.length>0)noCaptureMoves=0;else noCaptureMoves++;
+    checkWin();
+    detectAndPlayTerms(from,{r,c},beforeBoard,removed.length>0);
     maybeTriggerSettle();
     switchTurn();return;
   }
@@ -1146,8 +1297,8 @@ function checkWin(){
   if(cnt.black<=1){phase='over';msg=`白方胜利！黑方只剩 ${cnt.black} 子。`;winner='white';}
   else if(cnt.white<=1){phase='over';msg=`黑方胜利！白方只剩 ${cnt.white} 子。`;winner='black';}
   if(!winner)return false;
-  if(vsAI && !isNetMode) showResult(winner===aiSideSel.value);
-  else if(isNetMode) showResult(winner===myNetColor);
+  if(vsAI&&!isNetMode)showResult(winner===aiSideSel.value);
+  else if(isNetMode)showResult(winner===myNetColor);
   return true;
 }
 function finishSetup(){
@@ -1160,13 +1311,13 @@ function passTurn(){
   if(phase==='over')return;
   if(phase==='setup'){
     if(vsAI&&!isNetMode&&turn===aiColor)return;
-    if(isNetMode && turn!==myNetColor) return;
+    if(isNetMode&&turn!==myNetColor)return;
     if(!selected){msg='请先选中一个己方棋子，再点停一手。';render();return;}
     const st=board[selected.r][selected.c];
     if(!st||st.color!==turn||st.setupMoved){msg='该子不可固定。';render();return;}
     pushHistory();
     st.setupMoved=true;clearSelection();
-    if(isNetMode) sendNetAction({type:'pass'});
+    if(isNetMode)sendNetAction({type:'pass'});
     msg=`${turnName(turn)} 固定一子原地不动。`;
     afterSetupStep();render();
     if(vsAI&&!isNetMode&&turn===aiColor&&phase!=='over')maybeRunAI();
@@ -1174,140 +1325,74 @@ function passTurn(){
   }
   if(phase!=='play'){msg='只有对局阶段才能停一手。';render();return;}
   if(vsAI&&!isNetMode&&turn===aiColor)return;
-  if(isNetMode && turn!==myNetColor) return;
+  if(isNetMode&&turn!==myNetColor)return;
   pushHistory();
   msg=`${turnName(turn)} 停一手。`;eatMarks=[];switchTurn();
   noCaptureMoves++;
-  if(isNetMode) sendNetAction({type:'pass'});
+  if(isNetMode)sendNetAction({type:'pass'});
   render();
   maybeTriggerSettle();
   if(vsAI&&!isNetMode&&turn===aiColor&&phase!=='over')maybeRunAI();
 }
-
-/* ============ 20手结算弹窗 ============ */
+      <script>
 const settleOverlay=document.getElementById('settleOverlay');
 const settlePvpContent=document.getElementById('settlePvpContent');
 const settleNetContent=document.getElementById('settleNetContent');
 const settleAIContent=document.getElementById('settleAIContent');
-
 function maybeTriggerSettle(){
   const cnt=countColor();
-  if(cnt.black>3 && cnt.white>3) return;
-  if(noCaptureMoves < 20) return;
+  if(cnt.black>3&&cnt.white>3)return;
+  if(noCaptureMoves<20)return;
   openSettle();
 }
 function openSettle(){
   if(settlePending||phase==='over')return;
-  settlePending=true;
-  noCaptureMoves=0;
-  settlePvpContent.style.display='none';
-  settleNetContent.style.display='none';
-  settleAIContent.style.display='none';
-  if(isNetMode){
-    netSettleChoice=null;netPeerSettleChoice=null;
-    settleNetContent.style.display='block';
-  }else if(vsAI){
-    settleAIContent.style.display='block';
-  }else{
-    settlePvpContent.style.display='flex';
-  }
+  settlePending=true;noCaptureMoves=0;
+  settlePvpContent.style.display='none';settleNetContent.style.display='none';settleAIContent.style.display='none';
+  if(isNetMode){netSettleChoice=null;netPeerSettleChoice=null;settleNetContent.style.display='block';}
+  else if(vsAI){settleAIContent.style.display='block';}
+  else{settlePvpContent.style.display='flex';}
   settleOverlay.classList.add('show');
 }
-function finishSettle(){
-  settlePending=false;
-  settleOverlay.classList.remove('show');
-}
+function finishSettle(){settlePending=false;settleOverlay.classList.remove('show');}
 function settleByCount(){
   const cnt=countColor();
-  if(cnt.black===cnt.white){
-    phase='over';
-    msg='双方子数相同，判平。';
-    showResult(false,true);
-    render();
-    return;
-  }
+  if(cnt.black===cnt.white){phase='over';msg='双方子数相同，判平。';showResult(false,true);render();return;}
   const winner=cnt.black>cnt.white?'black':'white';
   phase='over';
   msg=winner==='black'?`黑方胜利！黑 ${cnt.black} 子 / 白 ${cnt.white} 子。`:`白方胜利！黑 ${cnt.black} 子 / 白 ${cnt.white} 子。`;
-  if(vsAI && !isNetMode){
-    showResult(winner===aiSideSel.value);
-  }else if(isNetMode){
-    showResult(winner===myNetColor);
-  }else{
-    showResult(winner==='black');
-  }
+  if(vsAI&&!isNetMode)showResult(winner===aiSideSel.value);
+  else if(isNetMode)showResult(winner===myNetColor);
+  else showResult(winner==='black');
   render();
 }
-
-// 人机
-document.getElementById('settleAIEnd').addEventListener('click',()=>{
-  if(!vsAI||isNetMode)return;
-  finishSettle();
-  settleByCount();
-});
+document.getElementById('settleAIEnd').addEventListener('click',()=>{if(!vsAI||isNetMode)return;finishSettle();settleByCount();});
 document.getElementById('settleAICont').addEventListener('click',()=>{
-  if(!vsAI||isNetMode)return;
-  finishSettle();
-  msg='继续对局，再过20手未吃子将再次询问。';
-  render();
+  if(!vsAI||isNetMode)return;finishSettle();msg='继续对局，再过20手未吃子将再次询问。';render();
   if(phase!=='over'&&turn===aiColor)maybeRunAI();
 });
-
-// 双人
-let pvpSettleWhite=null, pvpSettleBlack=null;
-document.getElementById('settleWhiteEnd').addEventListener('click',()=>{
-  pvpSettleWhite='end';checkPvpSettle();
-});
-document.getElementById('settleWhiteCont').addEventListener('click',()=>{
-  pvpSettleWhite='cont';checkPvpSettle();
-});
-document.getElementById('settleBlackEnd').addEventListener('click',()=>{
-  pvpSettleBlack='end';checkPvpSettle();
-});
-document.getElementById('settleBlackCont').addEventListener('click',()=>{
-  pvpSettleBlack='cont';checkPvpSettle();
-});
+let pvpSettleWhite=null,pvpSettleBlack=null;
+document.getElementById('settleWhiteEnd').addEventListener('click',()=>{pvpSettleWhite='end';checkPvpSettle();});
+document.getElementById('settleWhiteCont').addEventListener('click',()=>{pvpSettleWhite='cont';checkPvpSettle();});
+document.getElementById('settleBlackEnd').addEventListener('click',()=>{pvpSettleBlack='end';checkPvpSettle();});
+document.getElementById('settleBlackCont').addEventListener('click',()=>{pvpSettleBlack='cont';checkPvpSettle();});
 function checkPvpSettle(){
-  if(pvpSettleWhite==='end'||pvpSettleBlack==='end'){
-    finishSettle();
-    settleByCount();
-    return;
-  }
+  if(pvpSettleWhite==='end'||pvpSettleBlack==='end'){finishSettle();settleByCount();return;}
   if(pvpSettleWhite==='cont'&&pvpSettleBlack==='cont'){
-    finishSettle();
-    pvpSettleWhite=null;pvpSettleBlack=null;
-    msg='双方选择继续，再过20手未吃子将再次询问。';
-    render();
+    finishSettle();pvpSettleWhite=null;pvpSettleBlack=null;
+    msg='双方选择继续，再过20手未吃子将再次询问。';render();
   }
 }
-
-// 联机
 function handleNetSettle(){
   if(!isNetMode||!settlePending)return;
-  if(netSettleChoice==='end'||netPeerSettleChoice==='end'){
-    finishSettle();
-    settleByCount();
-    return;
-  }
+  if(netSettleChoice==='end'||netPeerSettleChoice==='end'){finishSettle();settleByCount();return;}
   if(netSettleChoice==='cont'&&netPeerSettleChoice==='cont'){
-    finishSettle();
-    netSettleChoice=null;netPeerSettleChoice=null;
-    msg='双方选择继续，再过20手未吃子将再次询问。';
-    render();
+    finishSettle();netSettleChoice=null;netPeerSettleChoice=null;
+    msg='双方选择继续，再过20手未吃子将再次询问。';render();
   }
 }
-document.getElementById('settleNetEnd').addEventListener('click',()=>{
-  if(!isNetMode)return;
-  netSettleChoice='end';
-  sendNetAction({type:'settle_choice',choice:'end'});
-  handleNetSettle();
-});
-document.getElementById('settleNetCont').addEventListener('click',()=>{
-  if(!isNetMode)return;
-  netSettleChoice='cont';
-  sendNetAction({type:'settle_choice',choice:'cont'});
-  handleNetSettle();
-});
+document.getElementById('settleNetEnd').addEventListener('click',()=>{if(!isNetMode)return;netSettleChoice='end';sendNetAction({type:'settle_choice',choice:'end'});handleNetSettle();});
+document.getElementById('settleNetCont').addEventListener('click',()=>{if(!isNetMode)return;netSettleChoice='cont';sendNetAction({type:'settle_choice',choice:'cont'});handleNetSettle();});
 
 /* ============ 悔棋 ============ */
 const undoOverlay=document.getElementById('undoOverlay');
@@ -1326,107 +1411,80 @@ let pvpWhiteOk=false,pvpBlackOk=false;
 function doUndoAI(){
   for(let i=history.length-1;i>=0;i--){
     if(history[i].turn===aiSideSel.value){
-      restoreSnapshot(history[i]);
-      history=history.slice(0,i);
-      noCaptureMoves = 0;
-      return true;
+      restoreSnapshot(history[i]);history=history.slice(0,i);noCaptureMoves=0;return true;
     }
   }
   return false;
 }
 function doUndoPvp(){
   if(history.length===0)return false;
-  const snap=history.pop();
-  restoreSnapshot(snap);
-  noCaptureMoves = 0;
-  return true;
+  const snap=history.pop();restoreSnapshot(snap);noCaptureMoves=0;return true;
 }
 function showPvpConfirm(){
   if(history.length===0){msg='没有可悔的棋。';render();return;}
   pvpWhiteOk=false;pvpBlackOk=false;
-  undoWhiteBtn.classList.remove('confirmed');
-  undoBlackBtn.classList.remove('confirmed');
-  undoWhiteBtn.textContent='白方确认';
-  undoBlackBtn.textContent='黑方确认';
-  undoPvpContent.style.display='flex';
-  undoNetContent.style.display='none';
+  undoWhiteBtn.classList.remove('confirmed');undoBlackBtn.classList.remove('confirmed');
+  undoWhiteBtn.textContent='白方确认';undoBlackBtn.textContent='黑方确认';
+  undoPvpContent.style.display='flex';undoNetContent.style.display='none';
   undoOverlay.classList.add('show');
 }
 function tryExecPvp(){
-  if(pvpWhiteOk&&pvpBlackOk){
-    undoOverlay.classList.remove('show');
-    if(doUndoPvp()){msg='双方确认，悔棋成功。';render();}
+  if(pvpWhiteOk&&pvpBlackOk){undoOverlay.classList.remove('show');if(doUndoPvp()){msg='双方确认，悔棋成功。';render();}}
+}
+undoWhiteBtn.addEventListener('click',()=>{pvpWhiteOk=true;undoWhiteBtn.classList.add('confirmed');undoWhiteBtn.textContent='白方已确认';tryExecPvp();});
+undoBlackBtn.addEventListener('click',()=>{pvpBlackOk=true;undoBlackBtn.classList.add('confirmed');undoBlackBtn.textContent='黑方已确认';tryExecPvp();});
+undoCancelBtn.addEventListener('click',()=>undoOverlay.classList.remove('show'));
+
+function finishNetUndo(){
+  undoOverlay.classList.remove('show');
+  netUndoRequested=false;netPeerUndoRequested=false;
+  if(history.length>0){
+    const snap=history.pop();restoreSnapshot(snap);noCaptureMoves=0;
+    msg='双方确认，悔棋成功。';render();
+  }else{
+    msg='没有可悔的棋。';render();
   }
 }
-undoWhiteBtn.addEventListener('click',()=>{
-  pvpWhiteOk=true;
-  undoWhiteBtn.classList.add('confirmed');
-  undoWhiteBtn.textContent='白方已确认';
-  tryExecPvp();
-});
-undoBlackBtn.addEventListener('click',()=>{
-  pvpBlackOk=true;
-  undoBlackBtn.classList.add('confirmed');
-  undoBlackBtn.textContent='黑方已确认';
-  tryExecPvp();
-});
-undoCancelBtn.addEventListener('click',()=>{undoOverlay.classList.remove('show');});
-undoBtn.addEventListener('click',()=>{
-  if(aiThinking) return;
-  if(isNetMode){
-    if(history.length===0){msg='没有可悔的棋。';render();return;}
-    netUndoRequested=true;netPeerUndoRequested=false;
-    sendNetAction({type:'undo_req'});
-    undoPvpContent.style.display='none';
-    undoNetContent.style.display='block';
-    undoOverlay.classList.add('show');
-    return;
-  }
-  if(vsAI){
-    if(phase==='play' && undoCount>=5){msg='本局悔棋已达上限（5 次）。';render();return;}
-    if(history.length===0){msg='没有可悔的棋。';render();return;}
-    undoAIConfirmOverlay.classList.add('show');
-  }else{
-    showPvpConfirm();
-  }
-});
 function handleNetUndoBoth(){
   if(!isNetMode||!netUndoRequested||!netPeerUndoRequested)return;
-  netUndoRequested=false;netPeerUndoRequested=false;
-  undoOverlay.classList.remove('show');
-  if(history.length>0){
-    const snap=history.pop();
-    restoreSnapshot(snap);
-    noCaptureMoves=0;
-    msg='双方确认，悔棋成功。';
-    render();
-  }
+  finishNetUndo();
 }
 undoNetYes.addEventListener('click',()=>{
   netUndoRequested=true;
   sendNetAction({type:'undo_req'});
-  if(netPeerUndoRequested) handleNetUndoBoth();
+  if(netPeerUndoRequested)handleNetUndoBoth();
 });
 undoNetNo.addEventListener('click',()=>{
   netUndoRequested=false;netPeerUndoRequested=false;
-  undoOverlay.classList.remove('show');
-  msg='已取消悔棋。';render();
+  undoOverlay.classList.remove('show');msg='已取消悔棋。';render();
+});
+undoBtn.addEventListener('click',()=>{
+  if(aiThinking)return;
+  if(isNetMode){
+    if(history.length===0){msg='没有可悔的棋。';render();return;}
+    netUndoRequested=true;netPeerUndoRequested=false;
+    sendNetAction({type:'undo_req'});
+    undoPvpContent.style.display='none';undoNetContent.style.display='block';
+    document.getElementById('undoNetText').textContent='已发送悔棋请求，等待对方确认';
+    undoOverlay.classList.add('show');
+    return;
+  }
+  if(vsAI){
+    if(phase==='play'&&undoCount>=5){msg='本局悔棋已达上限（5 次）。';render();return;}
+    if(history.length===0){msg='没有可悔的棋。';render();return;}
+    undoAIConfirmOverlay.classList.add('show');
+  }else showPvpConfirm();
 });
 undoAIConfirmYes.addEventListener('click',()=>{
   undoAIConfirmOverlay.classList.remove('show');
-  const wasPlay = (phase==='play');
+  const wasPlay=(phase==='play');
   if(doUndoAI()){
-    if(wasPlay) undoCount++;
-    msg = wasPlay ? `悔棋成功，本局已悔 ${undoCount} 次。` : '悔棋成功（布阵悔棋不计入次数）。';
+    if(wasPlay)undoCount++;
+    msg=wasPlay?`悔棋成功，本局已悔 ${undoCount} 次。`:'悔棋成功（布阵悔棋不计入次数）。';
     render();
-  }else{
-    msg='没有可悔的棋。';
-    render();
-  }
+  }else{msg='没有可悔的棋。';render();}
 });
-undoAIConfirmNo.addEventListener('click',()=>{
-  undoAIConfirmOverlay.classList.remove('show');
-});
+undoAIConfirmNo.addEventListener('click',()=>undoAIConfirmOverlay.classList.remove('show'));
 
 /* ============ AI ============ */
 function cloneBoard(b){
@@ -1435,11 +1493,8 @@ function cloneBoard(b){
   return nb;
 }
 function simulateMove(b,from,to){
-  const nb=cloneBoard(b);
-  const moving=nb[from.r][from.c];
-  nb[from.r][from.c]=null;nb[to.r][to.c]=moving;
-  resolveCapturesOn(nb,N);
-  return nb;
+  const nb=cloneBoard(b);const moving=nb[from.r][from.c];
+  nb[from.r][from.c]=null;nb[to.r][to.c]=moving;resolveCapturesOn(nb,N);return nb;
 }
 function getAllMoves(b,color){
   const moves=[];const dirs=[[-1,0],[1,0],[0,-1],[0,1]];
@@ -1455,30 +1510,23 @@ function getAllMoves(b,color){
 }
 function countBack(b,r,c,dr,dc,color){
   let cnt=0;let rr=r,cc=c;
-  while(rr>=0&&rr<N&&cc>=0&&cc<N){
-    const s=b[rr][cc];
-    if(s&&s.color===color)cnt++;
-    rr+=dr;cc+=dc;
-  }
+  while(rr>=0&&rr<N&&cc>=0&&cc<N){const s=b[rr][cc];if(s&&s.color===color)cnt++;rr+=dr;cc+=dc;}
   return cnt;
 }
 function estimateGain(b,from,to,colorToMove){
   const opp=colorToMove==='black'?'white':'black';
-  const dirs=[[-1,0],[1,0],[0,-1],[0,1]];
-  let adjEnemy=false;
+  const dirs=[[-1,0],[1,0],[0,-1],[0,1]];let adjEnemy=false;
   for(const [dr,dc] of dirs){
     const nr=to.r+dr,nc=to.c+dc;
     if(nr<0||nr>=N||nc<0||nc>=N)continue;
-    const s=b[nr][nc];
-    if(s&&s.color===opp){adjEnemy=true;break;}
+    const s=b[nr][nc];if(s&&s.color===opp){adjEnemy=true;break;}
   }
   if(!adjEnemy)return 0;
   const nb=simulateMove(b,from,to);
   return countColorOn(b)[opp]-countColorOn(nb)[opp];
 }
 function evaluateBoard(b,ai){
-  const opp=ai==='black'?'white':'black';
-  const cnt=countColorOn(b);
+  const opp=ai==='black'?'white':'black';const cnt=countColorOn(b);
   if(cnt[opp]<=1)return 1000000+cnt[ai]*1000;
   if(cnt[ai]<=1)return -1000000-cnt[opp]*1000;
   let score=(cnt[ai]-cnt[opp])*1000;
@@ -1486,18 +1534,14 @@ function evaluateBoard(b,ai){
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){
     const s=b[r][c];if(!s)continue;
     for(const [dr,dc] of pairDirs){
-      const nr=r+dr,nc=c+dc;
-      if(nr>=N||nc>=N)continue;
+      const nr=r+dr,nc=c+dc;if(nr>=N||nc>=N)continue;
       const ns=b[nr][nc];if(!ns)continue;
-      if(s.color===ns.color){score+=(s.color===ai?3:-3);}
+      if(s.color===ns.color)score+=(s.color===ai?3:-3);
       else{
         const sBack=countBack(b,r,c,-dr,-dc,s.color);
         const nBack=countBack(b,nr,nc,dr,dc,ns.color);
-        if(s.color===ai){
-          if(sBack>nBack)score+=nBack*50;else if(sBack<nBack)score-=sBack*50;
-        }else{
-          if(nBack>sBack)score+=sBack*50;else if(nBack<sBack)score-=nBack*50;
-        }
+        if(s.color===ai){if(sBack>nBack)score+=nBack*50;else if(sBack<nBack)score-=sBack*50;}
+        else{if(nBack>sBack)score+=sBack*50;else if(nBack<sBack)score-=nBack*50;}
       }
     }
   }
@@ -1511,8 +1555,7 @@ function aiDepth(){
   return 4;
 }
 function minimax(b,depth,alpha,beta,colorToMove,ai){
-  const aiOpp=ai==='black'?'white':'black';
-  const cnt=countColorOn(b);
+  const aiOpp=ai==='black'?'white':'black';const cnt=countColorOn(b);
   if(cnt[aiOpp]<=1)return 1000000+depth*1000;
   if(cnt[ai]<=1)return -1000000-depth*1000;
   if(depth===0)return evaluateBoard(b,ai);
@@ -1521,8 +1564,7 @@ function minimax(b,depth,alpha,beta,colorToMove,ai){
   if(moves.length===0)return minimax(b,depth-1,alpha,beta,nextColor,ai);
   const scored=moves.map(mv=>({mv,gain:estimateGain(b,mv.from,mv.to,colorToMove)}));
   scored.sort((a,b)=>b.gain-a.gain);
-  const maximizing=colorToMove===ai;
-  let best=maximizing?-Infinity:Infinity;
+  const maximizing=colorToMove===ai;let best=maximizing?-Infinity:Infinity;
   for(const {mv} of scored){
     const nb=simulateMove(b,mv.from,mv.to);
     const score=minimax(nb,depth-1,alpha,beta,nextColor,ai);
@@ -1533,11 +1575,8 @@ function minimax(b,depth,alpha,beta,colorToMove,ai){
   return best;
 }
 function aiPickMove(){
-  const moves=getAllMoves(board,aiColor);
-  if(moves.length===0)return null;
-  const depth=aiDepth();
-  const opp=aiColor==='black'?'white':'black';
-  const nextColor=opp;
+  const moves=getAllMoves(board,aiColor);if(moves.length===0)return null;
+  const depth=aiDepth();const opp=aiColor==='black'?'white':'black';const nextColor=opp;
   const scored=moves.map(mv=>{
     const nb=simulateMove(board,mv.from,mv.to);
     const gain=countColorOn(board)[opp]-countColorOn(nb)[opp];
@@ -1546,17 +1585,16 @@ function aiPickMove(){
   scored.sort((a,b)=>b.gain-a.gain);
   const rated=[];
   for(const item of scored){
-    const cnt=countColorOn(item.nb);
-    let score;
+    const cnt=countColorOn(item.nb);let score;
     if(cnt[opp]<=1)score=1000000+depth*1000;
     else if(cnt[aiColor]<=1)score=-1000000-depth*1000;
     else score=minimax(item.nb,depth-1,-Infinity,Infinity,nextColor,aiColor);
     rated.push({mv:item.mv,score});
   }
   rated.sort((a,b)=>b.score-a.score);
+  const rate = aiDifficulty==='casual' ? casualRateByLevel() : (aiDifficulty==='easy'?0.4:0);
   const r=Math.random();
-  if(aiDifficulty==='easy'&&r<0.4&&rated.length>1)return pickSubOptimal(rated);
-  if(aiDifficulty==='casual'&&r<0.2&&rated.length>1)return pickSubOptimal(rated);
+  if(rate>0&&r<rate&&rated.length>1)return pickSubOptimal(rated);
   const bestScore=rated[0].score;
   const bestMoves=rated.filter(m=>m.score===bestScore).map(m=>m.mv);
   return bestMoves[Math.floor(Math.random()*bestMoves.length)];
@@ -1568,56 +1606,44 @@ function pickSubOptimal(rated){
   const nextBest=subOptimal[0].score;
   const candidates=subOptimal.filter(m=>m.score===nextBest).map(m=>m.mv);
   return candidates[Math.floor(Math.random()*candidates.length)];
-     }
-              function computeAIDelay(mv){
+      }
+      <script>
+/* ============ 动态思考时间 ============ */
+function computeAIDelay(mv){
   if(!thinkingSimEl.checked)return 650;
   const opp=aiColor==='black'?'white':'black';
   const nb=simulateMove(board,mv.from,mv.to);
-  const before=countColorOn(board)[opp];
-  const after=countColorOn(nb)[opp];
+  const before=countColorOn(board)[opp];const after=countColorOn(nb)[opp];
   if(after<before)return 1000;
-  let minDist = Infinity;
-  for(let r=0;r<N;r++){
-    for(let c=0;c<N;c++){
-      if(nb[r][c] && nb[r][c].color === opp){
-        const d = Math.abs(r - mv.to.r) + Math.abs(c - mv.to.c);
-        if(d < minDist) minDist = d;
-      }
+  let minDist=Infinity;
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    if(nb[r][c]&&nb[r][c].color===opp){
+      const d=Math.abs(r-mv.to.r)+Math.abs(c-mv.to.c);
+      if(d<minDist)minDist=d;
     }
   }
-  if(minDist >= 3) return 1000;
-  if(minDist === 2) return 2000;
-  if (moveCount < 10) {
-    return 1000 + 1000 * Math.pow(Math.random(), 2);
-  } else {
-    const maxDelay = 5000;
-    return 1000 + (maxDelay - 1000) * Math.pow(Math.random(), 2);
-  }
+  if(minDist>=3)return 1000;
+  if(minDist===2)return 2000;
+  if(moveCount<10)return 1000+1000*Math.pow(Math.random(),2);
+  return 1000+4000*Math.pow(Math.random(),2);
 }
 
 /* ============ 布阵算法 ============ */
 function computeSetupPlan(){
-  const cols=N;
-  const center=(cols-1)/2;
+  const cols=N,center=(cols-1)/2;
   const plan=new Array(cols).fill('mid');
   const byCenter=[...Array(cols).keys()].sort((a,b)=>Math.abs(a-center)-Math.abs(b-center));
   const frontCount=Math.max(1,Math.round(cols*0.35));
   for(let i=0;i<frontCount;i++)plan[byCenter[i]]='front';
   const backCount=Math.max(1,Math.round(cols*0.25));
   const byEdge=[...Array(cols).keys()].sort((a,b)=>Math.abs(b-center)-Math.abs(a-center));
-  for(let i=0;i<backCount;i++){if(plan[byEdge[i]]==='mid')plan[byEdge[i]]='back';}
+  for(let i=0;i<backCount;i++)if(plan[byEdge[i]]==='mid')plan[byEdge[i]]='back';
   return plan;
 }
 function pickSetupTarget(stone,plan){
-  const col=stone.c;
-  const role=plan[col];
-  const isBlack=aiColor==='black';
-  const depth=getSetupDepth();
+  const col=stone.c,role=plan[col],isBlack=aiColor==='black',depth=getSetupDepth();
   const cands=[];
-  for(let i=0;i<depth;i++){
-    const r=isBlack?N-1-i:i;
-    if(board[r][col]==null)cands.push({r,c:col});
-  }
+  for(let i=0;i<depth;i++){const r=isBlack?N-1-i:i;if(board[r][col]==null)cands.push({r,c:col});}
   if(cands.length===0)return null;
   let idealRow;
   if(isBlack){
@@ -1633,10 +1659,7 @@ function pickSetupTarget(stone,plan){
   for(const p of cands){
     const dist=Math.abs(p.r-idealRow);
     const neighbors=[col-1,col+1].filter(c=>c>=0&&c<N);
-    const conflict=neighbors.some(nc=>{
-      const s=board[p.r] && board[p.r][nc];
-      return s&&s.color===aiColor&&s.setupMoved;
-    });
+    const conflict=neighbors.some(nc=>{const s=board[p.r]&&board[p.r][nc];return s&&s.color===aiColor&&s.setupMoved;});
     const score=dist+(conflict?100:0);
     if(score<bestScore){bestScore=score;best=p;}
   }
@@ -1644,10 +1667,7 @@ function pickSetupTarget(stone,plan){
 }
 function aiSetupStep(){
   const unmoved=[];
-  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
-    const s=board[r][c];
-    if(s&&s.color===aiColor&&!s.setupMoved)unmoved.push({r,c});
-  }
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const s=board[r][c];if(s&&s.color===aiColor&&!s.setupMoved)unmoved.push({r,c});}
   if(unmoved.length===0){
     if(allSetupMoved('black')&&allSetupMoved('white'))finishSetup();
     else{turn=turn==='black'?'white':'black';msg=`AI 布阵完毕，轮到 ${turnName(turn)}。`;}
@@ -1655,21 +1675,13 @@ function aiSetupStep(){
   }
   const center=(N-1)/2;
   unmoved.sort((a,b)=>Math.abs(a.c-center)-Math.abs(b.c-center));
-  const pick=unmoved[0];
-  const cands=setupCandidatesFor(pick.r,pick.c);
+  const pick=unmoved[0];const cands=setupCandidatesFor(pick.r,pick.c);
   pushHistory();
-  if(cands.length===0){
-    board[pick.r][pick.c].setupMoved=true;
-    msg='AI 布阵：某子无可动位置，固定原地。';
-  }else{
+  if(cands.length===0){board[pick.r][pick.c].setupMoved=true;msg='AI 布阵：某子无可动位置，固定原地。';}
+  else{
     let dest=null;
-    if(aiDifficulty==='easy'&&Math.random()<0.5){
-      dest=cands[Math.floor(Math.random()*cands.length)];
-    }else{
-      const plan=computeSetupPlan();
-      dest=pickSetupTarget(pick,plan);
-      if(!dest)dest=cands[Math.floor(Math.random()*cands.length)];
-    }
+    if(aiDifficulty==='easy'&&Math.random()<0.5)dest=cands[Math.floor(Math.random()*cands.length)];
+    else{const plan=computeSetupPlan();dest=pickSetupTarget(pick,plan);if(!dest)dest=cands[Math.floor(Math.random()*cands.length)];}
     const moving=board[pick.r][pick.c];
     board[pick.r][pick.c]=null;board[dest.r][dest.c]=moving;moving.setupMoved=true;
     lastMove=dest;msg='AI 布阵移动一步。';
@@ -1678,60 +1690,163 @@ function aiSetupStep(){
 }
 function executeAIMove(mv){
   pushHistory();
-  const moving=board[mv.from.r][mv.from.c];
-  if(!moving){aiThinking=false;render();return;}
+  const moving=board[mv.from.r][mv.from.c];if(!moving){aiThinking=false;render();return;}
+  const beforeBoard=deepCopyBoard(board);
   board[mv.from.r][mv.from.c]=null;board[mv.to.r][mv.to.c]=moving;
   lastMove=mv.to;moveCount++;eatMarks=[];
   const removed=resolveCapturesOn(board,N);
   eatMarks=removed.map(p=>({r:p.r,c:p.c}));
+  playSound('down',0.8);
   msg=removed.length>0?`AI 走一步并吃掉 ${removed.length} 子。`:`AI 走了一步。`;
-  if (removed.length > 0) noCaptureMoves = 0; else noCaptureMoves++;
+  if(removed.length>0)noCaptureMoves=0;else noCaptureMoves++;
   aiThinking=false;
-  if(checkWin()){render();return;}
+  checkWin();if(phase==='over'){render();return;}
+  detectAndPlayTerms(mv.from,mv.to,beforeBoard,removed.length>0);
   if(!settlePending){
     const cnt=countColor();
-    if((cnt.black<=3||cnt.white<=3)&&noCaptureMoves>=20){
-      openSettle();
-      render();
-      return;
-    }
+    if((cnt.black<=3||cnt.white<=3)&&noCaptureMoves>=20){openSettle();render();return;}
   }
   switchTurn();render();
   if(phase!=='over'&&vsAI&&!isNetMode&&turn===aiColor)maybeRunAI();
 }
 function maybeRunAI(){
-  if(!vsAI||isNetMode||aiThinking||phase==='over')return;
-  if(settlePending)return;
+  if(!vsAI||isNetMode||aiThinking||phase==='over'||settlePending)return;
   if(turn!==aiColor)return;
   aiThinking=true;updateStatus();
   const myToken=gameToken;
   setTimeout(()=>{
     if(myToken!==gameToken)return;
-    if(phase==='over'){aiThinking=false;render();return;}
-    if(settlePending){aiThinking=false;render();return;}
-    if(phase==='setup'){
-      aiSetupStep();
-      aiThinking=false;render();
-      if(phase!=='over'&&vsAI&&turn===aiColor)maybeRunAI();
-      return;
-    }
+    if(phase==='over'||settlePending){aiThinking=false;render();return;}
+    if(phase==='setup'){aiSetupStep();aiThinking=false;render();if(phase!=='over'&&vsAI&&turn===aiColor)maybeRunAI();return;}
     if(phase!=='play'){aiThinking=false;render();return;}
-    let mv=null;
-    try{mv=aiPickMove();}catch(e){mv=null;}
-    if(!mv){
-      aiThinking=false;msg='AI 无子可走，停一手。';eatMarks=[];
-      pushHistory();switchTurn();render();
-      if(phase!=='over'&&vsAI&&turn===aiColor)maybeRunAI();
-      return;
-    }
+    let mv=null;try{mv=aiPickMove();}catch(e){mv=null;}
+    if(!mv){aiThinking=false;msg='AI 无子可走，停一手。';eatMarks=[];pushHistory();switchTurn();render();if(phase!=='over'&&vsAI&&turn===aiColor)maybeRunAI();return;}
     const delay=computeAIDelay(mv);
     setTimeout(()=>{
       if(myToken!==gameToken)return;
-      if(phase!=='play'){aiThinking=false;render();return;}
-      if(settlePending){aiThinking=false;render();return;}
+      if(phase!=='play'||settlePending){aiThinking=false;render();return;}
       executeAIMove(mv);
     },delay);
   },50);
+}
+
+/* ============ 术语检测与动画 ============ */
+const termFloat=document.getElementById('termFloat');
+let termQueue=[];
+let termAnimating=false;
+const TERM_SOUND={ '吃':'chi','突':'tu','压':'ya','移':'yi','躲':'duo','退':'tui','援':'yuan','围':'wei','破':'po','劫':'jie','游击':'youji','游龙':'youlong' };
+function playTermAnimation(term){
+  termQueue.push(term);
+  if(termAnimating)return;
+  termAnimating=true;
+  const next=()=>{
+    if(termQueue.length===0){termAnimating=false;return;}
+    const t=termQueue.shift();
+    termFloat.textContent=t;
+    termFloat.classList.remove('play');
+    void termFloat.offsetWidth;
+    termFloat.classList.add('play');
+    playSound(TERM_SOUND[t]||'touch',0.9);
+    setTimeout(next,900);
+  };
+  next();
+}
+
+function detectAndPlayTerms(from,to,beforeBoard,hasCapture){
+  // 仅行术触发；行子不触发
+  const terms=[];
+  const movingColor = beforeBoard[from.r][from.c] ? beforeBoard[from.r][from.c].color : turn;
+  const dr=to.r-from.r, dc=to.c-from.c;
+  const isHorizontal = dr===0 && dc!==0;
+
+  // 移：水平移动且后方子多/侧方较弱
+  if(isHorizontal){
+    const backCount = countBackOnBoard(beforeBoard, from.r, from.c, 0, dc>0?-1:1, movingColor);
+    if(backCount>=1) terms.push('移');
+  }
+
+  // 退：向后方大面积较多子区域回退
+  if(dr!==0){
+    const movingDown = dr>0;
+    const backDir = movingDown ? -1 : 1;
+    const backCount = countBackOnBoard(beforeBoard, from.r, from.c, backDir, 0, movingColor);
+    if(backCount>=2) terms.push('退');
+  }
+
+  // 躲：移动后避开威胁（简化：终点附近有敌子但未被吃）
+  if(!hasCapture){
+    let threat=false;
+    const dirs=[[-1,0],[1,0],[0,-1],[0,1]];
+    for(const [a,b] of dirs){
+      const nr=to.r+a,nc=to.c+b;
+      const s=beforeBoard[nr]&&beforeBoard[nr][nc];
+      if(s&&s.color!==movingColor)threat=true;
+    }
+    if(threat) terms.push('躲');
+  }
+
+  // 压：向前行两且有敌方子在前方风险
+  if(dr!==0 && Math.abs(dr)===1){
+    const forwardDir = movingColor==='black' ? -1 : 1;
+    if(dr===forwardDir){
+      const nextR=to.r+forwardDir;
+      const s=beforeBoard[nextR]&&beforeBoard[nextR][to.c];
+      if(s&&s.color!==movingColor) terms.push('压');
+    }
+  }
+
+  // 突：整列无其他己方子且向前进攻
+  if(dr!==0){
+    const forwardDir = movingColor==='black' ? -1 : 1;
+    if(dr===forwardDir){
+      let others=0;
+      for(let r=0;r<N;r++){
+        if(r===to.r)continue;
+        const s=beforeBoard[r][to.c];
+        if(s&&s.color===movingColor)others++;
+      }
+      if(others===0)terms.push('突');
+    }
+  }
+
+  // 援：后方子移入同列打破对立
+  if(isHorizontal){
+    const col=to.c;
+    let sameCol=0;
+    for(let r=0;r<N;r++){
+      const s=board[r][col];
+      if(s&&s.color===movingColor)sameCol++;
+    }
+    if(sameCol>=2)terms.push('援');
+  }
+
+  // 游击：≤4子整体转移后吃子（简化判定：己方总子≤4且横向移动且吃子）
+  const totalOwn = countOnBoard(board,N,movingColor);
+  if(totalOwn<=4 && hasCapture && isHorizontal) terms.push('游击');
+
+  // 游龙：深入敌方后排后吃子（简化：进入对方半场且吃子）
+  if(hasCapture){
+    const enemyHalf = movingColor==='black' ? to.r < Math.floor(N/2) : to.r > Math.floor(N/2);
+    if(enemyHalf) terms.push('游龙');
+  }
+
+  // 吃：本次有吃子
+  if(hasCapture) terms.push('吃');
+
+  const unique=[...new Set(terms)];
+  // 顺序：移/躲/退/援/突/压/游击/游龙/吃
+  const order=['移','躲','退','援','突','压','游击','游龙','吃'];
+  unique.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+  for(const t of unique) playTermAnimation(t);
+}
+function countBackOnBoard(b,r,c,dr,dc,color){
+  let cnt=0,rr=r,cc=c;
+  while(rr>=0&&rr<N&&cc>=0&&cc<N){
+    const s=b[rr][cc];
+    if(s&&s.color===color)cnt++;
+    rr+=dr;cc+=dc;
+  }
+  return cnt;
 }
 
 /* ============ 教学模式（7关） ============ */
@@ -1744,7 +1859,6 @@ const LESSONS=[
   {title:'第六关 · 横竖同时相碰',hint:'一步棋同时形成横向和竖向相碰，两个方向分别判定，都可以吃。找到关键落子点，一步吃掉两个。',size:5,phase:'play',maxMoves:1,stones:[{r:2,c:1,color:'black'},{r:3,c:2,color:'black'},{r:4,c:2,color:'black'},{r:2,c:3,color:'white'},{r:1,c:2,color:'white'}],goal:(b,s)=>countOnBoard(b,s,'white')===0,doneText:'一步吃两个，横竖同时相碰。'},
   {title:'第七关 · 换子',hint:'此时横向黑方多，竖向白方多。走一步试试，虽然自己前面的子会被吃，但能吃掉对方更多子。',size:7,phase:'play',maxMoves:1,stones:[{r:4,c:1,color:'black'},{r:4,c:2,color:'black'},{r:4,c:3,color:'black'},{r:3,c:4,color:'white'},{r:2,c:4,color:'white'},{r:4,c:5,color:'white'},{r:4,c:6,color:'white'}],goal:(b,s)=>countOnBoard(b,s,'white')<=2,doneText:'成功用1个黑子换掉了对面2个白子！'}
 ];
-
 const lessonCanvas=document.getElementById('lessonCanvas');
 const lessonCtx=lessonCanvas.getContext('2d');
 const lessonProgressEl=document.getElementById('lessonProgress');
@@ -1762,20 +1876,17 @@ let lessonIdx=0,lessonSize=5,lessonBoard=[],lessonPhase='play';
 let lessonSelected=null,lessonCandidates=[],lessonMsg='',lessonDone=false,lessonDepth=2;
 let lessonMoves=0,lessonMaxMoves=1;
 function lessonResizeCanvas(){
-  const rect=lessonCanvas.getBoundingClientRect();
-  const dpr=window.devicePixelRatio||1;
+  const rect=lessonCanvas.getBoundingClientRect();const dpr=window.devicePixelRatio||1;
   lessonCanvas.width=Math.floor(rect.width*dpr);lessonCanvas.height=Math.floor(rect.height*dpr);
   lessonCtx.setTransform(dpr,0,0,dpr,0,0);
 }
 function lessonGeometry(){
-  const rect=lessonCanvas.getBoundingClientRect();
-  const w=rect.width,h=rect.height;const pad=Math.max(20,w*0.08);
-  const step=(Math.min(w,h)-pad*2)/(lessonSize-1);
+  const rect=lessonCanvas.getBoundingClientRect();const w=rect.width,h=rect.height;
+  const pad=Math.max(20,w*0.08);const step=(Math.min(w,h)-pad*2)/(lessonSize-1);
   return {w,h,pad,step};
 }
 function startLesson(idx){
-  lessonIdx=idx;
-  const L=LESSONS[idx];
+  lessonIdx=idx;const L=LESSONS[idx];
   lessonSize=L.size;lessonPhase=L.phase||'play';lessonDepth=L.setupDepth||2;
   lessonMaxMoves=L.maxMoves||1;lessonMoves=0;
   lessonBoard=Array.from({length:lessonSize},()=>Array(lessonSize).fill(null));
@@ -1852,6 +1963,7 @@ function handleLessonPlayClick(r,c){
     const from=lessonSelected;const moving=lessonBoard[from.r][from.c];
     lessonBoard[from.r][from.c]=null;lessonBoard[r][c]=moving;
     lessonSelected=null;lessonCandidates=[];lessonMoves++;
+    playSound('down',0.8);
     const removed=resolveCapturesOn(lessonBoard,lessonSize);
     if(removed.length>0)lessonMsg=`吃掉了 ${removed.length} 子。`;
     checkLessonGoal();return;
@@ -1872,6 +1984,7 @@ function handleLessonSetupClick(r,c){
     const from=lessonSelected;const moving=lessonBoard[from.r][from.c];
     lessonBoard[from.r][from.c]=null;lessonBoard[r][c]=moving;moving.setupMoved=true;
     lessonSelected=null;lessonCandidates=[];lessonMoves++;
+    playSound('down',0.8);
     checkLessonGoal();return;
   }
   lessonSelected=null;lessonCandidates=[];
@@ -1882,9 +1995,7 @@ function checkLessonGoal(){
     lessonDone=true;lessonMsg='过关！'+L.doneText;showLessonOverlay('pass');
   }else if(lessonMoves>=lessonMaxMoves){
     lessonDone=true;lessonMsg='没达成目标，本关失败。';showLessonOverlay('fail');
-  }else{
-    lessonMsg='还没达成目标，可以再试。';
-  }
+  }else lessonMsg='还没达成目标，可以再试。';
 }
 function showLessonOverlay(kind){
   if(kind==='pass'){
@@ -1913,13 +2024,20 @@ lessonNextBtn.addEventListener('click',()=>{if(lessonIdx<LESSONS.length-1)startL
 lessonPrevBtn.addEventListener('click',()=>{if(lessonIdx>0)startLesson(lessonIdx-1);});
 lessonResetBtn.addEventListener('click',()=>startLesson(lessonIdx));
 
-/* ============ 事件 ============ */
+/* ============ 事件绑定 ============ */
 canvas.addEventListener('click',handleClick);
 window.addEventListener('resize',()=>{
   if(currentView==='game'){resizeCanvas();render();}
   if(currentView==='lesson'){lessonResizeCanvas();drawLesson();}
 });
-sizeSel.addEventListener('change',initGame);
+sizeSel.addEventListener('change',()=>{
+  if(isNetMode){
+    const map={7:'size7',9:'size9',13:'size13',17:'size17'};
+    requestNetAction(map[sizeSel.value]||'restart','对方请求切换路数：'+MODE_NAME[sizeSel.value]);
+    return;
+  }
+  initGame();
+});
 depthBoostEl.addEventListener('change',initGame);
 aiSideSel.addEventListener('change',initGame);
 document.querySelectorAll('.diff-btn').forEach(btn=>{
@@ -1930,10 +2048,18 @@ document.querySelectorAll('.diff-btn').forEach(btn=>{
   });
 });
 restartBtn.addEventListener('click',()=>{
+  if(isNetMode){
+    requestNetAction('restart','对方请求重新开始');
+    return;
+  }
   if(vsAI&&!isNetMode&&(phase==='setup'||phase==='play')){showResult(false);pendingRestart=true;return;}
   initGame();
 });
-finishSetupBtn.addEventListener('click',()=>{if(phase==='setup')finishSetup();});
+finishSetupBtn.addEventListener('click',()=>{
+  if(phase!=='setup')return;
+  if(isNetMode){requestNetAction('finishSetup','对方请求结束布阵');return;}
+  finishSetup();
+});
 passBtn.addEventListener('click',passTurn);
 
 showView('menu');
