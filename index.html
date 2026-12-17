@@ -457,6 +457,33 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
           <li>联机重新开始、切换路数、结束布阵加入双方确认弹窗。</li>
         </ul>
       </div>
+      <div class="cl-entry">
+        <div class="cl-date">2026年12月16日晚</div>
+        <ul>
+          <li>修复分段粘贴时残留的多余 script 起始标签：整块脚本解析失败，页面只剩静态内容，按钮全部失灵。</li>
+          <li>联机库改由同目录 mqtt.min.js 加载，不再依赖 unpkg，手机流量下不再出现 mqtt is not defined。</li>
+          <li>联机连接失败与十八秒超时不再卡在“正在连接服务器”，退回房间码界面可直接重试。</li>
+        </ul>
+      </div>
+      <div class="cl-entry">
+        <div class="cl-date">2026年12月17日午</div>
+        <ul>
+          <li>联机广播统一带上发送者标识，修掉自己发的消息被自己再执行一遍：走子自抹、悔棋自批、对方确认按钮失灵皆源于此。</li>
+          <li>行术判定按术语定义重写：突看横排或竖列独子且对应方向子更多；压分「顶住且该线攻势相同」与「正前方隔一格」两档；躲改为起点受威胁且走开才算；游龙要求深入敌阵且身后过半敌子；游击改认一支小队成片转旋后的吃子。</li>
+          <li>新增行术「进」：推进而未成突未成压者，教程行术列表与定义同步补入。</li>
+          <li>布阵落子补音效；联机对方落子补音效，对方吃子时本地同步弹行术大字。</li>
+        </ul>
+      </div>
+      <div class="cl-section-title">联机踩坑记录</div>
+      <div class="cl-entry">
+        <div class="cl-date">经验累积，不随版本清除</div>
+        <ul>
+          <li>自己广播的消息必须带发送者标识：公共服务器上自己发的消息会原样弹回，否则每个动作都被自己再执行一遍。</li>
+          <li>回环过滤只在消息真的带 sender 时才生效；今后新增任何广播类型，一律走统一的 sendNetAction，不许再手写 publish。</li>
+          <li>境外公共 broker 在国内不可达是另一件事，换 CDN 或把库改本地都解决不了，症状是连不上或超时，不是报库未定义。</li>
+          <li>Trystero 的 P2P 路线已被国内网络封死，仓库里的 trystero.js 未被引用。</li>
+        </ul>
+      </div>
       <div class="cl-future">
         <div class="cl-title">后续计划（未实现）</div>
         <ul>
@@ -706,11 +733,12 @@ const TUT_BASIC=`<h2>《行棋》简版玩法教程</h2>
 const TUT_TERMS=`<h2>行棋术语</h2>
 <div class="tut-author">作者：失踪的小芒</div>
 <h3>行术</h3>
-<p>吃、突、压、移、躲、退、援、围、破、劫、游击、游龙。</p>
+<p>吃、突、压、进、移、躲、退、援、围、破、劫、游击、游龙。</p>
 <ul>
 <li><b>吃</b>：当多比少相碰吃棋即为“吃”，是最基本规则。</li>
 <li><b>突</b>：当水平或竖直一列无其他子，而相对应竖直或水平有更多子向前激进进攻，视为“突”。</li>
-<li><b>压</b>：若己方止步向前行两，敌方下子若不躲避，“压”“移”“躲”便有很大被“吃”的风险，受到压力，视为“压”。</li>
+<li><b>压</b>：若己方止步向前行两，敌方下子若不躲避，“压”“移”“躲”便有很大被“吃”的风险，受到压力，视为“压”。另有一形：己子向前顶住，与该敌子紧邻且此列双方攻势相同，或正前方隔一格正对敌子，皆视为“压”。</li>
+<li><b>进</b>：向敌方一侧推进，既未成“突”也未成“压”者，谓之“进”。“进”是突与压的母形，凡突凡压皆自进而来，故已成突或成压时只弹突与压，不再弹进。</li>
 <li><b>移</b>：若己方子后方无面子较多，侧方较弱，如“突”后之子，水平移动，寻求纵向其他路径较安全或较强势的“援”进行换路进攻或防守，称之为“移”。</li>
 <li><b>退</b>：当“突”后，攻子受到威胁，不得不后退时，向后方大面积较多个子区域回退称为“退”。</li>
 <li><b>躲</b>：当攻子被排打受威胁，向其他方向行一步躲开威胁，视为“躲”（注“躲”包括“退”和部分不明攻守的“移”）。</li>
@@ -789,6 +817,7 @@ function executeNetAction(act){
 
 /* ========== 联机核心 ========== */
 let mqttClient=null;
+let netClientId='';
 let isNetMode=false;
 let myNetColor='black';
 let netTopic='';
@@ -827,6 +856,7 @@ document.getElementById('netJoinBtn').addEventListener('click',()=>{
   isNetMode=true;vsAI=false;
   netTopic=`xingqi-xiaomang/room/${code}`;
   const clientId='client_'+Math.random().toString(16).substr(2,8);
+  netClientId=clientId;
   try{
     mqttClient=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId,clean:true,connectTimeout:6000,reconnectPeriod:3000});
     netWatchdog=setTimeout(()=>{netJoinFail('连接超时：联机服务器不可达，换个网络（如切 WiFi/流量）再试');},18000);
@@ -859,12 +889,18 @@ document.getElementById('netJoinBtn').addEventListener('click',()=>{
           board[data.to.r][data.to.c]=board[data.from.r][data.from.c];
           board[data.from.r][data.from.c]=null;
           board[data.to.r][data.to.c].setupMoved=true;
-          lastMove=data.to;afterSetupStep();render();
+          lastMove=data.to;playSound('down',0.8);afterSetupStep();render();
         }else if(data.type==='play'){
           const moving=board[data.from.r][data.from.c];
+          const beforeBoard=deepCopyBoard(board);
           board[data.from.r][data.from.c]=null;board[data.to.r][data.to.c]=moving;
           lastMove=data.to;moveCount++;eatMarks=[];
-          resolveCapturesOn(board,N);checkWin();
+          if(moving)recordTermMove(moving.color,data.to,moving.id);
+          const removed=resolveCapturesOn(board,N);
+          if(removed.length>0){eatMarks=removed.map(p=>({r:p.r,c:p.c}));noCaptureMoves=0;}else noCaptureMoves++;
+          playSound('down',0.8);
+          detectAndPlayTerms(data.from,data.to,beforeBoard,removed.length>0);
+          checkWin();
           if(phase!=='over')switchTurn();
           render();
         }else if(data.type==='pass'){
@@ -901,7 +937,7 @@ document.getElementById('netJoinBtn').addEventListener('click',()=>{
   }
 });
 function sendNetAction(action){
-  if(isNetMode&&mqttClient&&mqttClient.connected)mqttClient.publish(netTopic,JSON.stringify(action));
+  if(isNetMode&&mqttClient&&mqttClient.connected)mqttClient.publish(netTopic,JSON.stringify(Object.assign({},action,{sender:netClientId})));
 }
 
 /* ========== 通用吃子 ========== */
@@ -964,6 +1000,8 @@ const MODE_NAME={7:'七路行棋',9:'九路行棋',13:'十三路行棋',17:'十�
 let N=9,board=[],phase='setup',turn='black',selected=null,candidates=[],lastMove=null,moveCount=0,msg='',eatMarks=[];
 let vsAI=false,aiColor='white',aiDifficulty='casual',aiThinking=false,gameToken=0,pendingRestart=false;
 let history=[],undoCount=0,noCaptureMoves=0,settlePending=false;
+let recentMoves={black:[],white:[]};
+function recordTermMove(color,to,id){const a=recentMoves[color]||(recentMoves[color]=[]);a.push({r:to.r,c:to.c,id});if(a.length>6)a.shift();}
 const STAR_POINTS={7:[[3,3]],9:[[2,2],[2,6],[6,2],[6,6],[4,4]],13:[[3,3],[3,9],[9,3],[9,9],[6,6]],17:[[4,4],[4,12],[12,4],[12,12],[8,8]]};
 function getSetupDepth(){const base=BASE_DEPTH[N]||2;const boost=depthBoostEl.checked?1:0;return Math.min(base+boost,Math.floor((N-1)/2));}
 function syncAIVisibility(){
@@ -1006,7 +1044,7 @@ function restoreSnapshot(snap){
   selected=null;candidates=[];hideResult();
 }
 function initGame(){
-  gameToken++;pendingRestart=false;hideResult();history=[];undoCount=0;noCaptureMoves=0;settlePending=false;
+  gameToken++;pendingRestart=false;hideResult();history=[];undoCount=0;noCaptureMoves=0;settlePending=false;recentMoves={black:[],white:[]};
   syncAIVisibility();
   N=parseInt(sizeSel.value,10);
   board=Array.from({length:N},()=>Array(N).fill(null));
@@ -1179,6 +1217,7 @@ function handleSetupClick(r,c){
     const from=selected;const moving=board[from.r][from.c];
     board[from.r][from.c]=null;board[r][c]=moving;moving.setupMoved=true;
     lastMove={r,c};clearSelection();
+    playSound('down',0.8);
     if(isNetMode)sendNetAction({type:'setup',from,to:{r,c}});
     afterSetupStep();return;
   }
@@ -1202,6 +1241,7 @@ function handlePlayClick(r,c){
     pushHistory();
     const from=selected;const moving=board[from.r][from.c];
     board[from.r][from.c]=null;board[r][c]=moving;lastMove={r,c};moveCount++;
+    recordTermMove(moving.color,{r,c},moving.id);
     eatMarks=[];clearSelection();
     const beforeBoard=deepCopyBoard(board);
     const removed=resolveCapturesOn(board,N);
@@ -1593,6 +1633,7 @@ function executeAIMove(mv){
   const beforeBoard=deepCopyBoard(board);
   board[mv.from.r][mv.from.c]=null;board[mv.to.r][mv.to.c]=moving;
   lastMove=mv.to;moveCount++;eatMarks=[];
+  recordTermMove(moving.color,mv.to,moving.id);
   const removed=resolveCapturesOn(board,N);
   eatMarks=removed.map(p=>({r:p.r,c:p.c}));
   playSound('down',0.8);
@@ -1633,7 +1674,7 @@ function maybeRunAI(){
 const termFloat=document.getElementById('termFloat');
 let termQueue=[];
 let termAnimating=false;
-const TERM_SOUND={'吃':'chi','突':'tu','压':'ya','移':'yi','躲':'duo','退':'tui','援':'yuan','围':'wei','破':'po','劫':'jie','游击':'youji','游龙':'youlong'};
+const TERM_SOUND={'吃':'chi','突':'tu','压':'ya','进':'jin','移':'yi','躲':'duo','退':'tui','援':'yuan','围':'wei','破':'po','劫':'jie','游击':'youji','游龙':'youlong'};
 function playTermAnimation(term){
   termQueue.push(term);
   if(termAnimating)return;
@@ -1670,50 +1711,74 @@ function detectAndPlayTerms(from,to,beforeBoard,hasCapture){
     const backCount=countBackOnBoard(beforeBoard,from.r,from.c,backDir,0,movingColor);
     if(backCount>=2)terms.push('退');
   }
-  if(!hasCapture){
-    let threat=false;
+  {
     const dirs=[[-1,0],[1,0],[0,-1],[0,1]];
+    let fromThreat=false,toSafe=true;
     for(const [a,b] of dirs){
-      const nr=to.r+a,nc=to.c+b;
-      const s=beforeBoard[nr]&&beforeBoard[nr][nc];
-      if(s&&s.color!==movingColor)threat=true;
+      const fs=beforeBoard[from.r+a]&&beforeBoard[from.r+a][from.c+b];
+      if(fs&&fs.color!==movingColor)fromThreat=true;
+      const ts=beforeBoard[to.r+a]&&beforeBoard[to.r+a][to.c+b];
+      if(ts&&ts.color!==movingColor)toSafe=false;
     }
-    if(threat)terms.push('躲');
+    if(fromThreat&&toSafe)terms.push('躲');
   }
-  if(dr!==0&&Math.abs(dr)===1){
-    const forwardDir=movingColor==='black'?-1:1;
-    if(dr===forwardDir){
-      const nextR=to.r+forwardDir;
-      const s=beforeBoard[nextR]&&beforeBoard[nextR][to.c];
-      if(s&&s.color!==movingColor)terms.push('压');
+  const forwardDir=movingColor==='black'?-1:1;
+  const isForward=(dr===forwardDir&&dc===0);
+  let adjEnemyAtTo=0;
+  for(const [a,b] of [[-1,0],[1,0],[0,-1],[0,1]]){
+    const s=beforeBoard[to.r+a]&&beforeBoard[to.r+a][to.c+b];
+    if(s&&s.color!==movingColor)adjEnemyAtTo++;
+  }
+  let isYa=false,isTu=false;
+  if(isForward){
+    if(adjEnemyAtTo>0){
+      let mine=0,theirs=0;
+      for(let r=0;r<N;r++){const s=beforeBoard[r][to.c];if(s){if(s.color===movingColor)mine++;else theirs++;}}
+      if(mine===theirs)isYa=true;
+    }else{
+      const gapR=to.r+2*forwardDir;
+      const gap=beforeBoard[gapR]&&beforeBoard[gapR][to.c];
+      if(gap&&gap.color!==movingColor)isYa=true;
     }
   }
-  if(dr!==0){
-    const forwardDir=movingColor==='black'?-1:1;
-    if(dr===forwardDir){
-      let others=0;
-      for(let r=0;r<N;r++){
-        if(r===to.r)continue;
-        const s=beforeBoard[r][to.c];
-        if(s&&s.color===movingColor)others++;
-      }
-      if(others===0)terms.push('突');
-    }
+  if(isYa)terms.push('压');
+  if(isForward&&!isYa){
+    let rowOthers=0,colOthers=0,rowSupport=0;
+    for(let c2=0;c2<N;c2++){const s=beforeBoard[to.r][c2];if(s&&s.color===movingColor)rowSupport++;}
+    for(let c2=0;c2<N;c2++){if(c2===to.c)continue;const s=beforeBoard[to.r][c2];if(s&&s.color===movingColor)rowOthers++;}
+    for(let r2=0;r2<N;r2++){if(r2===to.r)continue;const s=beforeBoard[r2][to.c];if(s&&s.color===movingColor)colOthers++;}
+    const colSupport=countBackOnBoard(beforeBoard,to.r,to.c,-forwardDir,0,movingColor);
+    if((rowOthers===0&&colSupport>=3)||(colOthers===0&&rowSupport>=3))isTu=true;
+    if(isTu)terms.push('突');else terms.push('进');
   }
   if(isHorizontal){
     const col=to.c;let sameCol=0;
     for(let r=0;r<N;r++){const s=board[r][col];if(s&&s.color===movingColor)sameCol++;}
     if(sameCol>=2)terms.push('援');
   }
-  const totalOwn=countOnBoard(board,N,movingColor);
-  if(totalOwn<=4&&hasCapture&&isHorizontal)terms.push('游击');
   if(hasCapture){
-    const enemyHalf=movingColor==='black'?to.r<Math.floor(N/2):to.r>Math.floor(N/2);
-    if(enemyHalf)terms.push('游龙');
+    const rm=recentMoves[movingColor]||[];
+    if(rm.length>=3){
+      const last3=rm.slice(-3);
+      let cluster=true;
+      for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){
+        if(Math.max(Math.abs(last3[i].r-last3[j].r),Math.abs(last3[i].c-last3[j].c))>2)cluster=false;
+      }
+      if(cluster&&new Set(last3.map(p=>p.id===undefined?p.r+','+p.c:p.id)).size<=4)terms.push('游击');
+    }
+    const inEnemyHalf=movingColor==='black'?to.r<Math.floor(N/2):to.r>Math.floor(N/2);
+    if(inEnemyHalf){
+      let enemyTotal=0,enemyBehind=0;
+      for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+        const s=beforeBoard[r][c];
+        if(s&&s.color!==movingColor){enemyTotal++;if((r-to.r)*forwardDir<0)enemyBehind++;}
+      }
+      if(enemyTotal>0&&enemyBehind*2>enemyTotal)terms.push('游龙');
+    }
   }
   if(hasCapture)terms.push('吃');
   const unique=[...new Set(terms)];
-  const order=['移','躲','退','援','突','压','游击','游龙','吃'];
+  const order=['移','躲','退','援','突','压','进','游击','游龙','吃'];
   unique.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
   for(const t of unique)playTermAnimation(t);
 }
@@ -1927,5 +1992,7 @@ passBtn.addEventListener('click',passTurn);
 
 showView('menu');
 </script>
+</body>
+</html>
 </body>
 </html>
